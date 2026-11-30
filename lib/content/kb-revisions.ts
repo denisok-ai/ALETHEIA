@@ -24,7 +24,7 @@ export const KB_REVISED: Record<string, string> = {
   'ustalost-ne-prohodit-posle-otdyha': '2026-10-25',
   'tatyana-streltsova': '2026-10-18',
   'myshechnoe-testirovanie-pravda-ili-samovnushenie': '2026-10-18',
-  'chto-takoe-myshechnoe-testirovanie': '2026-10-18',
+  'chto-takoe-myshechnoe-testirovanie': '2026-11-29',
   'prikladnaya-kineziologiya-prostymi-slovami': '2026-10-18',
   'kto-takoy-kineziolog': '2026-10-18',
   'stress-nakaplivaetsya-v-tele': '2026-10-25',
@@ -37,7 +37,7 @@ export const KB_REVISED: Record<string, string> = {
   // 16.10.2026: переработка под запросы «мышечный тест самостоятельно» и «жизнь на автопилоте»
   'zhizn-na-avtopilote': '2026-10-18',
   'lobnyy-obhvat': '2026-10-18',
-  'starye-obidy-i-otnosheniya': '2026-10-18',
+  'starye-obidy-i-otnosheniya': '2026-11-29',
   'myshechnoe-testirovanie-komu-podhodit-i-kogda-nuzhen-vrach': '2026-10-18',
   // 18.10.2026: правки по независимой экспертной проверке (юрист, клинический психолог, редактор)
   'praktiki-osoznannosti-s-chego-nachat': '2026-10-18',
