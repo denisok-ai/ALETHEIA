@@ -43,12 +43,16 @@ async function main() {
   }
 
   // 2. Публичные страницы
-  const pages = ['/', '/services', '/course/navyki-myshechnogo-testirovaniya', '/course/probuzhdenie', '/blog', '/news', '/faq', '/contacts'];
+  // /course/probuzhdenie временно снят с продажи (01.12.2026) — ждём 308 на практикум,
+  // при возврате курса вернуть его в список 200.
+  const pages = ['/', '/services', '/course/navyki-myshechnogo-testirovaniya', '/blog', '/news', '/faq', '/contacts'];
   const bad: string[] = [];
   for (const p of pages) {
     const s = await head(p);
     if (s !== 200) bad.push(`${p}:${s}`);
   }
+  const hidden = await head('/course/probuzhdenie');
+  if (hidden !== 308) bad.push(`/course/probuzhdenie:${hidden} (ждём 308 — курс скрыт)`);
   add('публичные страницы', bad.length === 0, bad.length ? bad.join(', ') : `${pages.length} страниц по 200`);
 
   // 3. SEO-инфраструктура
