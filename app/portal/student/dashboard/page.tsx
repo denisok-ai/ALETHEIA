@@ -5,14 +5,11 @@ import type { Metadata } from 'next';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/db';
-import {
-  getEarnedBadges,
-  getNextBadge,
-  levelFromTotalXp,
-  xpProgressPercentInCurrentLevel,
-} from '@/lib/gamification';
+import { getEarnedBadges, getNextBadge, levelFromTotalXp, xpProgressPercentInCurrentLevel } from '@/lib/gamification';
 import { getGamificationNumbers } from '@/lib/gamification-config';
 import { isLiveEventCourse } from '@/lib/course-format';
+import { botDeepLink } from '@/lib/social-links';
+import { userLinkCodec } from '@/lib/telegram-bot/user-link-sign';
 import { StudentDashboardView } from './StudentDashboardView';
 
 export const metadata: Metadata = { title: 'Дашборд' };
@@ -109,14 +106,14 @@ export default async function StudentDashboardPage() {
     });
     enrollmentsForUi = [
       ...enrollments,
-      ...openExtra.map((c) => ({
+      ...(openExtra.map((c) => ({
         id: `open-${c.id}`,
         userId,
         courseId: c.id,
         enrolledAt: new Date(),
         accessClosed: false,
         course: c,
-      })) as unknown as EnrollRow[],
+      })) as unknown as EnrollRow[]),
     ].slice(0, 6);
   }
 
@@ -129,9 +126,7 @@ export default async function StudentDashboardPage() {
   const { xpPerLevel, xpLessonComplete } = gamification;
   const level = levelFromTotalXp(xp, xpPerLevel);
   const xpProgress = xpProgressPercentInCurrentLevel(xp, xpPerLevel);
-  const totalTimeMin = Math.round(
-    progressByCourse.reduce((acc, p) => acc + (p._sum.timeSpent ?? 0), 0) / 60
-  );
+  const totalTimeMin = Math.round(progressByCourse.reduce((acc, p) => acc + (p._sum.timeSpent ?? 0), 0) / 60);
   const completedCourses = enrollmentsForUi.filter((e) => {
     if (!e.course) return false;
     const total = totalLessons(e.course.scormManifest);
@@ -152,7 +147,7 @@ export default async function StudentDashboardPage() {
       const total = totalLessons(c.scormManifest);
       const completed = completedByCourse.find((x) => x.courseId === c.id)?._count.lessonId ?? 0;
       const timeSec = progressByCourse.find((x) => x.courseId === c.id)?._sum.timeSpent ?? 0;
-      const hasScorm = !!(c.scormManifest?.trim());
+      const hasScorm = !!c.scormManifest?.trim();
       const live = isLiveEventCourse(c.courseFormat);
       const liveNoScorm = live && !hasScorm;
       const detailHref = `/portal/student/courses/${c.id}`;
@@ -183,6 +178,11 @@ export default async function StudentDashboardPage() {
 
   return (
     <StudentDashboardView
+      telegramBotHref={botDeepLink('portal-student', {
+        // Сотрудник в режиме просмотра — не привязываем его учётку к лиду бота.
+        userId: staffStudentPreview ? undefined : userId,
+        codec: userLinkCodec,
+      })}
       displayName={displayName}
       xpLessonComplete={xpLessonComplete}
       xpPerLevel={xpPerLevel}

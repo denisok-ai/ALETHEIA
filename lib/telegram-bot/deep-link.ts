@@ -6,24 +6,46 @@
  * при этом не потерять, откуда он пришёл и с какой заявкой связан.
  *
  * Формат payload (Telegram допускает A-Z a-z 0-9 _ - и до 64 символов):
- *   s-<source>  — метка источника: s-site-footer, s-blog, s-course-mt…
- *   l-<leadId>  — привязка к лиду, уже созданному формой на сайте
- *   r<code>     — метка соцсети ?ref= без дефиса: rtg01 = tg-01 (первое касание)
- * Части разделяются `_`: `s-site-footer_l-42_rtg01`.
- * Payload без `r`-части разбирается ровно как раньше.
+ *   s-<source>          — метка источника: s-site-footer, s-blog, s-course-mt…
+ *   l-<leadId>          — привязка к лиду, уже созданному формой на сайте
+ *   r<code>             — метка соцсети ?ref= без дефиса: rtg01 = tg-01 (первое касание)
+ *   u-<userId>-<sig>    — учётка портала, подписанная секретом (user-link-sign.ts);
+ *                         без валидной подписи часть молча игнорируется
+ * Части разделяются `_`: `s-site-footer_l-42_rtg01`, `s-portal-student_u-<id>-<sig>`.
+ * Payload без `u`- и `r`-частей разбирается ровно как раньше.
+ *
+ * Подпись вынесена в кодек (UserLinkCodec): этот модуль попадает в клиентский бандл
+ * через social-links.ts, поэтому node:crypto и секрет сюда не импортируются.
  */
 import { networkForRef } from '../social/refs';
+
+/** Кодек подписи учётки. Серверная реализация — user-link-sign.ts (userLinkCodec). */
+export type UserLinkCodec = {
+  sign(userId: string): string | null;
+  verify(userId: string, sig: string): boolean;
+};
 
 export type StartPayload = {
   entrySource?: string;
   leadId?: number;
   /** Метка ?ref= в каноническом виде (tg-01). */
   ref?: string;
+  /** Учётка портала — только если подпись проверена кодеком. */
+  userId?: string;
+};
+
+export type BuildStartParams = {
+  source?: string;
+  leadId?: number;
+  ref?: string | null;
+  /** Учётка портала; добавляется, только если кодек смог подписать (есть секрет). */
+  userId?: string | null;
 };
 
 const MAX_SOURCE_LEN = 32;
 /** Лимит Telegram на аргумент /start. */
 export const START_PAYLOAD_MAX_LEN = 64;
+const USER_PART_RE = /^u-([A-Za-z0-9]{1,40})-([0-9a-f]{10})$/;
 
 /** Метка source: только строчная латиница, цифры и дефис. */
 export function sanitizeSource(raw: string): string {
@@ -44,19 +66,24 @@ function refSegment(ref: string): string | null {
 /**
  * Собрать payload для ссылки. Длиннее 64 символов не отдаём: сначала убираем
  * метку ref (она восстанавливается с первого касания на сайте), затем source.
+ * userId и leadId сохраняем — без них бот не свяжет диалог с учёткой и заявкой.
  */
-export function buildStartPayload(params: { source?: string; leadId?: number; ref?: string | null }): string {
+export function buildStartPayload(params: BuildStartParams, codec?: UserLinkCodec): string {
   let source: string | null = null;
   if (params.source) {
     const clean = sanitizeSource(params.source);
     if (clean) source = `s-${clean}`;
   }
-  const lead =
-    params.leadId && Number.isInteger(params.leadId) && params.leadId > 0 ? `l-${params.leadId}` : null;
+  const lead = params.leadId && Number.isInteger(params.leadId) && params.leadId > 0 ? `l-${params.leadId}` : null;
   const ref = params.ref ? refSegment(params.ref) : null;
+  let user: string | null = null;
+  if (params.userId && codec) {
+    const sig = codec.sign(params.userId);
+    if (sig) user = `u-${params.userId}-${sig}`;
+  }
 
   const build = (withSource: boolean, withRef: boolean) =>
-    [withSource ? source : null, lead, withRef ? ref : null].filter((p): p is string => Boolean(p)).join('_');
+    [withSource ? source : null, lead, user, withRef ? ref : null].filter((p): p is string => Boolean(p)).join('_');
 
   let payload = build(true, true);
   if (payload.length > START_PAYLOAD_MAX_LEN) payload = build(true, false);
@@ -64,8 +91,11 @@ export function buildStartPayload(params: { source?: string; leadId?: number; re
   return payload;
 }
 
-/** Разобрать аргумент `/start <payload>`. Мусор игнорируется, ошибок не бросает. */
-export function parseStartPayload(raw?: string | null): StartPayload {
+/**
+ * Разобрать аргумент `/start <payload>`. Мусор и подделанные части игнорируются,
+ * ошибок не бросает. Учётка попадает в результат только при валидной подписи.
+ */
+export function parseStartPayload(raw?: string | null, codec?: UserLinkCodec): StartPayload {
   const result: StartPayload = {};
   if (!raw) return result;
 
@@ -82,6 +112,11 @@ export function parseStartPayload(raw?: string | null): StartPayload {
       if (Number.isSafeInteger(id) && id > 0 && id <= 2_147_483_647) result.leadId = id;
       continue;
     }
+    if (part.startsWith('u-')) {
+      const m = USER_PART_RE.exec(part);
+      if (m && codec && codec.verify(m[1], m[2])) result.userId = m[1];
+      continue;
+    }
     const m = /^r([a-z]{2})(\d{2,3})$/.exec(part);
     if (m) {
       const ref = `${m[1]}-${m[2]}`;
@@ -93,5 +128,5 @@ export function parseStartPayload(raw?: string | null): StartPayload {
 
 /** Есть ли в payload хоть что-то осмысленное (иначе это обычный /start). */
 export function hasStartPayload(payload: StartPayload): boolean {
-  return Boolean(payload.entrySource || payload.leadId || payload.ref);
+  return Boolean(payload.entrySource || payload.leadId || payload.ref || payload.userId);
 }

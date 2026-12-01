@@ -11,6 +11,7 @@ import { markContacted, markLost, markQualified } from '@/lib/telegram-bot/lead-
 import { runTelegramLeadFollowup } from '@/lib/telegram-lead-followup';
 import { sendOffer } from '@/lib/telegram-bot/offer';
 import type { BotContext } from '@/lib/telegram-bot/types';
+import { syncLeadsAfterOrderPaid } from '@/lib/paykeeper-webhook-process';
 
 const ctx = (chatId: number, username = `u${chatId}`): BotContext => ({
   chatId,
@@ -83,10 +84,29 @@ describe('lead-qualify: статус только вперёд', () => {
 describe('followup: прогрев без дублей', () => {
   it('два прогона подряд — второй не шлёт, стадия ровно +1; отписанный исключён', async () => {
     await prisma.lead.create({
-      data: { name: 'warm', phone: 'tg:a', status: 'new', source: 'telegram_bot', telegramChatId: 2001, funnelSegment: 'warm', followupStage: 0, lastBotMessageAt: new Date(Date.now() - 3 * H) },
+      data: {
+        name: 'warm',
+        phone: 'tg:a',
+        status: 'new',
+        source: 'telegram_bot',
+        telegramChatId: 2001,
+        funnelSegment: 'warm',
+        followupStage: 0,
+        lastBotMessageAt: new Date(Date.now() - 3 * H),
+      },
     });
     await prisma.lead.create({
-      data: { name: 'unsub', phone: 'tg:b', status: 'new', source: 'telegram_bot', telegramChatId: 2002, funnelSegment: 'hot', followupStage: 0, lastBotMessageAt: new Date(Date.now() - 5 * D), unsubscribedAt: new Date() },
+      data: {
+        name: 'unsub',
+        phone: 'tg:b',
+        status: 'new',
+        source: 'telegram_bot',
+        telegramChatId: 2002,
+        funnelSegment: 'hot',
+        followupStage: 0,
+        lastBotMessageAt: new Date(Date.now() - 5 * D),
+        unsubscribedAt: new Date(),
+      },
     });
     const r1 = await runTelegramLeadFollowup({});
     const r2 = await runTelegramLeadFollowup({});
@@ -98,7 +118,16 @@ describe('followup: прогрев без дублей', () => {
 
   it('ответивший лид выходит из авто-догонов', async () => {
     await prisma.lead.create({
-      data: { name: 'resp', phone: 'tg:c', status: 'new', source: 'telegram_bot', telegramChatId: 2003, funnelSegment: 'warm', followupStage: 1, lastBotMessageAt: new Date(Date.now() - 2 * D) },
+      data: {
+        name: 'resp',
+        phone: 'tg:c',
+        status: 'new',
+        source: 'telegram_bot',
+        telegramChatId: 2003,
+        funnelSegment: 'warm',
+        followupStage: 1,
+        lastBotMessageAt: new Date(Date.now() - 2 * D),
+      },
     });
     await markLeadResponded(2003);
     const dry = await runTelegramLeadFollowup({ dryRun: true });
@@ -110,7 +139,17 @@ describe('followup: холодные лиды (info)', () => {
   it('одно касание через 3 дня, второго нет; свежий и ответивший — не трогаются', async () => {
     const mk = (chatId: number, ageDays: number, extra: object = {}) =>
       prisma.lead.create({
-        data: { name: `cold${chatId}`, phone: 'tg:x', status: 'new', source: 'telegram_bot', telegramChatId: chatId, funnelSegment: 'info', followupStage: 0, createdAt: new Date(Date.now() - ageDays * D), ...extra },
+        data: {
+          name: `cold${chatId}`,
+          phone: 'tg:x',
+          status: 'new',
+          source: 'telegram_bot',
+          telegramChatId: chatId,
+          funnelSegment: 'info',
+          followupStage: 0,
+          createdAt: new Date(Date.now() - ageDays * D),
+          ...extra,
+        },
       });
     await mk(4001, 4); // пора
     await mk(4002, 1); // рано
@@ -139,7 +178,10 @@ describe('offer: кулдаун', () => {
     const r2 = await sendOffer(3001, { force: true });
     expect(r1.sent).toBe(true);
     expect(r2).toMatchObject({ sent: false, reason: 'cooldown' });
-    await prisma.lead.updateMany({ where: { telegramChatId: 3001 }, data: { offerSentAt: new Date(Date.now() - 2 * H) } });
+    await prisma.lead.updateMany({
+      where: { telegramChatId: 3001 },
+      data: { offerSentAt: new Date(Date.now() - 2 * H) },
+    });
     expect((await sendOffer(3001, { force: true })).sent).toBe(true);
     // Вариант A/B закреплён за лидом и не меняется между отправками
     const l = await prisma.lead.findFirst({ where: { telegramChatId: 3001 } });
@@ -159,5 +201,37 @@ describe('telegramChatId > 2^31 (реальные ID Telegram)', () => {
     await prisma.lead.update({ where: { id: id! }, data: { lastBotMessageAt: new Date(Date.now() - 3 * H) } });
     const r = await runTelegramLeadFollowup({});
     expect(r.sent).toBe(1);
+  });
+});
+
+describe('лид бота с учёткой портала (linkedUserId)', () => {
+  it('лид без email, но с linkedUserId, сводится с оплатой: converted + lastOrderNumber', async () => {
+    const id = await upsertBotLead(ctx(2001), { entrySource: 'portal-student', linkedUserId: 'user-abc' });
+    await prisma.lead.update({ where: { id: id! }, data: { status: 'contacted' } });
+    expect((await prisma.lead.findUnique({ where: { id: id! } }))?.email).toBeNull();
+
+    await syncLeadsAfterOrderPaid('ORD-LINK-1', 'other@example.com', 'user-abc');
+
+    const l = await prisma.lead.findUnique({ where: { id: id! } });
+    expect(l?.status).toBe('converted');
+    expect(l?.convertedToUserId).toBe('user-abc');
+    expect(l?.lastOrderNumber).toBe('ORD-LINK-1');
+  });
+
+  it('лид со статусом lost не сводится даже с совпадающим linkedUserId', async () => {
+    const id = await upsertBotLead(ctx(2002), { linkedUserId: 'user-lost' });
+    await prisma.lead.update({ where: { id: id! }, data: { status: 'lost' } });
+
+    await syncLeadsAfterOrderPaid('ORD-LINK-2', '', 'user-lost');
+
+    const l = await prisma.lead.findUnique({ where: { id: id! } });
+    expect(l?.status).toBe('lost');
+    expect(l?.lastOrderNumber).toBeNull();
+  });
+
+  it('первая учётка побеждает: повторный /start с другим userId ее не перезаписывает', async () => {
+    const id = await upsertBotLead(ctx(2003), { linkedUserId: 'user-first' });
+    await upsertBotLead(ctx(2003), { linkedUserId: 'user-second', freeform: 'привет' });
+    expect((await prisma.lead.findUnique({ where: { id: id! } }))?.linkedUserId).toBe('user-first');
   });
 });

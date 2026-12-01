@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (2026-12-01)
+
+- Лиды из Telegram-бота без email теперь отмечаются купившими при оплате: ссылка из портала в бот несёт подписанный id ученика (`Lead.linkedUserId`).
+
 ### Security (2026-11-28)
 
 - Пароли тестовых учёток прода сменены (был пароль из публичного сида); ежедневная проверка `content-integrity` ищет учётки с паролем из сида.

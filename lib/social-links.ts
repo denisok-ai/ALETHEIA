@@ -1,4 +1,4 @@
-import { buildStartPayload } from './telegram-bot/deep-link';
+import { buildStartPayload, type UserLinkCodec } from './telegram-bot/deep-link';
 
 /** Публичные профили AVATERRA в соцсетях (шапка, подвал, контакты). */
 export const SOCIAL_LINKS = {
@@ -24,8 +24,17 @@ export const TELEGRAM_BOT_USERNAME = '@AvaterraProBot';
  * отвечать и напоминать. `leadId` связывает диалог с заявкой, оставленной на сайте.
  * `ref` — метка соцсети первого касания (tg-01): бот запишет её в Lead.acqRef.
  * Передавать только если метка известна серверу (cookie av_ref).
+ * `userId` + `codec` (серверный userLinkCodec) — привязка к учётке портала: лид получит
+ * linkedUserId и сведётся с заказом даже без совпадения email. Собирать такую ссылку
+ * можно только на сервере (страница с сессией), клиентским компонентам передавать готовый href.
  */
-export function botDeepLink(source: string, options: { leadId?: number; ref?: string | null } = {}): string {
-  const payload = buildStartPayload({ source, leadId: options.leadId, ref: options.ref });
+export function botDeepLink(
+  source: string,
+  options: { leadId?: number; ref?: string | null; userId?: string | null; codec?: UserLinkCodec } = {}
+): string {
+  const payload = buildStartPayload(
+    { source, leadId: options.leadId, ref: options.ref, userId: options.userId },
+    options.codec
+  );
   return payload ? `${TELEGRAM_BOT_URL}?start=${payload}` : TELEGRAM_BOT_URL;
 }

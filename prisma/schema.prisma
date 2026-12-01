@@ -732,6 +732,9 @@ model Lead {
   source            String? // form, landing, manual, telegram_bot
   convertedToUserId String?
   lastOrderNumber   String? // при оплате заказа с email лида — для аналитики (1.3)
+  /// Учётка портала, с которой человек пришёл в бота (подписанный deep link u-<userId>-<sig>).
+  /// Нужна, когда у лида нет email: при оплате заказа лид сводится по этому полю.
+  linkedUserId      String?
   /// Диалог в Telegram: заполняется, когда человек сам нажал /start у бота.
   /// Только с ним бот имеет право писать первым — на этом держатся автодогоны.
   /// BigInt: ID чатов Telegram давно больше 2^31. Физическая колонка — telegramChatIdBig
@@ -778,6 +781,7 @@ model Lead {
   @@index([telegramChatId])
   @@index([followupStage])
   @@index([nurtureStage])
+  @@index([linkedUserId])
 }
 
 model Order {

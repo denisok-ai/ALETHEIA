@@ -60,18 +60,27 @@ export type ProcessPaidOrderPaykeeperMeta = {
 };
 
 /**
- * Лиды с тем же email (без «потерянных»): lastOrderNumber; при наличии userId —
- * конвертация new/contacted/qualified → converted + convertedToUserId.
+ * Лиды заказа: совпадение по email (без «потерянных») и лиды бота, привязанные к учётке
+ * покупателя (Lead.linkedUserId = userId). Второй путь нужен, когда у лида нет email:
+ * человек пришёл из портала в бота и купил под другим адресом или без формы.
+ * lastOrderNumber ставим всем найденным; при наличии userId — конвертация
+ * new/contacted/qualified → converted + convertedToUserId.
  * Поиск по lower(trim(email)) через SQL (SQLite), без полного скана таблицы в JS.
  */
-async function syncLeadsAfterOrderPaid(orderNumber: string, clientEmailRaw: string, userId: string | null) {
+export async function syncLeadsAfterOrderPaid(orderNumber: string, clientEmailRaw: string, userId: string | null) {
   const emailNorm = clientEmailRaw.trim().toLowerCase();
-  if (!emailNorm) return;
-
-  const rows = await prisma.$queryRaw<{ id: number }[]>(
-    Prisma.sql`SELECT id FROM "Lead" WHERE email IS NOT NULL AND lower(trim(email)) = ${emailNorm} AND status != 'lost'`
-  );
-  const ids = rows.map((r) => r.id);
+  const byEmail = emailNorm
+    ? await prisma.$queryRaw<{ id: number }[]>(
+        Prisma.sql`SELECT id FROM "Lead" WHERE email IS NOT NULL AND lower(trim(email)) = ${emailNorm} AND status != 'lost'`
+      )
+    : [];
+  const byUser = userId
+    ? await prisma.lead.findMany({
+        where: { linkedUserId: userId, status: { not: 'lost' } },
+        select: { id: true },
+      })
+    : [];
+  const ids = [...new Set([...byEmail.map((r) => r.id), ...byUser.map((r) => r.id)])];
   if (ids.length === 0) return;
 
   await prisma.lead.updateMany({
@@ -229,16 +238,10 @@ export async function processPaidOrder(
     return { success: false, error: msg };
   }
 
-  const service = order.tariffId
-    ? await findActiveServiceForOrderTariff(order.tariffId)
-    : null;
-  const personalProduct = order.tariffId
-    ? await findPersonalProductForOrderTariff(order.tariffId)
-    : null;
+  const service = order.tariffId ? await findActiveServiceForOrderTariff(order.tariffId) : null;
+  const personalProduct = order.tariffId ? await findPersonalProductForOrderTariff(order.tariffId) : null;
   const paymentLink =
-    personalProduct != null
-      ? await prisma.paymentLink.findFirst({ where: { orderId: order.id } })
-      : null;
+    personalProduct != null ? await prisma.paymentLink.findFirst({ where: { orderId: order.id } }) : null;
   const courseId = service?.courseId ?? null;
 
   if (order.tariffId && !service && !personalProduct) {
@@ -251,10 +254,7 @@ export async function processPaidOrder(
     warnings.push(msg);
   }
 
-  const [settings, paymentTpl] = await Promise.all([
-    getSystemSettings(),
-    getPaymentEmailTemplates(),
-  ]);
+  const [settings, paymentTpl] = await Promise.all([getSystemSettings(), getPaymentEmailTemplates()]);
   const siteUrl = settings.site_url?.replace(/\/$/, '') || '';
   const portalTitle = settings.portal_title || 'AVATERRA';
   const loginUrl = siteUrl ? `${siteUrl}/login` : '/login';
@@ -321,9 +321,7 @@ export async function processPaidOrder(
         /** Берём ФИО из формы checkout (Order.clientName), если оно похоже на имя. Иначе оставляем null — письма используют общее обращение. */
         const rawClientName = order.clientName?.trim() ?? '';
         const displayName: string | null =
-          rawClientName && !/@/.test(rawClientName) && !/^[a-z0-9_.+-]+$/i.test(rawClientName)
-            ? rawClientName
-            : null;
+          rawClientName && !/@/.test(rawClientName) && !/^[a-z0-9_.+-]+$/i.test(rawClientName) ? rawClientName : null;
         // User и Profile — одной транзакцией. Раньше это были два независимых
         // запроса: при сбое между ними оставался пользователь без профиля, а
         // роль и статус аккаунта живут именно в Profile. На повторной доставке

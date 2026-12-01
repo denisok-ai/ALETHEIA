@@ -11,7 +11,7 @@ import { ChargeBatteryGauge } from '@/components/portal/ChargeBatteryGauge';
 import { StudentOnboardingHint } from '@/components/portal/StudentOnboardingHint';
 import { formatNotificationContent, formatNotificationType } from '@/lib/notification-content';
 import { pluralize } from '@/lib/pluralize';
-import { botDeepLink, TELEGRAM_BOT_USERNAME } from '@/lib/social-links';
+import { TELEGRAM_BOT_USERNAME } from '@/lib/social-links';
 
 function DashboardTelegramIcon({ className }: { className?: string }) {
   return (
@@ -21,10 +21,11 @@ function DashboardTelegramIcon({ className }: { className?: string }) {
   );
 }
 
-function TelegramBotCard() {
+/** Ссылка собрана на сервере (page.tsx): в ней подписанная учётка, секрет сюда не попадает. */
+function TelegramBotCard({ href }: { href: string }) {
   return (
     <a
-      href={botDeepLink('portal-student')}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className="portal-card flex items-center gap-4 p-5 transition-colors hover:border-[var(--portal-accent)]"
@@ -91,9 +92,7 @@ function StatCard({
 
   return (
     <div className="portal-card flex items-center gap-4 p-5">
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${c.bg} ${c.text}`}>
-        {icon}
-      </span>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${c.bg} ${c.text}`}>{icon}</span>
       <div className="min-w-0">
         <p className="text-2xl font-bold text-[var(--portal-text)] leading-tight">{value}</p>
         <p className="text-sm text-[var(--portal-text-muted)] mt-0.5">{label}</p>
@@ -104,6 +103,8 @@ function StatCard({
 }
 
 export interface StudentDashboardViewProps {
+  /** Deep link в бота с подписанной учёткой (собирается в page.tsx). */
+  telegramBotHref: string;
   displayName: string;
   xpLessonComplete: number;
   xpPerLevel: number;
@@ -123,6 +124,7 @@ export interface StudentDashboardViewProps {
 }
 
 export function StudentDashboardView({
+  telegramBotHref,
   displayName,
   xpLessonComplete,
   xpPerLevel,
@@ -141,8 +143,7 @@ export function StudentDashboardView({
 }: StudentDashboardViewProps) {
   const certSub =
     certCount > 0 ? `${certCount} ${pluralize(certCount, 'сертификат', 'сертификата', 'сертификатов')}` : undefined;
-  const totalTimeDisplay =
-    totalTimeMin < 60 ? `${totalTimeMin} мин` : `${Math.floor(totalTimeMin / 60)} ч`;
+  const totalTimeDisplay = totalTimeMin < 60 ? `${totalTimeMin} мин` : `${Math.floor(totalTimeMin / 60)} ч`;
 
   return (
     <div className="space-y-6 max-w-6xl">
@@ -154,19 +155,23 @@ export function StudentDashboardView({
         >
           <p className="font-medium text-amber-900">Режим просмотра как слушатель</p>
           <p className="mt-1 text-amber-900/90 text-xs leading-snug">
-            Вы вошли под ролью менеджера или администратора. Здесь показан интерфейс студента (курсы и заряд — по
-            вашей учётной записи, без записей слушателей). Вернитесь в свой кабинет через пункт меню слева.
+            Вы вошли под ролью менеджера или администратора. Здесь показан интерфейс студента (курсы и заряд — по вашей
+            учётной записи, без записей слушателей). Вернитесь в свой кабинет через пункт меню слева.
           </p>
         </div>
       )}
       <div
         className="relative overflow-hidden rounded-[var(--portal-radius-xl)] p-6 md:p-8"
         style={{
-          background: 'linear-gradient(135deg, var(--portal-accent-soft) 0%, var(--portal-accent-muted) 50%, #F3E8FF 100%)',
+          background:
+            'linear-gradient(135deg, var(--portal-accent-soft) 0%, var(--portal-accent-muted) 50%, #F3E8FF 100%)',
           border: '1px solid var(--portal-accent-muted)',
         }}
       >
-        <span className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[var(--portal-accent)]/10 blur-3xl" aria-hidden />
+        <span
+          className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-[var(--portal-accent)]/10 blur-3xl"
+          aria-hidden
+        />
         <span className="absolute bottom-0 left-16 h-32 w-32 rounded-full bg-[#9333EA]/08 blur-2xl" aria-hidden />
 
         <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -179,8 +184,8 @@ export function StudentDashboardView({
               <span aria-hidden> 👋</span>
             </h1>
             <p className="mt-2 text-[var(--portal-text-muted)] text-sm max-w-md">
-              Продолжайте обучение — каждый день делает вас сильнее. За первое завершение урока: +{xpLessonComplete} к уровню
-              заряда · шкала пополняется каждые {xpPerLevel} единиц (
+              Продолжайте обучение — каждый день делает вас сильнее. За первое завершение урока: +{xpLessonComplete} к
+              уровню заряда · шкала пополняется каждые {xpPerLevel} единиц (
               <Link href="/portal/student/help#gamification" className="text-[var(--portal-accent)] hover:underline">
                 как это работает
               </Link>
@@ -249,12 +254,7 @@ export function StudentDashboardView({
           sub={certSub}
           color="green"
         />
-        <StatCard
-          icon={<Clock className="h-5 w-5" />}
-          label="Время обучения"
-          value={totalTimeDisplay}
-          color="blue"
-        />
+        <StatCard icon={<Clock className="h-5 w-5" />} label="Время обучения" value={totalTimeDisplay} color="blue" />
         <StatCard
           icon={<Zap className="h-5 w-5" />}
           label="Уровни заряда"
@@ -350,7 +350,7 @@ export function StudentDashboardView({
         </div>
       )}
 
-      <TelegramBotCard />
+      <TelegramBotCard href={telegramBotHref} />
     </div>
   );
 }

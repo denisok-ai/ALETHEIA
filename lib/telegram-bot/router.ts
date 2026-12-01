@@ -41,14 +41,30 @@ import {
 } from './support-handlers';
 import { handleFunnelChoice, handleFunnelWelcome, shouldShowFunnelOnStart } from './funnel';
 import { hasStartPayload, parseStartPayload } from './deep-link';
+import { userLinkCodec } from './user-link-sign';
 import { removeKeyboard } from './keyboards';
 import { markLeadResponded, upsertBotLead } from './lead-service';
 import { handleContentCallback, handleContentCommand } from './content-handlers';
 
 const CONTENT_COMMANDS = new Set([
-  '/plan', '/plan_now', '/preview', '/approve', '/publish_now', '/regenerate', '/quality_queue',
-  '/dry_run', '/auto', '/pause', '/resume', '/radar', '/radar_now', '/radar_signals',
-  '/kb_load', '/kb_show', '/post_stats', '/stat',
+  '/plan',
+  '/plan_now',
+  '/preview',
+  '/approve',
+  '/publish_now',
+  '/regenerate',
+  '/quality_queue',
+  '/dry_run',
+  '/auto',
+  '/pause',
+  '/resume',
+  '/radar',
+  '/radar_now',
+  '/radar_signals',
+  '/kb_load',
+  '/kb_show',
+  '/post_stats',
+  '/stat',
 ]);
 
 const RATE_LIMIT_MS = 400;
@@ -121,8 +137,7 @@ async function handleSharedContact(
 
   await botReply(
     ctx,
-    'Спасибо! Записал номер — специалист школы свяжется с вами. ' +
-      'Если удобнее в переписке, просто напишите сюда.',
+    'Спасибо! Записал номер — специалист школы свяжется с вами. ' + 'Если удобнее в переписке, просто напишите сюда.',
     { replyMarkup: removeKeyboard(), forceNew: true }
   );
 
@@ -201,10 +216,7 @@ async function recordObjectionIfAfterOffer(chatId: number, text: string): Promis
   }
 }
 
-function buildContextFromMessage(
-  message: NonNullable<TelegramUpdate['message']>,
-  isAdmin: boolean
-): BotContext {
+function buildContextFromMessage(message: NonNullable<TelegramUpdate['message']>, isAdmin: boolean): BotContext {
   const from = message.from;
   const displayName = [from?.first_name, from?.last_name].filter(Boolean).join(' ') || from?.username || 'Пользователь';
   const text = message.text?.trim() ?? '';
@@ -220,10 +232,7 @@ function buildContextFromMessage(
   };
 }
 
-function buildContextFromCallback(
-  cq: NonNullable<TelegramUpdate['callback_query']>,
-  isAdmin: boolean
-): BotContext {
+function buildContextFromCallback(cq: NonNullable<TelegramUpdate['callback_query']>, isAdmin: boolean): BotContext {
   const from = cq.from;
   const displayName = [from.first_name, from.last_name].filter(Boolean).join(' ') || from.username || 'Пользователь';
   const chatId = cq.message?.chat?.id ?? from.id;
@@ -273,12 +282,13 @@ async function handleCommand(ctx: BotContext): Promise<void> {
       }
       // Deep link `?start=s-<источник>_l-<лид>`: человек сам открыл диалог —
       // фиксируем источник и привязываем чат к заявке с сайта, если она была.
-      const payload = cmd === '/start' ? parseStartPayload(arg0) : {};
+      const payload = cmd === '/start' ? parseStartPayload(arg0, userLinkCodec) : {};
       if (cmd === '/start' && hasStartPayload(payload)) {
         await upsertBotLead(ctx, {
           entrySource: payload.entrySource,
           bindLeadId: payload.leadId,
           acqRef: payload.ref ?? null,
+          linkedUserId: payload.userId ?? null,
           botMessaged: true,
         });
       }
@@ -288,14 +298,10 @@ async function handleCommand(ctx: BotContext): Promise<void> {
       }
       await handleUserMainMenu(ctx);
       if (ctx.isAdmin) {
-        await botReply(
-          ctx,
-          '🔧 У вас есть права администратора. Команда /admin — меню управления.',
-          {
-            forceNew: true,
-            replyMarkup: { inline_keyboard: [[{ text: '⚙️ Админ-меню', callback_data: 'admin:menu' }]] },
-          }
-        );
+        await botReply(ctx, '🔧 У вас есть права администратора. Команда /admin — меню управления.', {
+          forceNew: true,
+          replyMarkup: { inline_keyboard: [[{ text: '⚙️ Админ-меню', callback_data: 'admin:menu' }]] },
+        });
       }
       break;
     }
@@ -594,10 +600,7 @@ async function routeTelegramUpdateImpl(update: TelegramUpdate): Promise<void> {
     void logFaqMiss(ctx.chatId, text);
   }
 
-  await safeReply(
-    ctx.chatId,
-    'Используйте /menu для главного меню или /help для справки.'
-  );
+  await safeReply(ctx.chatId, 'Используйте /menu для главного меню или /help для справки.');
 }
 
 /** Обработать одно входящее обновление Telegram (с логом и ответом при сбое). */
@@ -609,9 +612,7 @@ export async function routeTelegramUpdate(update: TelegramUpdate): Promise<void>
   }
 
   const chatId =
-    update.message?.chat?.id ??
-    update.callback_query?.message?.chat?.id ??
-    update.callback_query?.from?.id;
+    update.message?.chat?.id ?? update.callback_query?.message?.chat?.id ?? update.callback_query?.from?.id;
 
   if (chatId) {
     void sendChatAction(chatId, 'typing');
@@ -620,19 +621,13 @@ export async function routeTelegramUpdate(update: TelegramUpdate): Promise<void>
   const started = Date.now();
   try {
     await routeTelegramUpdateImpl(update);
-    console.log(
-      `[telegram-webhook] done update=${updateId} chat=${chatId ?? '?'} ms=${Date.now() - started}`
-    );
+    console.log(`[telegram-webhook] done update=${updateId} chat=${chatId ?? '?'} ms=${Date.now() - started}`);
   } catch (err) {
-    console.error(
-      `[telegram-webhook] FAILED update=${updateId} chat=${chatId ?? '?'} ms=${Date.now() - started}`,
-      err
-    );
+    console.error(`[telegram-webhook] FAILED update=${updateId} chat=${chatId ?? '?'} ms=${Date.now() - started}`, err);
     if (chatId) {
-      await safeReply(
-        chatId,
-        '❌ Ошибка обработки команды. Попробуйте /menu через минуту.'
-      ).catch((e) => console.error('[telegram-webhook] error reply failed', e));
+      await safeReply(chatId, '❌ Ошибка обработки команды. Попробуйте /menu через минуту.').catch((e) =>
+        console.error('[telegram-webhook] error reply failed', e)
+      );
     }
   }
 }

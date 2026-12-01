@@ -48,6 +48,8 @@ type UpsertParams = {
   bindLeadId?: number;
   /** Метка соцсети ?ref= из deep link (tg-01). Пишется в Lead.acqRef только если поле пустое. */
   acqRef?: string | null;
+  /** Учётка портала из подписанного deep link (u-<userId>-<sig>). Пишется, если у лида её ещё нет. */
+  linkedUserId?: string | null;
   /** Отметить, что бот только что написал человеку (сброс окна догона). */
   botMessaged?: boolean;
 };
@@ -56,16 +58,11 @@ type UpsertParams = {
  * Создать или дополнить лид. Один лид на Telegram-чат: повторный /start и
  * свободные сообщения дополняют запись (новое сверху), а не плодят дубли.
  */
-export async function upsertBotLead(
-  ctx: BotContext,
-  params: UpsertParams
-): Promise<number | null> {
+export async function upsertBotLead(ctx: BotContext, params: UpsertParams): Promise<number | null> {
   try {
     const contact = funnelContact(ctx);
     const blockLines = [
-      params.segment
-        ? `Воронка Telegram-бота (${SEGMENT_LABEL[params.segment]} лид).`
-        : 'Диалог с Telegram-ботом.',
+      params.segment ? `Воронка Telegram-бота (${SEGMENT_LABEL[params.segment]} лид).` : 'Диалог с Telegram-ботом.',
       ...(params.choiceLabel ? [`Выбор: ${params.choiceLabel}`] : []),
       ...(params.freeform ? [`Сообщение: ${params.freeform.slice(0, 1000)}`] : []),
       ...(params.entrySource ? [`Источник: ${params.entrySource}`] : []),
@@ -95,6 +92,8 @@ export async function upsertBotLead(
         data: {
           ...dialogData,
           ...(acqRef && acqRef !== existing.acqRef ? { acqRef } : {}),
+          // Учётку не перезаписываем: первая привязка побеждает.
+          ...(params.linkedUserId && !existing.linkedUserId ? { linkedUserId: params.linkedUserId } : {}),
           message,
           // Контакт из бота полезнее пустого телефона, но телефон из формы не затираем.
           ...(existing.phone && !existing.phone.startsWith('tg:') && !existing.phone.startsWith('@')
@@ -113,6 +112,7 @@ export async function upsertBotLead(
         status: 'new',
         source: LEAD_SOURCE,
         acqRef: firstTouchRef(null, params.acqRef),
+        linkedUserId: params.linkedUserId ?? null,
         ...dialogData,
       },
     });
@@ -130,20 +130,13 @@ export async function upsertBotLead(
  * менеджер сможет позвонить, а не только писать в Telegram. Ник при этом
  * не теряем — он уходит в текст карточки.
  */
-export async function saveLeadPhone(
-  ctx: BotContext,
-  phone: string,
-  contactName?: string
-): Promise<number | null> {
+export async function saveLeadPhone(ctx: BotContext, phone: string, contactName?: string): Promise<number | null> {
   const clean = phone.replace(/[^\d+]/g, '').slice(0, 50);
   if (clean.replace(/\D/g, '').length < 10) return null;
 
   try {
     const existing = await findLeadForChat(ctx);
-    const note = [
-      `Телефон получен из Telegram: ${clean}`,
-      `Контакт в боте: ${funnelContact(ctx)}`,
-    ].join('\n');
+    const note = [`Телефон получен из Telegram: ${clean}`, `Контакт в боте: ${funnelContact(ctx)}`].join('\n');
 
     if (existing) {
       const qualifyUp =
@@ -158,7 +151,11 @@ export async function saveLeadPhone(
           telegramUsername: ctx.telegramUsername ?? null,
           respondedAt: new Date(),
           ...qualifyUp,
-          qualifyReason: `${new Date().toISOString().slice(0, 16).replace('T', ' ')} qualified: оставил телефон${existing.qualifyReason ? `\n${existing.qualifyReason}` : ''}`.slice(0, 2000),
+          qualifyReason:
+            `${new Date().toISOString().slice(0, 16).replace('T', ' ')} qualified: оставил телефон${existing.qualifyReason ? `\n${existing.qualifyReason}` : ''}`.slice(
+              0,
+              2000
+            ),
           message: `${note}\n\n— ранее —\n${existing.message ?? ''}`.slice(0, 2000),
         },
       });

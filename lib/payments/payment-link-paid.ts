@@ -7,6 +7,7 @@ import { prisma } from '@/lib/db';
 import { notifyAdminsTelegramAsync } from '@/lib/telegram-admin-notify';
 import { writePaykeeperIntegrationLog } from '@/lib/paykeeper-integration-log';
 import { sendTransactionalEmail } from '@/lib/email-service';
+import { syncLeadsAfterOrderPaid } from '@/lib/paykeeper-webhook-process';
 
 export async function markPaymentLinkPaidForOrder(orderid: string): Promise<void> {
   const order = await prisma.order.findUnique({ where: { orderNumber: orderid }, select: { id: true } });
@@ -20,8 +21,11 @@ export async function markPaymentLinkPaidForOrder(orderid: string): Promise<void
       data: { status: 'paid', paidAt: new Date() },
     });
     await writePaykeeperIntegrationLog({
-      direction: 'inbound', event: 'webhook.payment_link_paid', status: 'success',
-      orderNumber: orderid, message: `Платёжная ссылка ${paymentLink.token} оплачена`,
+      direction: 'inbound',
+      event: 'webhook.payment_link_paid',
+      status: 'success',
+      orderNumber: orderid,
+      message: `Платёжная ссылка ${paymentLink.token} оплачена`,
     });
     const product = await prisma.personalProduct.findUnique({ where: { id: paymentLink.productId } });
     if (product) {
@@ -69,6 +73,11 @@ export async function markPaymentLinkPaidForOrder(orderid: string): Promise<void
           context: { module: 'payments', entityId: paymentLink.id },
         }).catch(() => {});
       }
+      // Лиды бота, привязанные к учётке покупателя, сводим с оплатой так же, как при заказе.
+      const buyer = paymentLink.clientEmail
+        ? await prisma.user.findFirst({ where: { email: paymentLink.clientEmail.trim() }, select: { id: true } })
+        : null;
+      await syncLeadsAfterOrderPaid(orderid, paymentLink.clientEmail ?? '', buyer?.id ?? null);
     }
   }
 }
