@@ -37,11 +37,6 @@ const navLinks: NavLink[] = [
         description: 'Мышечное тестирование: 6 модулей, доступ 3 месяца, в своём темпе',
       },
       {
-        href: '/course/probuzhdenie',
-        label: 'Пробуждение',
-        description: '21 день практик осознанности — групповой и индивидуальный',
-      },
-      {
         href: '/services',
         label: 'Тарифы и цены',
         description: 'Все форматы: от бесплатного знакомства до практикума и наставничества',
@@ -141,8 +136,8 @@ export function Header() {
             const useTitle = link.shortLabel != null && link.shortLabel !== link.label;
             const desktopOnly =
               // «О подходе» — только в мобильном меню: на десктопе пунктам не хватает места,
-            // и прижатое вправо меню наезжало на логотип (≈1600px, 19.10).
-            link.href === '#method' ? 'hidden' : undefined;
+              // и прижатое вправо меню наезжало на логотип (≈1600px, 19.10).
+              link.href === '#method' ? 'hidden' : undefined;
             if (link.children && link.children.length > 0) {
               const key = link.label;
               const isOpen = openSub === key;
@@ -163,7 +158,10 @@ export function Header() {
                     onClick={() => setOpenSub(isOpen ? null : key)}
                   >
                     {compact}
-                    <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', isOpen && 'rotate-180')} aria-hidden />
+                    <ChevronDown
+                      className={cn('h-3.5 w-3.5 transition-transform', isOpen && 'rotate-180')}
+                      aria-hidden
+                    />
                   </button>
                   <AnimatePresence>
                     {isOpen ? (

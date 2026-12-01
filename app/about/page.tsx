@@ -10,12 +10,7 @@ import { buttonVariants } from '@/components/ui/button-variants';
 import { cn } from '@/lib/utils';
 import { ABOUT_MASTER } from '@/lib/content/about-master';
 import { getSystemSettings } from '@/lib/settings';
-import {
-  ENTITY_COURSE_AWAKENING,
-  ENTITY_COURSE_MAIN,
-  ENTITY_SCHOOL_DEFINITION,
-  ENTITY_SCHOOL_EXTENDED,
-} from '@/lib/seo/entity';
+import { ENTITY_COURSE_MAIN, ENTITY_SCHOOL_DEFINITION, ENTITY_SCHOOL_EXTENDED } from '@/lib/seo/entity';
 import { buildPublicPageMetadata } from '@/lib/seo/metadata-helpers';
 import { DEFAULT_OG_IMAGE_PATH, SEO_ABOUT } from '@/lib/seo/pages';
 import { normalizeSiteUrl } from '@/lib/site-url';
@@ -54,8 +49,20 @@ export default async function AboutPage() {
         imageUrl={imageAbs}
         dateModified={ABOUT_CONTENT_REVISED}
         jobTitle="Основательница школы кинезиологии АВАТЕРРА"
-        sameAs={[SOCIAL_LINKS.youtube, SOCIAL_LINKS.telegram, SOCIAL_LINKS.max, SOCIAL_LINKS.instagram, `${base}/blog/tatyana-streltsova`]}
-        knowsAbout={['прикладная кинезиология', 'мышечное тестирование', 'работа со стрессом', 'карта эмоций', 'практики осознанности']}
+        sameAs={[
+          SOCIAL_LINKS.youtube,
+          SOCIAL_LINKS.telegram,
+          SOCIAL_LINKS.max,
+          SOCIAL_LINKS.instagram,
+          `${base}/blog/tatyana-streltsova`,
+        ]}
+        knowsAbout={[
+          'прикладная кинезиология',
+          'мышечное тестирование',
+          'работа со стрессом',
+          'карта эмоций',
+          'практики осознанности',
+        ]}
         worksFor={`${base}/#organization`}
       />
       <JsonLdBreadcrumbList
@@ -86,7 +93,10 @@ export default async function AboutPage() {
             </h1>
             <p className="mt-2 text-[var(--text-muted)]">{ABOUT_MASTER.subtitle}</p>
             {ABOUT_MASTER.paragraphs.map((p, i) => (
-              <p key={p.slice(0, 32)} className={`text-[var(--text-muted)] leading-relaxed ${i === 0 ? 'mt-7' : 'mt-6'}`}>
+              <p
+                key={p.slice(0, 32)}
+                className={`text-[var(--text-muted)] leading-relaxed ${i === 0 ? 'mt-7' : 'mt-6'}`}
+              >
                 {p}
               </p>
             ))}
@@ -128,15 +138,6 @@ export default async function AboutPage() {
                 className="font-medium text-plum underline-offset-2 hover:underline"
               >
                 программа и форматы
-              </Link>
-            </li>
-            <li>
-              Курс «{ENTITY_COURSE_AWAKENING}» —{' '}
-              <Link
-                href="/course/probuzhdenie"
-                className="font-medium text-plum underline-offset-2 hover:underline"
-              >
-                3 недели осознанности
               </Link>
             </li>
             <li>

@@ -8,7 +8,6 @@ import { getPublicProducts } from '@/lib/shop/public-products';
 import { getPublishedBlogPosts } from '@/lib/content/blog-posts';
 import { FAQ_JSON_LD_ITEMS } from '@/lib/landing-faq';
 import { MT_MODULES } from '@/lib/content/course-mt-landing';
-import { PROB_WEEKS } from '@/lib/content/course-probuzhdenie';
 import { SELLER_FOOTER_LINE } from '@/lib/legal/seller';
 
 export const dynamic = 'force-dynamic';
@@ -46,8 +45,7 @@ ${features}`;
    */
   const blogPosts = await getPublishedBlogPosts();
   const blogLines = blogPosts.map((p) => {
-    const text =
-      p.body.kind === 'markdown' ? p.body.markdown : p.body.paragraphs.join('\n\n');
+    const text = p.body.kind === 'markdown' ? p.body.markdown : p.body.paragraphs.join('\n\n');
     const published = new Date(p.publishedAt).toLocaleDateString('ru-RU', {
       day: 'numeric',
       month: 'long',
@@ -74,14 +72,6 @@ ${bullets}
 ${results}`;
   });
 
-  const probWeekBlocks = PROB_WEEKS.map((w) => {
-    const bullets = w.bullets.map((b) => `- ${b}`).join('\n');
-    return `### ${w.title} — ${w.subtitle}
-${w.intro}
-
-${bullets}`;
-  });
-
   const contactsParts = [
     settings.contact_phone ? `Телефон: ${settings.contact_phone}` : null,
     `Страница контактов: ${base}/contacts`,
@@ -96,15 +86,10 @@ ${bullets}`;
 Мышечное тестирование — прикладная техника кинезиологии: по изменению тонуса мышц тело даёт отклик «да/нет». В школе его используют, чтобы присматриваться к телесному и эмоциональному напряжению через обратную связь мышц; это наблюдение, а не диагностика, и научного подтверждения точности теста пока нет. Школа учит применять подход на себе и с клиентами: основы тестирования, работа с подсознанием, разбор ошибок в материалах практикума. Практикум «Тело знает всё» проходится самостоятельно, в своём темпе, без кураторов и живых занятий.
 
 Основной практикум: «Тело знает всё» (мышечное тестирование для самостоятельного освоения, 6 модулей, доступ 3 месяца) — ${base}/course/navyki-myshechnogo-testirovaniya
-Курс «Пробуждение» (3 недели; группа 22 000 ₽, индивидуально 44 000 ₽) — ${base}/course/probuzhdenie
 
 ## Программа практикума «Тело знает всё» (по модулям)
 
 ${moduleBlocks.join('\n\n')}
-
-## Программа курса «Пробуждение» (3 недели)
-
-${probWeekBlocks.join('\n\n')}
 
 ## Тарифы и цены (актуальные, из каталога)
 

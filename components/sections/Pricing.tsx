@@ -56,21 +56,6 @@ const FALLBACK_TARIFFS: TariffItem[] = [
     ],
     popular: true,
   },
-  {
-    id: 'avaterra-master-vip',
-    slug: 'avaterra-master-vip',
-    name: '«Аватера»: Мастер. Наставничество Татьяны Стрельцовой',
-    price: 69_000,
-    description:
-      'Тариф VIP: глубокое погружение, авторские нюансы и личное время основателя с 22-летним опытом.',
-    features: [
-      'Всё из практикума «Тело знает всё»: курс и базовые дополнительные материалы',
-      'Закрытые онлайн-встречи с Татьяной Стрельцовой для узкой группы',
-      'Авторские техники и их применение на практике',
-      'Продвинутые техники, сложные кейсы, интеграция системы в жизнь',
-    ],
-    imageUrl: '/images/tariffs/avaterra-master-vip-cover.png',
-  },
 ];
 
 export function Pricing({ initialProducts }: { initialProducts?: TariffItem[] }) {
@@ -78,9 +63,7 @@ export function Pricing({ initialProducts }: { initialProducts?: TariffItem[] })
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const pricingScrollTracked = useRef(false);
   const hasServerProducts = !!initialProducts && initialProducts.length > 0;
-  const [products, setProducts] = useState<TariffItem[]>(
-    hasServerProducts ? initialProducts : FALLBACK_TARIFFS
-  );
+  const [products, setProducts] = useState<TariffItem[]>(hasServerProducts ? initialProducts : FALLBACK_TARIFFS);
   const [modalTariff, setModalTariff] = useState<TariffItem | null>(null);
 
   useEffect(() => {
@@ -145,7 +128,8 @@ export function Pricing({ initialProducts }: { initialProducts?: TariffItem[] })
             Купить курс или записаться на консультацию
           </h2>
           <p className="mt-4 max-w-2xl text-[var(--text-muted)] leading-relaxed">
-            Выберите формат: бесплатное знакомство, практикум для самостоятельного освоения или наставничество. Оплата и детали — в модальном окне.
+            Выберите формат: бесплатное знакомство, практикум для самостоятельного освоения или наставничество. Оплата и
+            детали — в модальном окне.
           </p>
 
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
@@ -195,45 +179,53 @@ export function Pricing({ initialProducts }: { initialProducts?: TariffItem[] })
                             : 'flex flex-1 flex-col p-7 md:p-8'
                         }
                       >
-                      <h3 className="font-heading text-xl font-semibold text-[var(--text)]">{tariff.name}</h3>
-                      <p className="mt-2 text-sm text-[var(--text-muted)]">{tariff.description}</p>
-                      <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
-                        {tariff.features.map((f) => (
-                          <li key={f}>• {f}</li>
-                        ))}
-                      </ul>
-                      <p className="mt-6 text-3xl font-bold text-plum">
-                        {tariff.price <= 0 ? 'Бесплатно' : `${tariff.price.toLocaleString('ru-RU')} ₽`}
-                      </p>
-                      {tariff.installmentEnabled && tariff.price >= 100 && tariff.maxInstallments && tariff.maxInstallments >= 2 && (
-                        <p className="mt-1 text-sm text-[var(--text-muted)]">
-                          Рассрочка от {Math.ceil(tariff.price / tariff.maxInstallments).toLocaleString('ru-RU')} ₽/мес
+                        <h3 className="font-heading text-xl font-semibold text-[var(--text)]">{tariff.name}</h3>
+                        <p className="mt-2 text-sm text-[var(--text-muted)]">{tariff.description}</p>
+                        <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+                          {tariff.features.map((f) => (
+                            <li key={f}>• {f}</li>
+                          ))}
+                        </ul>
+                        <p className="mt-6 text-3xl font-bold text-plum">
+                          {tariff.price <= 0 ? 'Бесплатно' : `${tariff.price.toLocaleString('ru-RU')} ₽`}
                         </p>
-                      )}
-                      <Button
-                        variant={tariff.popular ? 'landingRose' : 'landingSoft'}
-                        className="mt-6 w-full"
-                        onClick={() => setModalTariff(tariff)}
-                      >
-                        {tariff.price <= 0 ? 'Получить бесплатно' : 'Купить'}
-                      </Button>
-                      {tariff.installmentEnabled && tariff.price >= 100 && tariff.maxInstallments && tariff.maxInstallments >= 2 && (
+                        {tariff.installmentEnabled &&
+                          tariff.price >= 100 &&
+                          tariff.maxInstallments &&
+                          tariff.maxInstallments >= 2 && (
+                            <p className="mt-1 text-sm text-[var(--text-muted)]">
+                              Рассрочка от {Math.ceil(tariff.price / tariff.maxInstallments).toLocaleString('ru-RU')}{' '}
+                              ₽/мес
+                            </p>
+                          )}
                         <Button
-                          variant="ghost"
-                          className="mt-2 w-full text-plum"
+                          variant={tariff.popular ? 'landingRose' : 'landingSoft'}
+                          className="mt-6 w-full"
                           onClick={() => setModalTariff(tariff)}
                         >
-                          Купить в рассрочку от {Math.ceil(tariff.price / tariff.maxInstallments).toLocaleString('ru-RU')} ₽/мес
+                          {tariff.price <= 0 ? 'Получить бесплатно' : 'Купить'}
                         </Button>
-                      )}
-                      {tariff.slug ? (
-                        <Link
-                          href={`/services/${tariff.slug}`}
-                          className="mt-3 block text-center text-sm text-plum underline-offset-4 hover:underline"
-                        >
-                          Подробнее о тарифе
-                        </Link>
-                      ) : null}
+                        {tariff.installmentEnabled &&
+                          tariff.price >= 100 &&
+                          tariff.maxInstallments &&
+                          tariff.maxInstallments >= 2 && (
+                            <Button
+                              variant="ghost"
+                              className="mt-2 w-full text-plum"
+                              onClick={() => setModalTariff(tariff)}
+                            >
+                              Купить в рассрочку от{' '}
+                              {Math.ceil(tariff.price / tariff.maxInstallments).toLocaleString('ru-RU')} ₽/мес
+                            </Button>
+                          )}
+                        {tariff.slug ? (
+                          <Link
+                            href={`/services/${tariff.slug}`}
+                            className="mt-3 block text-center text-sm text-plum underline-offset-4 hover:underline"
+                          >
+                            Подробнее о тарифе
+                          </Link>
+                        ) : null}
                       </div>
                     </div>
                   </div>
@@ -244,11 +236,7 @@ export function Pricing({ initialProducts }: { initialProducts?: TariffItem[] })
         </motion.div>
       </section>
 
-      <PaymentModal
-        isOpen={!!modalTariff}
-        onClose={() => setModalTariff(null)}
-        tariff={modalTariff ?? undefined}
-      />
+      <PaymentModal isOpen={!!modalTariff} onClose={() => setModalTariff(null)} tariff={modalTariff ?? undefined} />
     </>
   );
 }

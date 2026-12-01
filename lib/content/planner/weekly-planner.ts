@@ -38,7 +38,7 @@ const FALLBACK_TOPICS: Record<string, string[]> = {
   practice: ['Микро-наблюдение тела в обычном дне', 'Вопрос, который возвращает в тело'],
   author: ['Школа Аватэрра — практика, а не теория', 'Опыт основательницы школы'],
   faq: ['Это эзотерика? Спокойный ответ', 'А если не получится?'],
-  course: ['Кому подойдёт «Тело знает всё»', '«Тело знает всё» или «Пробуждение»'],
+  course: ['Кому подойдёт «Тело знает всё»', '«Тело знает всё» и бесплатный «Первый тест»'],
   reflection: ['Тихий вопрос на конец недели', 'Что услышало ваше тело за неделю'],
 };
 
@@ -60,7 +60,13 @@ function endOfWeek(monday: Date): Date {
 
 function scheduleFromBrand(templates: Array<Record<string, unknown>>, postsPerWeek: number): Record<number, string> {
   const weekdayIndex: Record<string, number> = {
-    monday: 0, tuesday: 1, wednesday: 2, thursday: 3, friday: 4, saturday: 5, sunday: 6,
+    monday: 0,
+    tuesday: 1,
+    wednesday: 2,
+    thursday: 3,
+    friday: 4,
+    saturday: 5,
+    sunday: 6,
   };
   const schedule: Record<number, string> = {};
   for (const tpl of templates) {

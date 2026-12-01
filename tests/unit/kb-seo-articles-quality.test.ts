@@ -29,7 +29,7 @@ const ARTICLES: Array<{ slug: string; links: string[] }> = [
   },
   {
     slug: 'zhizn-na-avtopilote',
-    links: ['/glossary/avtopilot', '/course/probuzhdenie', '/glossary/telesnaya-pamyat'],
+    links: ['/glossary/avtopilot', '/course/navyki-myshechnogo-testirovaniya', '/glossary/telesnaya-pamyat'],
   },
 ];
 

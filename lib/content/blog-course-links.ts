@@ -5,12 +5,7 @@ import { COURSE_SLUG } from '@/lib/content/course-lynda-teaser';
 
 const courseBase = `/course/${COURSE_SLUG}`;
 
-export const BLOG_TO_COURSE_ANCHORS: Partial<
-  Record<
-    string,
-    { href: string; label: string }[]
-  >
-> = {
+export const BLOG_TO_COURSE_ANCHORS: Partial<Record<string, { href: string; label: string }[]>> = {
   'stress-hronika-ili-signal-tela': [
     {
       href: `${courseBase}#module-3`,
@@ -43,12 +38,8 @@ export const BLOG_TO_COURSE_ANCHORS: Partial<
   ],
   'probuzhdenie-21-den-osoznannosti': [
     {
-      href: '/course/probuzhdenie',
-      label: 'Программа курса «Пробуждение» — 21 день практик осознанности',
-    },
-    {
-      href: '/course/probuzhdenie#tariffs',
-      label: 'Тарифы: групповой и индивидуальный формат',
+      href: '/course/navyki-myshechnogo-testirovaniya',
+      label: 'Программа практикума «Тело знает всё»',
     },
   ],
 };
@@ -58,7 +49,15 @@ export const BLOG_TO_COURSE_ANCHORS: Partial<
  * Распределяет вес страниц на /services и создаёт путь «статья → покупка».
  */
 export const BLOG_CTA: Partial<
-  Record<string, { heading: string; text: string; primary: { href: string; label: string }; secondary?: { href: string; label: string } }>
+  Record<
+    string,
+    {
+      heading: string;
+      text: string;
+      primary: { href: string; label: string };
+      secondary?: { href: string; label: string };
+    }
+  >
 > = {
   'telo-znaet-otvet': {
     heading: 'Готовы научиться слышать своё тело?',
@@ -91,10 +90,10 @@ export const BLOG_CTA: Partial<
     secondary: { href: '/services', label: 'Выбрать тариф' },
   },
   'probuzhdenie-21-den-osoznannosti': {
-    heading: 'Пройти «Пробуждение»',
-    text: '21 день практик осознанности — в группе или индивидуально с обратной связью.',
-    primary: { href: '/services/probuzhdenie-group', label: 'Групповой формат' },
-    secondary: { href: '/services/probuzhdenie-individual', label: 'Индивидуально' },
+    heading: 'Научитесь работать с напряжением в теле',
+    text: 'Практикум «Тело знает всё» — самостоятельно, в своём темпе: 6 модулей и доступ 3 месяца.',
+    primary: { href: '/course/navyki-myshechnogo-testirovaniya', label: 'Практикум «Тело знает всё»' },
+    secondary: { href: '/services/kod-tela-start', label: 'Бесплатный «Первый тест»' },
   },
 };
 

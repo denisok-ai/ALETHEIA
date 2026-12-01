@@ -48,9 +48,7 @@ function safeDate(value: unknown): Date | undefined {
 }
 
 function newestOf(dates: (Date | null | undefined)[]): Date | undefined {
-  const ms = dates
-    .map((d) => (d ? d.getTime() : NaN))
-    .filter((t) => Number.isFinite(t));
+  const ms = dates.map((d) => (d ? d.getTime() : NaN)).filter((t) => Number.isFinite(t));
   return ms.length ? new Date(Math.max(...ms)) : undefined;
 }
 
@@ -71,10 +69,9 @@ function newestOf(dates: (Date | null | undefined)[]): Date | undefined {
  */
 const CONTENT_REVISED: Record<string, string> = {
   '/course/navyki-myshechnogo-testirovaniya': '2026-10-25',
-  '/course/probuzhdenie': '2026-10-25',
-  '/about': '2026-10-25',
-  '/faq': '2026-07-16',
-  '/obuchenie-kineziologii-onlajn': '2026-10-18',
+  '/about': '2026-12-01',
+  '/faq': '2026-12-01',
+  '/obuchenie-kineziologii-onlajn': '2026-12-01',
   '/contacts': '2026-10-13',
   '/news': '2026-07-19',
   '/oferta': '2026-10-13',
@@ -101,7 +98,7 @@ const PRODUCT_TEMPLATE_REVISED = new Date('2026-10-25');
  * самих секций главной (24.10.2026 — блоки «Словарь» и «Свежее в блоге») туда не
  * попадает. Обновлять при каждой правке содержимого главной.
  */
-const HOME_TEMPLATE_REVISED = new Date('2026-10-25');
+const HOME_TEMPLATE_REVISED = new Date('2026-12-01');
 
 /** Базовая дата словаря; переписанный термин несёт свою `revised`, индекс — самую свежую. */
 const GLOSSARY_REVISED = new Date('2026-09-24');
@@ -109,7 +106,6 @@ const GLOSSARY_REVISED = new Date('2026-09-24');
 /** Статические страницы раздела «pages» (главная и новости добавляются отдельно). */
 const STATIC_PAGES: { path: string; changeFrequency: ChangeFrequency; priority: number }[] = [
   { path: '/course/navyki-myshechnogo-testirovaniya', changeFrequency: 'weekly', priority: 0.85 },
-  { path: '/course/probuzhdenie', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faq', changeFrequency: 'monthly', priority: 0.72 },
   { path: '/obuchenie-kineziologii-onlajn', changeFrequency: 'monthly', priority: 0.8 },
@@ -134,10 +130,7 @@ export function buildSitemapSections(src: SitemapSource): Record<SitemapSectionI
   const abs = (path: string) => `${base}${path || '/'}`;
 
   const newestPost = newestOf(src.blogPosts.map((p) => safeDate(p.publishedAt)));
-  const newestProduct = newestOf([
-    ...src.products.map((p) => safeDate(p.updatedAt)),
-    PRODUCT_TEMPLATE_REVISED,
-  ]);
+  const newestProduct = newestOf([...src.products.map((p) => safeDate(p.updatedAt)), PRODUCT_TEMPLATE_REVISED]);
   // Дата раздела «Блог» и «Услуги» — из самых свежих записей; главная — из обоих.
   const derived: Record<string, Date | undefined> = {
     '/blog': newestPost,
@@ -152,9 +145,7 @@ export function buildSitemapSections(src: SitemapSource): Record<SitemapSectionI
     ...STATIC_PAGES.map(({ path, changeFrequency, priority }) =>
       item(abs(path), sectionLastmod(path), changeFrequency, priority)
     ),
-    ...src.publications.map((p) =>
-      item(abs(`/news/${p.id}`), safeDate(p.updatedAt), 'weekly', 0.7)
-    ),
+    ...src.publications.map((p) => item(abs(`/news/${p.id}`), safeDate(p.updatedAt), 'weekly', 0.7)),
   ];
 
   const services: SitemapItem[] = [

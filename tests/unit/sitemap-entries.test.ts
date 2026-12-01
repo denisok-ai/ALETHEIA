@@ -53,10 +53,14 @@ describe('карта сайта: отбор адресов по разделам
     const s = buildSitemapSections(fixture());
     expect(urlsOf(s.pages)).toContain(`${BASE}/`);
     expect(urlsOf(s.pages)).toContain(`${BASE}/course/navyki-myshechnogo-testirovaniya`);
-    expect(urlsOf(s.pages)).toContain(`${BASE}/course/probuzhdenie`);
+    expect(urlsOf(s.pages)).not.toContain(`${BASE}/course/probuzhdenie`); // курс снят с продажи 01.12.2026
     expect(urlsOf(s.pages)).not.toContain(`${BASE}/services`);
     expect(urlsOf(s.pages)).not.toContain(`${BASE}/blog`);
-    expect(urlsOf(s.services)).toEqual([`${BASE}/services`, `${BASE}/services/navyki-prakt`, `${BASE}/services/probuzhdenie-pro`]);
+    expect(urlsOf(s.services)).toEqual([
+      `${BASE}/services`,
+      `${BASE}/services/navyki-prakt`,
+      `${BASE}/services/probuzhdenie-pro`,
+    ]);
     expect(urlsOf(s.blog)).toEqual([
       `${BASE}/blog`,
       `${BASE}/temy/myshechnoe-testirovanie`,
@@ -76,7 +80,6 @@ describe('карта сайта: отбор адресов по разделам
     const prior = [
       '/',
       '/course/navyki-myshechnogo-testirovaniya',
-      '/course/probuzhdenie',
       '/services',
       '/about',
       '/blog',
@@ -98,8 +101,8 @@ describe('карта сайта: отбор адресов по разделам
 
   it('число адресов по разделам: страницы, услуги, статьи, словарь', () => {
     const s = buildSitemapSections(fixture());
-    // главная + 9 статических + 1 новость; /services + 2 услуги; /blog + 3 статьи + 3 хаба тем; /glossary + термины
-    expect(s.pages).toHaveLength(11);
+    // главная + 8 статических + 1 новость (курс «Пробуждение» снят с карты 01.12.2026); /services + 2 услуги; /blog + 3 статьи + 3 хаба тем; /glossary + термины
+    expect(s.pages).toHaveLength(10);
     expect(s.services).toHaveLength(3);
     expect(s.blog).toHaveLength(7);
     expect(s.glossary).toHaveLength(GLOSSARY_TERMS.length + 1);
@@ -114,20 +117,24 @@ describe('карта сайта: отбор адресов по разделам
   it('раздел блога и главная берут самую свежую дату из своих записей', () => {
     const s = buildSitemapSections(fixture());
     expect(find(s.blog, `${BASE}/blog`)?.lastModified?.toISOString()).toBe('2026-10-20T08:00:00.000Z');
-    // Главная — самая свежая из статей, услуг (с «этажом» шаблона тарифов, 25.10) и своего «этажа» (24.10).
-    expect(find(s.pages, `${BASE}/`)?.lastModified?.toISOString()).toBe('2026-10-25T00:00:00.000Z');
+    // Главная — самая свежая из статей, услуг (с «этажом» шаблона тарифов, 25.10) и своего «этажа» (01.12: снятие курсов с витрины).
+    expect(find(s.pages, `${BASE}/`)?.lastModified?.toISOString()).toBe('2026-12-01T00:00:00.000Z');
   });
 
   it('lastmod статьи учитывает правку в БД (updatedAt), как dateModified на странице', () => {
     const s = buildSitemapSections(
-      fixture({ blogPosts: [{ slug: 'edited', publishedAt: '2026-09-01T09:00:00.000Z', updatedAt: '2026-10-21T15:00:00.000Z' }] })
+      fixture({
+        blogPosts: [{ slug: 'edited', publishedAt: '2026-09-01T09:00:00.000Z', updatedAt: '2026-10-21T15:00:00.000Z' }],
+      })
     );
     expect(find(s.blog, `${BASE}/blog/edited`)?.lastModified?.toISOString()).toBe('2026-10-21T15:00:00.000Z');
   });
 
   it('главная берёт статью, если она свежее «этажа» шаблона', () => {
-    const s = buildSitemapSections(fixture({ blogPosts: [{ slug: 'fresh', publishedAt: '2026-11-02T09:00:00.000Z' }] }));
-    expect(find(s.pages, `${BASE}/`)?.lastModified?.toISOString()).toBe('2026-11-02T09:00:00.000Z');
+    const s = buildSitemapSections(
+      fixture({ blogPosts: [{ slug: 'fresh', publishedAt: '2026-12-02T09:00:00.000Z' }] })
+    );
+    expect(find(s.pages, `${BASE}/`)?.lastModified?.toISOString()).toBe('2026-12-02T09:00:00.000Z');
   });
 
   it('без статей /blog выходит без lastmod и не падает', () => {

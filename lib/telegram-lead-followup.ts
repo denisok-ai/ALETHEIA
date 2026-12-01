@@ -29,7 +29,7 @@ const COLD_TOUCH_STAGE = 1;
 const LINK_WHAT_IS = 'https://avaterra.pro/blog/chto-takoe-myshechnoe-testirovanie';
 
 const LINK_BODY = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
-const LINK_AWAKENING = 'https://avaterra.pro/course/probuzhdenie';
+const LINK_FREE = 'https://avaterra.pro/services/kod-tela-start';
 const LINK_FAQ = 'https://avaterra.pro/faq';
 
 type Stage = 1 | 2 | 3;
@@ -48,14 +48,14 @@ function followupText(stage: Stage, segment: string | null): string {
         'личная ситуация, или вы помогающий специалист и берёте подход в работу?',
       '',
       `Пока можно посмотреть программы: <a href="${LINK_BODY}">«Тело знает всё»</a> · ` +
-        `<a href="${LINK_AWAKENING}">«Пробуждение»</a> · <a href="${LINK_FAQ}">частые вопросы</a>.`,
+        `<a href="${LINK_FREE}">«Первый тест»</a> · <a href="${LINK_FAQ}">частые вопросы</a>.`,
     ].join('\n');
   }
   return [
     'Не буду больше напоминать — просто оставлю всё нужное в одном месте.',
     '',
     `• <a href="${LINK_BODY}">«Тело знает всё»</a> — практикум мышечного тестирования: 5 000 ₽, доступ 3 месяца, в своём темпе.`,
-    `• <a href="${LINK_AWAKENING}">«Пробуждение»</a> — 21 день практик, в группе или индивидуально.`,
+    `• <a href="${LINK_FREE}">«Первый тест»</a> — знакомство с подходом на себе, бесплатно.`,
     `• <a href="${LINK_FAQ}">Ответы на частые вопросы</a>.`,
     '',
     'Захотите вернуться к разговору — просто напишите сюда, я на связи.',
@@ -71,7 +71,7 @@ function followupKeyboard(stage: Stage) {
   if (stage === 1) {
     rows.push([{ text: '💬 Написать менеджеру', url: `${TELEGRAM_BOT_URL}?start=write` }]);
   } else {
-    rows.push([{ text: '🌿 «Пробуждение» (21 день)', url: LINK_AWAKENING }]);
+    rows.push([{ text: '🆓 «Первый тест» (бесплатно)', url: LINK_FREE }]);
   }
   return { inline_keyboard: rows };
 }

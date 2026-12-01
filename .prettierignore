@@ -10,3 +10,6 @@ package-lock.json
 CHANGELOG.md
 docs/
 *.min.js
+# YAML с правилами школы: Prettier меняет кавычки, а тесты prohibited_phrases сверяют текст (01.12.2026).
+*.yaml
+*.yml

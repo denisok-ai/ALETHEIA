@@ -5,8 +5,7 @@
  * Задаётся в `.env`: `NEXT_PUBLIC_COURSE_CHECKOUT_URL` (полный `https://...` для внешней платформы).
  * Если не задан — блок «Цены» на этом сайте.
  */
-export const COURSE_CHECKOUT_URL =
-  process.env.NEXT_PUBLIC_COURSE_CHECKOUT_URL?.trim() || '/#pricing';
+export const COURSE_CHECKOUT_URL = process.env.NEXT_PUBLIC_COURSE_CHECKOUT_URL?.trim() || '/#pricing';
 
 /** Абсолютный URL для JSON-LD и чата, если `COURSE_CHECKOUT_URL` относительный (`/#...`). */
 export function absoluteCourseCheckoutUrl(siteOrigin: string): string {
@@ -21,8 +20,7 @@ export const COURSE_SLUG = 'navyki-myshechnogo-testirovaniya';
 export const courseIntro = {
   title: 'Навыки мышечного тестирования и работа с подсознанием',
   lead: `«Навыки мышечного тестирования и работа с подсознанием» — это практический 2-месячный курс, который учит «разговаривать» с телом без слов. Вы освоите инструмент, с помощью которого можно находить скрытые источники стресса и напряжения; работать с эмоциями, которые «застряли» в теле; возвращаться к корням проблем — даже в детство или перинатальный период; проверять результаты работы объективно, по шкале от 0 до 100%.`,
-  bonuses:
-    '6 живых занятий с куратором + 2 сессии с автором методики. Доступ к материалам — 3 месяца.',
+  bonuses: '6 живых занятий с куратором + 2 сессии с автором методики. Доступ к материалам — 3 месяца.',
 };
 
 export const courseModules: { title: string; teaser: string; detail: string }[] = [
@@ -40,15 +38,13 @@ export const courseModules: { title: string; teaser: string; detail: string }[] 
   },
   {
     title: 'Раздел 3: Энергетический заряд',
-    teaser:
-      '«Проблема не решается, потому что мотивация — 30%? Тело уже знает ответ. Нужно только спросить».',
+    teaser: '«Проблема не решается, потому что мотивация — 30%? Тело уже знает ответ. Нужно только спросить».',
     detail:
       'Вы освоите шкалу напряжения и научитесь тестировать «честность» своих желаний. Алгоритм работы с низкой мотивацией — в платном модуле.',
   },
   {
     title: 'Раздел 4: Лобный обхват',
-    teaser:
-      '«Одна техника — и нервная система переключается из режима „бей/беги" в режим „осознанность"».',
+    teaser: '«Одна техника — и нервная система переключается из режима „бей/беги" в режим „осознанность"».',
     detail:
       'Вы узнаете нейрофизиологический секрет, почему рука на лбу меняет состояние мозга. Тонкости дыхания и точки баланса — на живых сессиях.',
   },
@@ -89,8 +85,7 @@ export const blogPostsMeta = [
   {
     slug: 'mify-o-myshechnom-testirovanii',
     title: '3 мифа о мышечном тестировании: разоблачение',
-    description:
-      'Эзотерика или нейрофизиология? Нужен ли дар? Разбираем заблуждения и факты.',
+    description: 'Эзотерика или нейрофизиология? Нужен ли дар? Разбираем заблуждения и факты.',
     publishedAt: '2026-04-05T12:00:00+03:00',
     ogImage: '/images/og/blog-mify-o-myshechnom-testirovanii.png',
   },
@@ -123,9 +118,7 @@ export const blogPostsMeta = [
 export type BlogPostSlug = (typeof blogPostsMeta)[number]['slug'];
 
 /** Тело статьи: абзацы или Markdown (подзаголовки, списки). */
-export type BlogArticleBody =
-  | { h1: string; paragraphs: string[] }
-  | { h1: string; markdown: string };
+export type BlogArticleBody = { h1: string; paragraphs: string[] } | { h1: string; markdown: string };
 
 export const blogArticleBodies: Record<BlogPostSlug, BlogArticleBody> = {
   'telo-znaet-otvet': {
@@ -257,7 +250,7 @@ export const blogArticleBodies: Record<BlogPostSlug, BlogArticleBody> = {
 
 ---
 
-Если вы чувствуете, что готовы выйти из режима автопилота — изучите программу подробнее на [странице курса «Пробуждение»](/course/probuzhdenie).
+Если вы чувствуете, что готовы выйти из режима автопилота — изучите программу подробнее на [странице практикума «Тело знает всё»](/course/navyki-myshechnogo-testirovaniya).
 
 Это не очередной марафон.
 

@@ -15,7 +15,7 @@ base="$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)"
 mapfile -t files < <(
   { git diff --name-only --diff-filter=ACMR "$base"; git diff --name-only --diff-filter=ACMR; git diff --name-only --cached --diff-filter=ACMR; git ls-files --others --exclude-standard; } \
     | sort -u \
-    | grep -E '\.(ts|tsx|js|jsx|mjs|cjs|json|css|yml|yaml)$' \
+    | grep -E '\.(ts|tsx|js|jsx|mjs|cjs|json|css)$' \
     | while read -r f; do [[ -f "$f" ]] && echo "$f"; done
 )
 

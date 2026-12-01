@@ -28,7 +28,16 @@ const TITLE = 'Обучение кинезиологии онлайн — из �
 const DESCRIPTION =
   'Обучение кинезиологии онлайн в школе Аватэрра: практикум мышечного тестирования для самостоятельного освоения. 6 модулей, доступ 3 месяца, из любого города.';
 
-const CITIES = ['Москва', 'Санкт-Петербург', 'Екатеринбург', 'Новосибирск', 'Казань', 'Краснодар', 'Нижний Новгород', 'Самара'];
+const CITIES = [
+  'Москва',
+  'Санкт-Петербург',
+  'Екатеринбург',
+  'Новосибирск',
+  'Казань',
+  'Краснодар',
+  'Нижний Новгород',
+  'Самара',
+];
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -108,17 +117,18 @@ export default async function OnlineKinesiologyPage() {
             <Link href="/course/navyki-myshechnogo-testirovaniya" className={linkClass}>
               странице практикума «Тело знает всё»
             </Link>
-            , там же — лист ожидания личной работы с мастером. Если ближе мягкий вход через практики присутствия,
-            посмотрите{' '}
-            <Link href="/course/probuzhdenie" className={linkClass}>
-              «Пробуждение»
-            </Link>{' '}
-            (3 недели, около 15 минут в день).
+            , там же — лист ожидания личной работы с мастером. Для знакомства без оплаты есть{' '}
+            <Link href="/services/kod-tela-start" className={linkClass}>
+              бесплатный «Первый тест»
+            </Link>
+            .
           </p>
         </section>
 
         <section className="mt-10">
-          <h2 className="font-heading text-2xl font-semibold text-[var(--text)]">Почему мышечное тестирование можно освоить самостоятельно</h2>
+          <h2 className="font-heading text-2xl font-semibold text-[var(--text)]">
+            Почему мышечное тестирование можно освоить самостоятельно
+          </h2>
           <p className="mt-4 leading-relaxed text-[var(--text-muted)]">
             Навык начинается с работы на себе: для первых шагов не нужен второй человек — есть{' '}
             <Link href="/blog/myshechnoe-testirovanie-na-sebe" className={linkClass}>
@@ -128,8 +138,8 @@ export default async function OnlineKinesiologyPage() {
             <Link href="/glossary/sverka-balansa" className={linkClass}>
               сверка баланса
             </Link>
-            , а разбор ошибок и типичных вопросов собран в материалах практикума. Термины, которые встречаются в
-            курсе, собраны в{' '}
+            , а разбор ошибок и типичных вопросов собран в материалах практикума. Термины, которые встречаются в курсе,
+            собраны в{' '}
             <Link href="/glossary" className={linkClass}>
               глоссарии
             </Link>

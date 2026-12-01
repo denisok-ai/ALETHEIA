@@ -6,15 +6,7 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /** Как у Next без «внешнего» @opentelemetry/api: иначе dev бандлит OTEL в vendor-chunks и worker падает с MODULE_NOT_FOUND. */
-const nextCompiledOtelApi = join(
-  __dirname,
-  'node_modules',
-  'next',
-  'dist',
-  'compiled',
-  '@opentelemetry',
-  'api',
-);
+const nextCompiledOtelApi = join(__dirname, 'node_modules', 'next', 'dist', 'compiled', '@opentelemetry', 'api');
 const pkg = JSON.parse(readFileSync(join(__dirname, 'package.json'), 'utf8'));
 
 function shortGitRef(raw) {
@@ -80,16 +72,44 @@ const nextConfig = {
         destination: '/course/navyki-myshechnogo-testirovaniya',
         permanent: true,
       },
-      /** Основной лендинг курса: /course/probuzhdenie */
+      /**
+       * «Пробуждение» снято с продажи 01.12.2026 (решение владельца, временно).
+       * Адреса курса ведут на практикум «Тело знает всё». Чтобы вернуть курс — удалить
+       * этот блок: страница app/course/probuzhdenie и тексты программы не удалены.
+       */
+      {
+        source: '/course/probuzhdenie',
+        destination: '/services/telo-znaet-vse',
+        permanent: true,
+      },
       {
         source: '/course/probuzhdenie-berlinska',
-        destination: '/course/probuzhdenie',
+        destination: '/services/telo-znaet-vse',
         permanent: true,
       },
       {
         source: '/course/probuzhdenie-spokoynaya',
-        destination: '/course/probuzhdenie',
+        destination: '/services/telo-znaet-vse',
         permanent: true,
+      },
+      /**
+       * Статьи блога, которые продают «Пробуждение» (снято 01.12.2026). Временный редирект (307):
+       * браузеры его не кэшируют надолго, при возврате курса его легко убрать.
+       */
+      {
+        source: '/blog/probuzhdenie-21-den-osoznannosti',
+        destination: '/services/telo-znaet-vse',
+        permanent: false,
+      },
+      {
+        source: '/blog/gruppovoy-ili-individualnyy-format',
+        destination: '/services/telo-znaet-vse',
+        permanent: false,
+      },
+      {
+        source: '/blog/kak-vybrat-kurs-avaterra',
+        destination: '/services/telo-znaet-vse',
+        permanent: false,
       },
       /**
        * «Практик» снят с витрины 13.10.2026 (эксперимент «Тысяча»), его заменил практикум
@@ -148,14 +168,7 @@ const nextConfig = {
    * Dev: без этого Next.js блокирует `/_next/*` для origin туннеля → ChunkLoadError при открытии через trycloudflare / localtunnel.
    * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
    */
-  allowedDevOrigins: [
-    '127.0.0.1',
-    '::1',
-    '*.trycloudflare.com',
-    '*.loca.lt',
-    '*.ngrok-free.app',
-    '*.ngrok.io',
-  ],
+  allowedDevOrigins: ['127.0.0.1', '::1', '*.trycloudflare.com', '*.loca.lt', '*.ngrok-free.app', '*.ngrok.io'],
   // instrumentation / server: встроенный `crypto` не должен резолвиться как npm-пакет.
   webpack: (config, { isServer }) => {
     if (!isServer) return config;

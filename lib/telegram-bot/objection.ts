@@ -13,11 +13,17 @@ import { prisma } from '@/lib/db';
 export type Objection = 'price' | 'time' | 'doubt' | 'trust' | 'fit' | 'later';
 
 const PATTERNS: Array<{ type: Objection; re: RegExp }> = [
-  { type: 'price', re: /(дорог|дороговато|не потяну|нет денег|нет средств|дороговизна|дешевле|скидк|цена высок|не по карману)/i },
+  {
+    type: 'price',
+    re: /(дорог|дороговато|не потяну|нет денег|нет средств|дороговизна|дешевле|скидк|цена высок|не по карману)/i,
+  },
   { type: 'time', re: /(нет времени|некогда|не успеваю|занят|нет сил на это|времени нет)/i },
   { type: 'later', re: /(потом|позже|не сейчас|в другой раз|когда-нибудь|попозже|позднее)/i },
   { type: 'doubt', re: /(сомнева|не уверен|надо подумать|подумаю|не решил|засомнев|ещё думаю|пока думаю)/i },
-  { type: 'trust', re: /(не верю|боюсь что не|а вдруг не поможет|гаранти|страшно|обман|точно поможет|это вообще работает)/i },
+  {
+    type: 'trust',
+    re: /(не верю|боюсь что не|а вдруг не поможет|гаранти|страшно|обман|точно поможет|это вообще работает)/i,
+  },
   { type: 'fit', re: /(не подход|не моё|не для меня|не то что|не уверен что мне)/i },
 ];
 
@@ -51,7 +57,7 @@ export const OBJECTION_REPLY: Record<Objection, string> = {
     'Мы не лечим и честно говорим о границах подхода.',
   fit:
     'Спасибо, что сказали. Расскажите, какой у вас запрос, — подскажу, подойдёт ли подход ' +
-    'или вам ближе другой формат, например «Пробуждение».',
+    'или вам подойдёт другой путь — например, бесплатный «Первый тест».',
 };
 
 /** Найти возражение в тексте. null — не похоже на возражение. */
@@ -95,9 +101,7 @@ export async function fetchObjections(hours = 168): Promise<ObjectionSummary> {
       const type = (r.diff?.split(':')[0] ?? '') as Objection;
       if (OBJECTION_LABEL[type]) counts.set(type, (counts.get(type) ?? 0) + 1);
     }
-    const byType = [...counts.entries()]
-      .map(([type, count]) => ({ type, count }))
-      .sort((a, b) => b.count - a.count);
+    const byType = [...counts.entries()].map(([type, count]) => ({ type, count })).sort((a, b) => b.count - a.count);
     return { total: rows.length, byType };
   } catch (e) {
     console.error('[objection] fetch:', e);

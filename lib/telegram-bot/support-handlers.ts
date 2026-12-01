@@ -4,7 +4,13 @@
 import { getTelegramBotUsername } from '@/lib/telegram';
 import type { BotContext } from './types';
 import { getBotSiteSettings } from './settings-cache';
-import { backToMainKeyboard, faqCategoriesKeyboard, faqCategoryBackKeyboard, supportDeepLinkKeyboard, userMainMenuKeyboard } from './keyboards';
+import {
+  backToMainKeyboard,
+  faqCategoriesKeyboard,
+  faqCategoryBackKeyboard,
+  supportDeepLinkKeyboard,
+  userMainMenuKeyboard,
+} from './keyboards';
 import {
   fetchGuestTicketsByTelegramMeta,
   fetchUserCertificates,
@@ -14,11 +20,7 @@ import {
   fetchUserNotifications,
   fetchUserInstallmentSchedule,
 } from './queries';
-import {
-  findUserByTelegramId,
-  getOrCreateTelegramGuestUser,
-  linkTelegramToUser,
-} from './auth';
+import { findUserByTelegramId, getOrCreateTelegramGuestUser, linkTelegramToUser } from './auth';
 import { clearBotSession, getBotSession, setSessionState } from './session';
 import { createTelegramSupportTicket } from './ticket-service';
 import { botReply } from './messaging';
@@ -53,11 +55,9 @@ export async function handleProgress(ctx: BotContext): Promise<void> {
   }
   const user = await findUserByTelegramId(ctx.telegramUserId);
   if (!user) {
-    await botReply(
-      ctx,
-      '📚 Аккаунт не найден. Укажите ваш Telegram ID в профиле портала или /link email@example.com',
-      { replyMarkup: backToMainKeyboard() }
-    );
+    await botReply(ctx, '📚 Аккаунт не найден. Укажите ваш Telegram ID в профиле портала или /link email@example.com', {
+      replyMarkup: backToMainKeyboard(),
+    });
     return;
   }
 
@@ -73,7 +73,10 @@ export async function handleProgress(ctx: BotContext): Promise<void> {
 
   const lines = rows.map((r) => {
     const done = r.completedAt ? ' ✅ завершён' : '';
-    const bar = r.percent >= 100 ? '██████████' : '█'.repeat(Math.floor(r.percent / 10)) + '░'.repeat(10 - Math.floor(r.percent / 10));
+    const bar =
+      r.percent >= 100
+        ? '██████████'
+        : '█'.repeat(Math.floor(r.percent / 10)) + '░'.repeat(10 - Math.floor(r.percent / 10));
     return `• <b>${escapeHtml(r.courseTitle)}</b>${done}\n  ${bar} ${r.percent}%\n  ${r.completedLessons}/${r.totalLessons} уроков`;
   });
   const { siteUrl } = await getBotSiteSettings();
@@ -99,11 +102,9 @@ export async function handleCertificates(ctx: BotContext): Promise<void> {
 
   const certs = await fetchUserCertificates(user.id);
   if (certs.length === 0) {
-    await botReply(
-      ctx,
-      '🎓 Сертификатов пока нет.\n\nОни выдаются после полного прохождения курса.',
-      { replyMarkup: backToMainKeyboard() }
-    );
+    await botReply(ctx, '🎓 Сертификатов пока нет.\n\nОни выдаются после полного прохождения курса.', {
+      replyMarkup: backToMainKeyboard(),
+    });
     return;
   }
 
@@ -171,7 +172,8 @@ export async function handleSupportMessage(ctx: BotContext, message: string): Pr
     });
 
     const { siteUrl } = await getBotSiteSettings();
-    const portalLink = linked && siteUrl ? `\n\n<a href="${siteUrl}/portal/student/support/${ticketId}">Открыть обращение</a>` : '';
+    const portalLink =
+      linked && siteUrl ? `\n\n<a href="${siteUrl}/portal/student/support/${ticketId}">Открыть обращение</a>` : '';
 
     await botReply(
       ctx,
@@ -180,11 +182,10 @@ export async function handleSupportMessage(ctx: BotContext, message: string): Pr
     );
   } catch (e) {
     console.error('[telegram-bot] create ticket', e);
-    await botReply(
-      ctx,
-      '❌ Не удалось создать обращение. Попробуйте позже или напишите на email с сайта.',
-      { replyMarkup: backToMainKeyboard(), forceNew: true }
-    );
+    await botReply(ctx, '❌ Не удалось создать обращение. Попробуйте позже или напишите на email с сайта.', {
+      replyMarkup: backToMainKeyboard(),
+      forceNew: true,
+    });
   }
 }
 
@@ -209,11 +210,9 @@ export async function handleTicketStatus(ctx: BotContext): Promise<void> {
   }
 
   if (tickets.length === 0) {
-    await botReply(
-      ctx,
-      '📋 У вас нет открытых обращений.\n\nСоздайте новое через «💬 Написать в поддержку».',
-      { replyMarkup: backToMainKeyboard() }
-    );
+    await botReply(ctx, '📋 У вас нет открытых обращений.\n\nСоздайте новое через «💬 Написать в поддержку».', {
+      replyMarkup: backToMainKeyboard(),
+    });
     return;
   }
 
@@ -269,11 +268,9 @@ export async function handleLinkCommand(ctx: BotContext, emailArg?: string): Pro
     return;
   }
   if (!emailArg?.includes('@')) {
-    await botReply(
-      ctx,
-      'Использование: /link email@example.com\n\nEmail должен совпадать с регистрацией на портале.',
-      { replyMarkup: backToMainKeyboard() }
-    );
+    await botReply(ctx, 'Использование: /link email@example.com\n\nEmail должен совпадать с регистрацией на портале.', {
+      replyMarkup: backToMainKeyboard(),
+    });
     return;
   }
   const r = await linkTelegramToUser(emailArg, ctx.telegramUserId);
@@ -330,7 +327,7 @@ export async function handleCourses(ctx: BotContext): Promise<void> {
     const price = c.price ? `${c.price.toLocaleString('ru-RU')} ₽` : 'Бесплатно';
     return `📚 <b>${escapeHtml(c.title)}</b>\n   ${price}${c.description ? `\n   ${escapeHtml(c.description.slice(0, 100))}` : ''}`;
   });
-  const footer = siteUrl ? `\n\n<a href="${siteUrl}/course/probuzhdenie">Перейти на сайт</a>` : '';
+  const footer = siteUrl ? `\n\n<a href="${siteUrl}/services/telo-znaet-vse">Перейти на сайт</a>` : '';
   await botReply(ctx, `<b>Каталог курсов</b>\n\n${lines.join('\n\n')}${footer}`, {
     replyMarkup: backToMainKeyboard(),
   });

@@ -23,14 +23,14 @@ export type FunnelSegment = 'info' | 'warm' | 'hot';
 
 const LINK_ABOUT = 'https://avaterra.pro/about';
 const LINK_BODY = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
-const LINK_AWAKENING = 'https://avaterra.pro/course/probuzhdenie';
+const LINK_FREE = 'https://avaterra.pro/services/kod-tela-start';
 const LINK_FAQ = 'https://avaterra.pro/faq';
 const LINK_BLOG = 'https://avaterra.pro/blog/pervye-shagi-myshechnogo-testirovaniya';
 
 export const FUNNEL_WELCOME_TEXT =
   'Здравствуйте! Я бот <b>AVATERRA</b> — Phygital-школы мышечного тестирования.\n\n' +
   '<i>Тело помнит всё.</i> Помогу понять, что вам сейчас ближе: освоить подход в практикуме «Тело знает всё», ' +
-  'практики «Пробуждения» или просто разобраться с вопросами.\n\n' +
+  'начать с бесплатного «Первого теста» или просто разобраться с вопросами.\n\n' +
   'Выберите вариант — пришлю подходящие материалы или передам команде.';
 
 export const FUNNEL_CHOICE_LABELS: Record<FunnelChoice, string> = {
@@ -46,7 +46,7 @@ const FUNNEL_RESPONSES: Record<FunnelChoice, { text: string; notifyAdmin: boolea
       `• Что такое мышечное тестирование: <a href="${LINK_ABOUT}">avaterra.pro/about</a>\n` +
       `• Первые шаги: <a href="${LINK_BLOG}">читать в блоге</a>\n` +
       `• Практикум «Тело знает всё»: <a href="${LINK_BODY}">страница курса</a>\n` +
-      `• Практики «Пробуждение» (21 день): <a href="${LINK_AWAKENING}">страница курса</a>\n` +
+      `• Бесплатный «Первый тест»: <a href="${LINK_FREE}">страница</a>\n` +
       `• Ответы на частые вопросы: <a href="${LINK_FAQ}">avaterra.pro/faq</a>\n\n` +
       'Если появятся вопросы — напишите сюда или нажмите «💬 Написать в поддержку» в меню.',
     notifyAdmin: false,
@@ -57,7 +57,7 @@ const FUNNEL_RESPONSES: Record<FunnelChoice, { text: string; notifyAdmin: boolea
       'Понимаю — выбрать формат важно. Расскажите коротко, что именно хочется решить с помощью практики? ' +
       'Я передам команде, и вам ответит специалист.\n\n' +
       `Пока можно посмотреть: <a href="${LINK_BODY}">«Тело знает всё»</a> · ` +
-      `<a href="${LINK_AWAKENING}">«Пробуждение»</a> · <a href="${LINK_FAQ}">FAQ</a>\n\n` +
+      `<a href="${LINK_FREE}">«Первый тест»</a> · <a href="${LINK_FAQ}">FAQ</a>\n\n` +
       'Можете отправить текстовое сообщение.',
     notifyAdmin: true,
     segment: 'warm',
@@ -66,8 +66,7 @@ const FUNNEL_RESPONSES: Record<FunnelChoice, { text: string; notifyAdmin: boolea
     text:
       'Отлично, что вы готовы! Один уточняющий вопрос: когда планируете начать — ' +
       'сейчас или позже?\n\n' +
-      `Программы на выбор: <a href="${LINK_BODY}">«Тело знает всё»</a> · ` +
-      `<a href="${LINK_AWAKENING}">«Пробуждение»</a>\n\n` +
+      `Программа: <a href="${LINK_BODY}">«Тело знает всё»</a>\n\n` +
       'Просто напишите ответ ниже — передам менеджеру.',
     notifyAdmin: true,
     segment: 'hot',

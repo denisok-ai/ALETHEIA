@@ -27,9 +27,7 @@ export async function GET() {
     (p) => `- [${p.title}](${base}/blog/${p.slug}): ${p.description}`
   );
 
-  const glossaryLines = getGlossarySorted().map(
-    (t) => `- [${t.term}](${base}/glossary/${t.slug}): ${t.short}`
-  );
+  const glossaryLines = getGlossarySorted().map((t) => `- [${t.term}](${base}/glossary/${t.slug}): ${t.short}`);
 
   const text = `# AVATERRA (АВАТЕРРА)
 
@@ -37,7 +35,6 @@ export async function GET() {
 
 ## Курсы и продукты
 - [Тело знает всё — практикум мышечного тестирования](${base}/course/navyki-myshechnogo-testirovaniya): практикум для самостоятельного освоения — 6 модулей, доступ 3 месяца, в своём темпе, без кураторов и живых занятий; программа, форматы, отзывы
-- [Курс «Пробуждение»](${base}/course/probuzhdenie): 3-недельная программа; группа 22 000 ₽, индивидуально 44 000 ₽
 - [Каталог тарифов и услуг](${base}/services): актуальные цены и состав всех тарифов
 ${productLines.join('\n')}
 

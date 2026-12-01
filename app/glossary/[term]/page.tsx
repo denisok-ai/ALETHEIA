@@ -17,7 +17,6 @@ type Props = { params: Promise<{ term: string }> };
 
 const COURSE_LABEL: Record<string, string> = {
   'navyki-myshechnogo-testirovaniya': 'Курс «Тело знает всё» — навыки мышечного тестирования',
-  probuzhdenie: 'Курс «Пробуждение» — 21 день практик присутствия',
 };
 
 /** Текст ответа для JSON-LD: без Markdown-ссылок (в FAQPage уходит plain text). */
@@ -62,7 +61,9 @@ export default async function GlossaryTermPage(props: Props) {
 
   // Ссылки только на реально опубликованные статьи — битых ссылок в глоссарии быть не должно.
   const published = new Map((await getPublishedBlogPosts()).map((p) => [p.slug, p.title]));
-  const articles = (t.articles ?? []).filter((s) => published.has(s)).map((s) => ({ slug: s, title: published.get(s)! }));
+  const articles = (t.articles ?? [])
+    .filter((s) => published.has(s))
+    .map((s) => ({ slug: s, title: published.get(s)! }));
 
   // Соседи по алфавиту — сквозная навигация по словарю для робота и человека.
   const sorted = getGlossarySorted();
@@ -94,9 +95,13 @@ export default async function GlossaryTermPage(props: Props) {
       <JsonLdFaqPage items={(t.faq ?? []).map((f) => ({ q: f.q, a: plainText(f.a) }))} />
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <nav aria-label="Хлебные крошки" className="mb-6 text-sm text-[var(--text-muted)]">
-          <Link href="/" className="hover:underline">Главная</Link>
+          <Link href="/" className="hover:underline">
+            Главная
+          </Link>
           <span className="mx-2">/</span>
-          <Link href="/glossary" className="hover:underline">Глоссарий</Link>
+          <Link href="/glossary" className="hover:underline">
+            Глоссарий
+          </Link>
           <span className="mx-2">/</span>
           <span>{t.term}</span>
         </nav>
@@ -147,14 +152,21 @@ export default async function GlossaryTermPage(props: Props) {
 
           {t.faq?.length ? (
             <section className="mt-10" aria-labelledby="glossary-faq">
-              <h2 id="glossary-faq" className="font-heading text-lg font-semibold text-[var(--text)]">Частые вопросы</h2>
+              <h2 id="glossary-faq" className="font-heading text-lg font-semibold text-[var(--text)]">
+                Частые вопросы
+              </h2>
               <div className="mt-3 divide-y divide-[var(--border)] border-y border-[var(--border)]">
                 {t.faq.map((item) => (
                   <details key={item.q} className="group py-4">
                     <summary className="cursor-pointer list-none font-medium text-[var(--text)] marker:content-none hover:text-plum">
                       <span className="flex items-center justify-between gap-4">
                         {item.q}
-                        <span aria-hidden className="text-[var(--text-muted)] transition-transform group-open:rotate-45">+</span>
+                        <span
+                          aria-hidden
+                          className="text-[var(--text-muted)] transition-transform group-open:rotate-45"
+                        >
+                          +
+                        </span>
                       </span>
                     </summary>
                     <div className={markdownClassName.replace('mt-6 ', 'mt-3 ')}>
@@ -166,7 +178,11 @@ export default async function GlossaryTermPage(props: Props) {
                                 {children}
                               </Link>
                             ) : (
-                              <a href={href} className="font-medium text-plum underline-offset-2 hover:underline" rel="noopener">
+                              <a
+                                href={href}
+                                className="font-medium text-plum underline-offset-2 hover:underline"
+                                rel="noopener"
+                              >
                                 {children}
                               </a>
                             );
@@ -185,23 +201,38 @@ export default async function GlossaryTermPage(props: Props) {
           {t.course ? (
             <section className="mt-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
               <p className="text-sm text-[var(--text-muted)]">Освоить на практике</p>
-              <Link href={`/course/${t.course}`} className="mt-1 block font-heading text-lg font-semibold text-plum hover:underline">
+              <Link
+                href={`/course/${t.course}`}
+                className="mt-1 block font-heading text-lg font-semibold text-plum hover:underline"
+              >
                 {COURSE_LABEL[t.course]}
               </Link>
             </section>
           ) : null}
 
           <p className="mt-8 text-sm italic text-[var(--text-muted)]">
-            Это не медицинская рекомендация и не замена врачу или психотерапевту. При острых состояниях обратитесь к специалисту.
+            Это не медицинская рекомендация и не замена врачу или психотерапевту. При острых состояниях обратитесь к
+            специалисту.
           </p>
 
-          <nav className="mt-10 flex justify-between gap-4 border-t border-[var(--border)] pt-6 text-sm" aria-label="Соседние термины">
+          <nav
+            className="mt-10 flex justify-between gap-4 border-t border-[var(--border)] pt-6 text-sm"
+            aria-label="Соседние термины"
+          >
             {prev ? (
-              <Link href={`/glossary/${prev.slug}`} className="text-plum hover:underline">← {prev.term}</Link>
-            ) : <span />}
+              <Link href={`/glossary/${prev.slug}`} className="text-plum hover:underline">
+                ← {prev.term}
+              </Link>
+            ) : (
+              <span />
+            )}
             {next ? (
-              <Link href={`/glossary/${next.slug}`} className="text-right text-plum hover:underline">{next.term} →</Link>
-            ) : <span />}
+              <Link href={`/glossary/${next.slug}`} className="text-right text-plum hover:underline">
+                {next.term} →
+              </Link>
+            ) : (
+              <span />
+            )}
           </nav>
         </article>
       </main>
