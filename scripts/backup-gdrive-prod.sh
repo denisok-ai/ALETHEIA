@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ежедневный бэкап прода в Google Drive (rclone remote "gdrive").
+# Ежедневный бэкап прода в Google Drive (rclone remote "gdrive2", до 04.12.2026 — "gdrive").
 # Содержимое: SQLite БД (snapshot), .env, nginx-конфиги, cron, systemd-юниты —
 # в tar.gz, зашифрованный gpg AES256 (passphrase: /root/.backup-passphrase).
 # По воскресеньям дополнительно rclone sync public/uploads (SCORM/медиа) — инкрементально.
@@ -12,12 +12,14 @@
 #
 # Установка: см. scripts/setup-backup-gdrive-prod.sh
 # Восстановление архива:
-#   rclone copy gdrive:avaterra-backups/daily/aletheia-<TS>.tar.gz.gpg .
+#   rclone copy gdrive2:avaterra-backups/daily/aletheia-<TS>.tar.gz.gpg .
 #   gpg --batch --passphrase-file /root/.backup-passphrase -d aletheia-<TS>.tar.gz.gpg | tar -xz
 set -euo pipefail
 
 APP_ROOT="${APP_ROOT:-/opt/ALETHEIA}"
-REMOTE="${REMOTE:-gdrive:avaterra-backups}"
+# С 04.12.2026 — второй аккаунт Google (remote gdrive2, scope drive.file, 5 ТБ):
+# первый (gdrive) переполнен — storageQuotaExceeded с 03.12. Архивы до 02.12 остались там.
+REMOTE="${REMOTE:-gdrive2:avaterra-backups}"
 STAGE="${STAGE:-/root/backups/gdrive-staging}"
 PASSFILE="${PASSFILE:-/root/.backup-passphrase}"
 
