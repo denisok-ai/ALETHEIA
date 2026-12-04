@@ -12,7 +12,7 @@ const PAGES = [
   '/services',
   '/services/telo-znaet-vse',
   '/course/navyki-myshechnogo-testirovaniya',
-  '/course/probuzhdenie',
+  // '/course/probuzhdenie' — курс временно снят (01.12.2026), 308 на практикум. Вернуть вместе с курсом.
   '/about',
   '/blog',
   '/blog/telo-znaet-otvet',
@@ -86,6 +86,12 @@ async function main() {
     const res = await fetch(url, { headers: { 'User-Agent': 'AvaterraSeoAudit/1.0' } });
     if (!res.ok) {
       problems.push({ page: path, level: 'ошибка', text: `страница отдаёт HTTP ${res.status}` });
+      continue;
+    }
+    // Переадресация: страница фактически отдаёт чужой контент — сравнивать её
+    // title/description с остальными бессмысленно (ложный «дубль»).
+    if (res.redirected && new URL(res.url).pathname !== path) {
+      problems.push({ page: path, level: 'внимание', text: `переадресация на ${new URL(res.url).pathname} — уберите из списка PAGES` });
       continue;
     }
     const html = await res.text();
