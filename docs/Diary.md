@@ -11,7 +11,7 @@
 
 ## 2026-12-04 (2) — Резервный канал к Telegram и автопереключение
 
-- По согласию владельца проект VPN выдал ключ xray `avaterra-tg` (VLESS+XHTTP+REALITY, выход FI, релеи nl6/HEL/NY).
+- По согласию владельца проект VPN выдал ключ xray `avaterra-tg` (VLESS+XHTTP+REALITY, выход FI, релеи nl6/HEL/NY; в тот же день nl6 удалён владельцем — его место занял второй адрес NL5 91.84.101.45:8444).
   Конфиг — `/root/.config/vpn-reserve/avaterra-tg-xray-client.json` (root, 600, ключ внутри — в репозиторий не кладём).
 - `scripts/setup-telegram-egress-reserve.sh`: unit `xray-tg-reserve` (SOCKS 127.0.0.1:1092, leastPing по 4 выходам) + cron раз
   в минуту `/etc/cron.d/telegram-egress-failover` → `scripts/telegram-egress-failover.sh`: 3 мёртвые пробы основного (:1091,

@@ -4,7 +4,7 @@
 # Цепочка приложения: HTTPS_PROXY=127.0.0.1:18080 (gost, unit outline-telegram-proxy)
 #   → основной: SOCKS 127.0.0.1:1091 (openconnect-telegram, ocserv NL5)
 #   → резерв:   SOCKS 127.0.0.1:1092 (xray-tg-reserve, VLESS+XHTTP+REALITY через
-#               релеи nl6/HEL/NY, ключ avaterra-tg от проекта VPN, 04.12.2026)
+#               релеи NL5b 91.84.101.45:8444/HEL/NY, ключ avaterra-tg от проекта VPN, 04.12.2026; nl6 удалён владельцем)
 #
 # Логика (cron раз в минуту, /etc/cron.d/telegram-egress-failover):
 #   - на основном и он 3 пробы подряд мёртв, а резерв жив → переключаем gost на резерв;
@@ -90,7 +90,7 @@ if [[ "$active" == primary ]]; then
     if probe $RESERVE_PORT; then
       switch_to reserve
       sleep 2
-      notify "Основной туннель (OpenConnect NL5) не отвечает ${fails} мин — бот и алерты переключены на резерв (xray: nl6/HEL/NY). Вернёмся автоматически, когда основной оживёт."
+      notify "Основной туннель (OpenConnect NL5) не отвечает ${fails} мин — бот и алерты переключены на резерв (xray: NL5b/HEL/NY). Вернёмся автоматически, когда основной оживёт."
     else
       log "reserve тоже мёртв — переключать некуда (почтовый алерт даст /api/cron/telegram-egress)"
     fi
