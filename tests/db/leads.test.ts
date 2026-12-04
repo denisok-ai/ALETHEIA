@@ -6,7 +6,7 @@
  */
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { prisma } from '@/lib/db';
-import { upsertBotLead, saveLeadPhone, markLeadResponded } from '@/lib/telegram-bot/lead-service';
+import { upsertBotLead, saveLeadPhone, markLeadResponded, logLeadDialog } from '@/lib/telegram-bot/lead-service';
 import { markContacted, markLost, markQualified } from '@/lib/telegram-bot/lead-qualify';
 import { runTelegramLeadFollowup } from '@/lib/telegram-lead-followup';
 import { sendOffer } from '@/lib/telegram-bot/offer';
@@ -233,5 +233,19 @@ describe('лид бота с учёткой портала (linkedUserId)', () =
     const id = await upsertBotLead(ctx(2003), { linkedUserId: 'user-first' });
     await upsertBotLead(ctx(2003), { linkedUserId: 'user-second', freeform: 'привет' });
     expect((await prisma.lead.findUnique({ where: { id: id! } }))?.linkedUserId).toBe('user-first');
+  });
+});
+
+describe('журнал переписки в карточке лида', () => {
+  it('реплики клиента и бота пишутся сверху с меткой роли; чужой чат — без изменений', async () => {
+    const id = await upsertBotLead(ctx(3001), { segment: 'warm' });
+    await logLeadDialog(3001, 'client', 'Прошла первые уроки,  всё понятно');
+    await logLeadDialog(3001, 'bot', 'Спасибо, что поделились!');
+    await logLeadDialog(3999, 'client', 'чат без лида');
+    const lead = await prisma.lead.findUnique({ where: { id: id! } });
+    const lines = (lead?.message ?? '').split('\n');
+    expect(lines[0]).toMatch(/\] Бот: Спасибо, что поделились!$/);
+    expect(lines[1]).toMatch(/\] Клиент: Прошла первые уроки, всё понятно$/);
+    expect(await prisma.lead.count()).toBe(1);
   });
 });

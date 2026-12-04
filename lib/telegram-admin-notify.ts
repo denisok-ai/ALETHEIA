@@ -34,7 +34,8 @@ export type AdminTelegramEvent =
   | 'blog_sync'
   | 'content_ops'
   | 'ai_guard'
-  | 'notify_test';
+  | 'notify_test'
+  | 'student_message';
 
 const EVENT_LABELS: Record<AdminTelegramEvent, string> = {
   contact_lead: 'Новая заявка с сайта',
@@ -67,6 +68,7 @@ const EVENT_LABELS: Record<AdminTelegramEvent, string> = {
   content_ops: 'Контент и публикации',
   ai_guard: 'Сторож ответов бота',
   notify_test: 'Тестовое оповещение',
+  student_message: 'Сообщение от покупателя в боте',
 };
 
 /** Разбор списка chat ID из настроек (через запятую). */

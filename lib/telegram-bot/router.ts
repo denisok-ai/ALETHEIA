@@ -573,6 +573,10 @@ async function routeTelegramUpdateImpl(update: TelegramUpdate): Promise<void> {
     return;
   }
 
+  // Реплика клиента — в журнал карточки лида (и алерт, если это покупатель).
+  const { logLeadDialog } = await import('./lead-service');
+  if (!isAdmin) await logLeadDialog(chatId, 'client', text);
+
   const handled = await handleTextInSession(ctx, text);
   if (handled) return;
 
@@ -582,7 +586,9 @@ async function routeTelegramUpdateImpl(update: TelegramUpdate): Promise<void> {
   const faq = matchFaqAnswer(text);
   if (faq) {
     const { formatFaqAutoAnswer } = await import('./funnel');
-    await safeReply(ctx.chatId, formatFaqAutoAnswer(faq.question, faq.answer));
+    const faqText = formatFaqAutoAnswer(faq.question, faq.answer);
+    await safeReply(ctx.chatId, faqText);
+    if (!isAdmin) await logLeadDialog(chatId, 'bot', faqText.replace(/<[^>]+>/g, ''));
     return;
   }
 
@@ -601,6 +607,7 @@ async function routeTelegramUpdateImpl(update: TelegramUpdate): Promise<void> {
     const ai = await tryBotAiAnswer(ctx.chatId, text);
     if (ai.kind === 'answer') {
       await safeReply(ctx.chatId, ai.text);
+      await logLeadDialog(chatId, 'bot', ai.text.replace(/<[^>]+>/g, ''));
       // Спросил про покупку — следом присылаем оффер с тарифом и оплатой.
       if (intent) {
         const { sendOffer } = await import('./offer');

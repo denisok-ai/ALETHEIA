@@ -207,6 +207,49 @@ export async function leadHasRealPhone(chatId: number): Promise<boolean> {
  * Человек написал боту — догоны прекращаются.
  * Вызывается на любое входящее сообщение, поэтому молча игнорирует отсутствие лида.
  */
+/**
+ * Журнал переписки в карточке лида (Lead.message, новое сверху).
+ *
+ * До 04.12.2026 свободные сообщения покупателя боту не сохранялись нигде:
+ * respondedAt ставится один раз, текст терялся, админ ничего не получал —
+ * разговор с клиентом после оплаты был невидим. Теперь каждая реплика
+ * (клиент и бот) пишется строкой с московским временем; ученику-покупателю
+ * (status converted) — ещё и алерт админам, чтобы живой человек мог подхватить.
+ */
+export async function logLeadDialog(chatId: number, role: 'client' | 'bot', text: string): Promise<void> {
+  try {
+    const lead = await prisma.lead.findFirst({
+      where: { telegramChatId: chatId },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, name: true, status: true, message: true },
+    });
+    if (!lead) return;
+    const stamp = new Date().toLocaleString('ru-RU', {
+      timeZone: 'Europe/Moscow',
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    const line = `[${stamp}] ${role === 'client' ? 'Клиент' : 'Бот'}: ${text.replace(/\s+/g, ' ').slice(0, 600)}`;
+    await prisma.lead.update({
+      where: { id: lead.id },
+      data: { message: (lead.message ? `${line}\n${lead.message}` : line).slice(0, 2000) },
+    });
+    if (role === 'client' && lead.status === 'converted') {
+      const { notifyAdminsTelegramAsync } = await import('@/lib/telegram-admin-notify');
+      notifyAdminsTelegramAsync('student_message', [
+        `${lead.name} (покупатель) написал(а) боту:`,
+        text.slice(0, 800),
+        '',
+        `CRM: https://avaterra.pro/portal/admin/crm/leads/${lead.id}`,
+      ]);
+    }
+  } catch (e) {
+    console.error('[bot-lead] logLeadDialog:', e);
+  }
+}
+
 export async function markLeadResponded(chatId: number): Promise<void> {
   try {
     await prisma.lead.updateMany({
