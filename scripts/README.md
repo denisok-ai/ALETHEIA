@@ -231,6 +231,8 @@
 | `setup-mailcow-api-prod.sh` | Создаёт ключ Mailcow REST API (rw) и дописывает MAILCOW_* / MAIL_PROVISIONING_MODE в /opt/ALETHEIA/.env. |
 | `setup-mailcow-docker-vps.sh` | Первичная подготовка VPS под Mailcow (Ubuntu): Docker Engine + клон репозитория mailcow-dockerized. |
 | `setup-openconnect-telegram.sh` | Постоянный Telegram-egress через OpenConnect/AnyConnect VPN (userspace + ocproxy). |
+| `setup-telegram-egress-reserve.sh` | Резервный Telegram-egress: unit `xray-tg-reserve` (SOCKS 127.0.0.1:1092, ключ avaterra-tg от проекта VPN) и cron-сторож автопереключения. Запуск на сервере. |
+| `telegram-egress-failover.sh` | Сторож (cron раз в минуту): основной :1091 мёртв 3 мин → gost на резерв :1092; основной жив 5 мин → обратно; сообщение админам. `FORCE=reserve\|primary` — вручную. |
 | `setup-outline-telegram-proxy-prod.sh` | ﻿#!/usr/bin/env bash |
 | `setup-probuzhdenie-course.ts` | Создаёт очный курс «Пробуждение» (`courseFormat: 'live_event'`) и связанные |
 | `setup-probuzhdenie-remote.sh` | Запускает scripts/setup-probuzhdenie-course.ts на продуктивном VPS |
