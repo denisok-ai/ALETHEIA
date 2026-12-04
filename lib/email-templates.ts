@@ -17,11 +17,7 @@ const SCHOOL_NAME = 'AVATERRA';
 const SCHOOL_TAGLINE = 'Phygital школа мышечного тестирования';
 
 function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /**
@@ -64,10 +60,7 @@ export function emailPreheaderFromHtmlFragment(html: string, maxLen = 140): stri
  * @param options.title — опциональный заголовок для превью/доступности
  * @param options.preheader — необязательная строка превью во входящих (дополняет тему письма)
  */
-export function wrapEmailHtml(
-  innerBody: string,
-  options?: { title?: string; preheader?: string }
-): string {
+export function wrapEmailHtml(innerBody: string, options?: { title?: string; preheader?: string }): string {
   const title = options?.title ?? SCHOOL_NAME;
   const preRaw = options?.preheader?.trim();
   const preheaderBlock = preRaw
@@ -390,9 +383,7 @@ export function buildContactNotificationEmail(params: {
   message?: string | null;
 }): TransactionalEmailTemplate {
   const subject = `AVATERRA: новая заявка от ${params.name.slice(0, 50)}`;
-  const emailLine = params.email
-    ? `<p><strong>Email:</strong> ${escapeHtml(params.email)}</p>`
-    : '';
+  const emailLine = params.email ? `<p><strong>Email:</strong> ${escapeHtml(params.email)}</p>` : '';
   const messageLine = params.message
     ? `<p><strong>Сообщение:</strong><br/>${escapeHtml(params.message).replace(/\n/g, '<br/>')}</p>`
     : '';
@@ -420,9 +411,7 @@ export function buildContactConfirmationEmail(params: {
   return buildTransactionalEmail(subject, body);
 }
 
-export function buildSettingsTestEmail(params: {
-  systemTitle: string;
-}): TransactionalEmailTemplate {
+export function buildSettingsTestEmail(params: { systemTitle: string }): TransactionalEmailTemplate {
   const systemTitle = params.systemTitle.trim() || SCHOOL_NAME;
   const subject = `Тестовое письмо — ${systemTitle}`;
   const body = `<p>Это тестовое письмо отправлено из раздела настроек <strong>${escapeHtml(systemTitle)}</strong>.</p>
@@ -768,4 +757,71 @@ export function renderMailingTemplate(
     b = b.replace(re, v);
   }
   return { subject: subj, body: normalizeEmptyGreeting(b) };
+}
+
+/**
+ * Заявки с сайта (чат, лист ожидания): ответ сразу и одно напоминание через сутки.
+ * Главная кнопка — диалог в Telegram-боте с привязкой к заявке (deep link l-<id>):
+ * писать первым в Telegram нельзя, а так человек сам открывает диалог, и дальше
+ * его ведёт воронка бота (ответы, оффер, оплата) без участия менеджера.
+ */
+export type SiteLeadKind = 'web_chat' | 'waitlist_master' | 'form';
+
+function siteLeadButton(href: string, label: string): string {
+  return `<p><a href="${escapeHtml(href)}" style="display:inline-block;background:${BRAND.primary};color:${BRAND.white};padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;">${escapeHtml(label)}</a></p>`;
+}
+
+function siteLeadLink(href: string, label: string): string {
+  return `<a href="${escapeHtml(href)}" style="color:${BRAND.primary};text-decoration:underline;">${escapeHtml(label)}</a>`;
+}
+
+export function buildSiteLeadAckEmail(params: {
+  name: string;
+  kind: SiteLeadKind;
+  telegramUrl: string;
+  practicumUrl: string;
+  freeUrl: string;
+}): TransactionalEmailTemplate {
+  const isWaitlist = params.kind === 'waitlist_master';
+  const subject = isWaitlist ? 'Вы в листе ожидания — Аватэрра' : 'Мы получили ваш вопрос — Аватэрра';
+  const intro = isWaitlist
+    ? '<p>Спасибо! Вы в листе ожидания личной работы с мастером. Когда откроется запись, мы напишем вам первыми.</p>'
+    : '<p>Спасибо за вопрос! Мы его получили, специалист школы ответит в течение рабочего дня.</p>';
+  const body = `<p>${buildEmailGreeting(params.name)}</p>
+${intro}
+<p>Быстрее всего — в Telegram: там ответим сразу, поможем выбрать программу и пришлём ссылку, когда будет удобно начать.</p>
+${siteLeadButton(params.telegramUrl, 'Продолжить в Telegram')}
+<p>Пока можно познакомиться с подходом:</p>
+<ul>
+<li>${siteLeadLink(params.freeUrl, '«Первый тест»')} — бесплатное знакомство с мышечным тестированием на себе;</li>
+<li>${siteLeadLink(params.practicumUrl, 'практикум «Тело знает всё»')} — навык мышечного тестирования в своём темпе.</li>
+</ul>
+<p>Удобнее почтой — просто ответьте на это письмо.</p>
+<p>С теплом,<br/>школа «Аватэрра»</p>`;
+  return buildTransactionalEmail(subject, body);
+}
+
+export function buildSiteLeadFollowupEmail(params: {
+  name: string;
+  kind: SiteLeadKind;
+  telegramUrl: string;
+  practicumUrl: string;
+  freeUrl: string;
+}): TransactionalEmailTemplate {
+  const isWaitlist = params.kind === 'waitlist_master';
+  const subject = isWaitlist ? 'Пока ждёте запись к мастеру — Аватэрра' : 'Остались вопросы? — Аватэрра';
+  const intro = isWaitlist
+    ? '<p>Вы в листе ожидания личной работы с мастером — место за вами. Чтобы время ожидания прошло с пользой, многие начинают с самостоятельной практики.</p>'
+    : '<p>Вчера вы писали нам на сайте. Хочется убедиться, что вопрос не потерялся.</p>';
+  const body = `<p>${buildEmailGreeting(params.name)}</p>
+${intro}
+<ul>
+<li>${siteLeadLink(params.practicumUrl, 'Практикум «Тело знает всё»')} — мышечное тестирование шаг за шагом, доступ 3 месяца, в своём темпе.</li>
+<li>${siteLeadLink(params.freeUrl, '«Первый тест»')} — бесплатное знакомство с подходом.</li>
+</ul>
+<p>Ответим на любой вопрос в Telegram — без очереди и в удобное вам время:</p>
+${siteLeadButton(params.telegramUrl, 'Написать в Telegram')}
+<p>Или просто ответьте на это письмо. Это последнее напоминание — дальше пишем только по вашему запросу.</p>
+<p>С теплом,<br/>школа «Аватэрра»</p>`;
+  return buildTransactionalEmail(subject, body);
 }

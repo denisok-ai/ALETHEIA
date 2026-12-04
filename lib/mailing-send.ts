@@ -35,10 +35,7 @@ export interface RunMailingSendResult {
  * Выполнить отправку рассылки по id. Рассылка должна быть в статусе planned.
  * Возвращает результат или null, если рассылка не найдена / не в статусе planned.
  */
-export async function runMailingSend(
-  mailingId: string,
-  actorId: string
-): Promise<RunMailingSendResult | null> {
+export async function runMailingSend(mailingId: string, actorId: string): Promise<RunMailingSendResult | null> {
   const mailing = await prisma.mailing.findUnique({ where: { id: mailingId } });
   if (!mailing || mailing.status !== 'planned') return null;
 
@@ -80,7 +77,11 @@ export async function runMailingSend(
 
   let profiles: { userId: string; email: string | null; displayName: string | null }[];
 
-  if (recipientConfig.type === 'groups' && Array.isArray(recipientConfig.groupIds) && recipientConfig.groupIds.length > 0) {
+  if (
+    recipientConfig.type === 'groups' &&
+    Array.isArray(recipientConfig.groupIds) &&
+    recipientConfig.groupIds.length > 0
+  ) {
     const ug = await prisma.userGroup.findMany({
       where: { groupId: { in: recipientConfig.groupIds } },
       select: { userId: true },
@@ -100,7 +101,11 @@ export async function runMailingSend(
         displayName: p.displayName,
       }));
     }
-  } else if (recipientConfig.type === 'list' && Array.isArray(recipientConfig.userIds) && recipientConfig.userIds.length > 0) {
+  } else if (
+    recipientConfig.type === 'list' &&
+    Array.isArray(recipientConfig.userIds) &&
+    recipientConfig.userIds.length > 0
+  ) {
     const list = await prisma.profile.findMany({
       where: { userId: { in: recipientConfig.userIds } },
       include: { user: { select: { email: true } } },
@@ -181,7 +186,7 @@ export async function runMailingSend(
       where: { id: mailingId },
       data: { status: 'planned', startedAt: null },
     });
-    notifyAdminsTelegramAsync('contact_lead', [
+    notifyAdminsTelegramAsync('content_ops', [
       msg,
       `Рассылка: ${mailing.internalTitle || mailingId}`,
       'Статус возвращён в «запланирована» — исправьте вложение и запустите снова.',
@@ -210,19 +215,15 @@ export async function runMailingSend(
     }
 
     const { firstName, lastName } = splitName(p.displayName);
-    const { subject, body } = renderMailingTemplate(
-      mailing.emailSubject,
-      mailing.emailBody,
-      {
-        FirstName: firstName,
-        LastName: lastName,
-        date: new Date().toLocaleDateString('ru'),
-        unsubscribe: unsubscribeUrl,
-        systemtitle: settings.portal_title?.trim() || 'AVATERRA',
-        portalUrl: baseUrl,
-        loginUrl,
-      }
-    );
+    const { subject, body } = renderMailingTemplate(mailing.emailSubject, mailing.emailBody, {
+      FirstName: firstName,
+      LastName: lastName,
+      date: new Date().toLocaleDateString('ru'),
+      unsubscribe: unsubscribeUrl,
+      systemtitle: settings.portal_title?.trim() || 'AVATERRA',
+      portalUrl: baseUrl,
+      loginUrl,
+    });
 
     const preheader = emailPreheaderFromHtmlFragment(body);
     const html = wrapEmailHtml(body, {

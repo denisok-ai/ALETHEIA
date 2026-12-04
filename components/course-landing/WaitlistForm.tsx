@@ -20,6 +20,7 @@ export function WaitlistForm() {
   const [website, setWebsite] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const [telegramUrl, setTelegramUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -38,6 +39,9 @@ export function WaitlistForm() {
         return;
       }
       trackGa4Lead('waitlist');
+      if (typeof data.telegramUrl === 'string' && data.telegramUrl.startsWith('https://t.me/')) {
+        setTelegramUrl(data.telegramUrl);
+      }
       setDone(true);
     } catch {
       setError('Нет связи с сервером. Попробуйте ещё раз.');
@@ -48,12 +52,27 @@ export function WaitlistForm() {
 
   if (done) {
     return (
-      <p
+      <div
         role="status"
         className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-[var(--text)] shadow-[var(--shadow-soft)]"
       >
-        {WAITLIST_SUCCESS_TEXT}
-      </p>
+        <p>{WAITLIST_SUCCESS_TEXT}</p>
+        {telegramUrl ? (
+          <>
+            <p className="mt-3 text-sm text-[var(--text-soft)]">
+              Хотите узнавать новости первыми и задать вопрос сразу — продолжите в Telegram.
+            </p>
+            <a
+              href={telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block rounded-lg bg-[var(--plum)] px-4 py-2 text-sm font-semibold text-white"
+            >
+              Продолжить в Telegram
+            </a>
+          </>
+        ) : null}
+      </div>
     );
   }
 
@@ -107,7 +126,8 @@ export function WaitlistForm() {
         {sending ? 'Отправляем…' : 'Записаться в лист ожидания'}
       </Button>
       <p className="text-xs leading-relaxed text-[var(--text-soft)]">
-        Запись в лист ожидания ни к чему не обязывает. Персональные данные используются только для связи по вашему запросу.
+        Запись в лист ожидания ни к чему не обязывает. Персональные данные используются только для связи по вашему
+        запросу.
       </p>
     </form>
   );

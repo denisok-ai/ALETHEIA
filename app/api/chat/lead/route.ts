@@ -8,8 +8,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { checkRateLimit } from '@/lib/rate-limit';
-import { notifyAdminsTelegramAsync } from '@/lib/telegram-admin-notify';
 import { acqRefFromRequest } from '@/lib/social/ref-tracking';
+import { processSiteLead } from '@/lib/site-lead-intake';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,27 +37,26 @@ export async function POST(request: NextRequest) {
 
   const contact = classifyContact(String(body.contact ?? ''));
   if (!contact) {
-    return NextResponse.json(
-      { error: 'Укажите телефон или e-mail — так специалист сможет ответить' },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: 'Укажите телефон или e-mail — так специалист сможет ответить' }, { status: 400 });
   }
 
   const question = String(body.question ?? '').slice(0, 1000);
-  const name = String(body.name ?? '').trim().slice(0, 200);
+  const name = String(body.name ?? '')
+    .trim()
+    .slice(0, 200);
 
-  let leadId: number | null = null;
+  let leadId: number;
+  let repeat = false;
   try {
     // Тот же контакт из того же чата не должен плодить карточки.
     const existing = await prisma.lead.findFirst({
-      where: contact.email ? { email: contact.email, source: 'web_chat' } : { phone: contact.phone, source: 'web_chat' },
+      where: contact.email
+        ? { email: contact.email, source: 'web_chat' }
+        : { phone: contact.phone, source: 'web_chat' },
       orderBy: { createdAt: 'desc' },
     });
 
-    const message = [
-      'Контакт оставлен в чате на сайте.',
-      ...(question ? [`Вопрос: ${question}`] : []),
-    ].join('\n');
+    const message = ['Контакт оставлен в чате на сайте.', ...(question ? [`Вопрос: ${question}`] : [])].join('\n');
 
     if (existing) {
       await prisma.lead.update({
@@ -65,6 +64,7 @@ export async function POST(request: NextRequest) {
         data: { message: `${message}\n\n— ранее —\n${existing.message ?? ''}`.slice(0, 2000) },
       });
       leadId = existing.id;
+      repeat = true;
     } else {
       const lead = await prisma.lead.create({
         data: {
@@ -86,14 +86,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Не удалось сохранить контакт' }, { status: 500 });
   }
 
-  notifyAdminsTelegramAsync('contact_lead', [
-    'Контакт из чата на сайте.',
-    ...(name ? [`Имя: ${name}`] : []),
-    ...(contact.phone ? [`Телефон: ${contact.phone}`] : []),
-    ...(contact.email ? [`E-mail: ${contact.email}`] : []),
-    ...(question ? [`Вопрос: ${question.slice(0, 300)}`] : []),
-    ...(leadId ? [`CRM: лид ${leadId}`] : []),
-  ]);
+  // Ответ клиенту, мост в бота, заметка в CRM и алерт админу — см. lib/site-lead-intake.ts.
+  const intake = await processSiteLead({
+    leadId,
+    kind: 'web_chat',
+    name: name || 'Гость чата',
+    phone: contact.phone ?? null,
+    email: contact.email ?? null,
+    question: question || null,
+    repeat,
+  });
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, telegramUrl: intake.telegramUrl });
 }

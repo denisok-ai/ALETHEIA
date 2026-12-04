@@ -80,7 +80,7 @@ export async function publishContentItem(itemId: string, force = false) {
         data: { publishedChunks: sentChunks, status: 'approved' },
       })
       .catch(() => undefined);
-    notifyAdminsTelegramAsync('contact_lead', [
+    notifyAdminsTelegramAsync('content_ops', [
       `Публикация поста ${itemId.slice(0, 8)} прервалась: ${error}`,
       `Отправлено частей: ${sentChunks}. Повтор продолжит с этого места, дубля не будет.`,
       `Повторить: /publish ${itemId.slice(0, 8)}`,

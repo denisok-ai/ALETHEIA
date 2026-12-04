@@ -19,7 +19,11 @@ export type EmailModule =
   | 'installment'
   // Онбординг-напоминания: «записались, но курс не открыли». entityId = Enrollment.id
   // служит ключом идемпотентности (одно напоминание на зачисление).
-  | 'onboarding';
+  | 'onboarding'
+  // Заявки с сайта (lib/site-lead-intake.ts): ответ сразу и одно напоминание через сутки.
+  // entityId = Lead.id — ключ идемпотентности напоминания.
+  | 'lead-ack'
+  | 'lead-email-followup';
 
 /**
  * Название курса в «ёлочках» — но без задвоения, если кавычки уже есть
@@ -54,9 +58,7 @@ export interface SendTransactionalEmailInput {
   context: EmailDeliveryContext;
 }
 
-function deliveryLogProvider(
-  result: SendEmailResult | { ok: false; error: string; skipped: true }
-): string {
+function deliveryLogProvider(result: SendEmailResult | { ok: false; error: string; skipped: true }): string {
   if ('skipped' in result && result.skipped) return 'none';
   if (result.ok) return result.provider;
   const p = 'provider' in result ? result.provider : undefined;

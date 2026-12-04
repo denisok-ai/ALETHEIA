@@ -30,7 +30,11 @@ export type AdminTelegramEvent =
   | 'social_autopublish'
   | 'social_ready_post'
   | 'content_review'
-  | 'telegram_egress';
+  | 'telegram_egress'
+  | 'blog_sync'
+  | 'content_ops'
+  | 'ai_guard'
+  | 'notify_test';
 
 const EVENT_LABELS: Record<AdminTelegramEvent, string> = {
   contact_lead: 'Новая заявка с сайта',
@@ -56,6 +60,13 @@ const EVENT_LABELS: Record<AdminTelegramEvent, string> = {
   social_ready_post: 'Готовый пост для площадки',
   content_review: 'Согласование контента',
   telegram_egress: 'Связь с Telegram',
+  // Служебные события раньше шли под ярлыком «Новая заявка с сайта» и выглядели
+  // как клиенты (04.12.2026: отчёт переноса постов приняли за заявку).
+  // contact_lead — ТОЛЬКО живые люди, оставившие контакт или вопрос.
+  blog_sync: 'Блог: перенос постов из канала',
+  content_ops: 'Контент и публикации',
+  ai_guard: 'Сторож ответов бота',
+  notify_test: 'Тестовое оповещение',
 };
 
 /** Разбор списка chat ID из настроек (через запятую). */
@@ -75,10 +86,7 @@ export async function getTelegramAdminChatIds(): Promise<string[]> {
 
 /** Экранирование для HTML (Telegram и письма). */
 export function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 /** Сформировать HTML-сообщение для Telegram. */
@@ -133,19 +141,13 @@ const EMAIL_FALLBACK_MIN_INTERVAL_MS = 60 * 60 * 1000;
  * Почтовый дублёр: когда Telegram не доставил НИ одного алерта — шлём письмо
  * на resend_notify_email (админская почта). Почта не зависит от Telegram-egress.
  */
-async function sendAdminAlertEmailFallback(
-  event: AdminTelegramEvent,
-  lines: string[]
-): Promise<void> {
+async function sendAdminAlertEmailFallback(event: AdminTelegramEvent, lines: string[]): Promise<void> {
   const last = await prisma.systemSetting.findUnique({ where: { key: EMAIL_FALLBACK_LAST_KEY } });
   if (last?.value && Date.now() - new Date(last.value).getTime() < EMAIL_FALLBACK_MIN_INTERVAL_MS) {
     return;
   }
   // Ленивая загрузка: обычный путь алертов не должен тянуть почтовый модуль.
-  const [{ sendEmail }, { getSystemSettings }] = await Promise.all([
-    import('./email'),
-    import('./settings'),
-  ]);
+  const [{ sendEmail }, { getSystemSettings }] = await Promise.all([import('./email'), import('./settings')]);
   const settings = await getSystemSettings();
   const to = settings.resend_notify_email;
   if (!to) return;
@@ -179,8 +181,10 @@ export function notifyAdminsTelegramAsync(event: AdminTelegramEvent, lines: stri
 }
 
 /** Тестовое сообщение одному chat ID (админка). */
-export async function sendAdminTelegramTest(chatIds: string[]): Promise<{ sent: number; failed: number; errors: string[] }> {
-  const text = formatAdminTelegramMessage('contact_lead', [
+export async function sendAdminTelegramTest(
+  chatIds: string[]
+): Promise<{ sent: number; failed: number; errors: string[] }> {
+  const text = formatAdminTelegramMessage('notify_test', [
     'Тестовое оповещение из настроек портала.',
     `Время: ${new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })}`,
   ]);

@@ -107,15 +107,11 @@ export async function GET(request: NextRequest) {
        * изменились ссылки и lastmod, иначе робот увидит новый URL, но не
        * поймёт, что раздел обновился.
        */
-      pingIndexNowForPathsAsync([
-        ...publishedSlugs.map((s) => `/blog/${s}`),
-        '/blog',
-        '/sitemap.xml',
-      ]);
+      pingIndexNowForPathsAsync([...publishedSlugs.map((s) => `/blog/${s}`), '/blog', '/sitemap.xml']);
     }
 
     if (imported.created > 0 || imported.errors.length > 0) {
-      notifyAdminsTelegramAsync('contact_lead', [
+      notifyAdminsTelegramAsync('blog_sync', [
         `Блог: перенесено из канала @${channel} — ${imported.created}`,
         `Опубликовано: ${toPublish.length}${seoTitled ? ` (SEO-заголовков: ${seoTitled})` : ''}`,
         ...(tooShort.length
@@ -139,10 +135,7 @@ export async function GET(request: NextRequest) {
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error('[cron blog-telegram-sync]', e);
-    notifyAdminsTelegramAsync('contact_lead', [
-      'Перенос постов из канала в блог не отработал.',
-      `Ошибка: ${msg}`,
-    ]);
+    notifyAdminsTelegramAsync('blog_sync', ['Перенос постов из канала в блог не отработал.', `Ошибка: ${msg}`]);
     return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

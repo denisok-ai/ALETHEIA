@@ -57,7 +57,7 @@ export async function prepareDueItemsForDate(date: Date) {
   }
 
   if (failures.length > 0) {
-    notifyAdminsTelegramAsync('contact_lead', [
+    notifyAdminsTelegramAsync('content_ops', [
       `Подготовка контента: не удалось подготовить ${failures.length} из ${items.length}.`,
       ...failures.slice(0, 5).map((f) => `· ${f}`),
       'Очередь: /quality в боте.',

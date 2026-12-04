@@ -20,11 +20,7 @@ import {
   resolveEffectiveChatModel,
   DEFAULT_ANTHROPIC_MODEL,
 } from '@/lib/llm-chat-completion';
-import {
-  UNTRUSTED_DATA_POLICY,
-  sanitizeChatHistory,
-  wrapUntrusted,
-} from '@/lib/llm-guard';
+import { UNTRUSTED_DATA_POLICY, sanitizeChatHistory, wrapUntrusted } from '@/lib/llm-guard';
 import { buildLiveCatalogBlock, getCachedPublicProducts } from '@/lib/ai/live-catalog';
 import { auditAnswerAgainstCatalog, describeFindings, shouldAlert } from '@/lib/ai/answer-audit';
 import { notifyAdminsTelegram } from '@/lib/telegram-admin-notify';
@@ -64,8 +60,7 @@ export async function answerPublicQuestion(params: {
     systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra.pro'
   ).replace(/\/$/, '');
   const courseUrl = absoluteCourseCheckoutUrl(siteBase);
-  const supportEmail =
-    (systemSettings.resend_notify_email || 'support@avaterra.pro').trim() || 'support@avaterra.pro';
+  const supportEmail = (systemSettings.resend_notify_email || 'support@avaterra.pro').trim() || 'support@avaterra.pro';
 
   const knowledgeBase = await getKnowledgeBase();
   if (!knowledgeBase.trim()) {
@@ -152,7 +147,7 @@ export async function answerPublicQuestion(params: {
       const detail = describeFindings(findings);
       console.warn('[answer-audit] расхождение с витриной:', detail, '| вопрос:', message.slice(0, 120));
       if (shouldAlert(findings)) {
-        await notifyAdminsTelegram('contact_lead', [
+        await notifyAdminsTelegram('ai_guard', [
           `Бот (${params.surface}) назвал данные, которых нет в витрине:`,
           detail,
           `Вопрос: ${message.slice(0, 200)}`,

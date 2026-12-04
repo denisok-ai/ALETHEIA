@@ -291,6 +291,19 @@ async function handleCommand(ctx: BotContext): Promise<void> {
           linkedUserId: payload.userId ?? null,
           botMessaged: true,
         });
+        // Пришёл по ссылке из заявки на сайте — отмечаем в CRM и даём понять,
+        // что вопрос не потерялся (lib/site-lead-intake.ts).
+        if (payload.leadId) {
+          const { appendLeadNote } = await import('@/lib/site-lead-intake');
+          await appendLeadNote(
+            payload.leadId,
+            'Открыл диалог в Telegram-боте по ссылке из заявки — дальше ведёт воронка бота.'
+          );
+          await safeReply(
+            ctx.chatId,
+            'Здравствуйте! Вижу вашу заявку с сайта — продолжим здесь, так быстрее. Ниже — пара вопросов, чтобы подобрать то, что подойдёт именно вам.'
+          );
+        }
       }
       if (cmd === '/start' && (await shouldShowFunnelOnStart(ctx))) {
         await handleFunnelWelcome(ctx);

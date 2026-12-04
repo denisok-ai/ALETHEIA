@@ -2,11 +2,7 @@
  * Обработчики админ-меню Telegram-бота AVATERRA.
  */
 import { getTelegramWebhookInfo } from '@/lib/telegram-webhook-setup';
-import {
-  formatAdminTelegramMessage,
-  getTelegramAdminChatIds,
-  notifyAdminsTelegram,
-} from '@/lib/telegram-admin-notify';
+import { formatAdminTelegramMessage, getTelegramAdminChatIds, notifyAdminsTelegram } from '@/lib/telegram-admin-notify';
 import { notifyTicketOwnerTelegramReply } from '@/lib/telegram-ticket-notify';
 import type { BotContext } from './types';
 import { getBotSiteSettings } from './settings-cache';
@@ -377,9 +373,8 @@ export async function handleAdminSystem(ctx: BotContext): Promise<void> {
     try {
       const res = await fetch(`${siteUrl}/api/health`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       const data = (await res.json()) as { ok?: boolean; database?: string; version?: string };
-      siteHealth = res.ok && data.ok
-        ? `OK (БД: ${data.database ?? '?'}, v${data.version ?? '?'})`
-        : `ошибка HTTP ${res.status}`;
+      siteHealth =
+        res.ok && data.ok ? `OK (БД: ${data.database ?? '?'}, v${data.version ?? '?'})` : `ошибка HTTP ${res.status}`;
     } catch (e) {
       siteHealth = e instanceof Error ? e.message : 'недоступен';
     }
@@ -400,7 +395,7 @@ export async function handleAdminSystem(ctx: BotContext): Promise<void> {
 }
 
 export async function handleNotifyTest(ctx: BotContext): Promise<void> {
-  const text = formatAdminTelegramMessage('contact_lead', [
+  const text = formatAdminTelegramMessage('notify_test', [
     'Тестовое оповещение из Telegram-бота (/notify_test).',
     `Инициатор: ${ctx.displayName} (chat ${ctx.chatId})`,
     `Время: ${new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })}`,
@@ -410,7 +405,7 @@ export async function handleNotifyTest(ctx: BotContext): Promise<void> {
     await botReply(ctx, `❌ Не удалось отправить тест: ${escapeHtml(r.error)}`, { forceNew: true });
     return;
   }
-  const stats = await notifyAdminsTelegram('contact_lead', [
+  const stats = await notifyAdminsTelegram('notify_test', [
     'Тест рассылки админам из /notify_test.',
     `Инициатор: chat ${ctx.chatId}`,
   ]);
@@ -427,11 +422,11 @@ export async function handleAdminBroadcast(ctx: BotContext): Promise<void> {
 
 export async function handleAdminBroadcastMessage(ctx: BotContext, text: string): Promise<void> {
   const { notifyAdminsTelegram } = await import('@/lib/telegram-admin-notify');
-  const stats = await notifyAdminsTelegram('contact_lead', [
-    `📢 Рассылка от ${ctx.displayName}:`,
-    text,
-  ]);
-  await reply(ctx, `✅ Отправлено: sent=${stats.sent}, failed=${stats.failed}${stats.skipped ? ', нет подписчиков' : ''}.`);
+  const stats = await notifyAdminsTelegram('notify_test', [`📢 Рассылка от ${ctx.displayName}:`, text]);
+  await reply(
+    ctx,
+    `✅ Отправлено: sent=${stats.sent}, failed=${stats.failed}${stats.skipped ? ', нет подписчиков' : ''}.`
+  );
 }
 
 export async function handleAdminQuickReply(ctx: BotContext): Promise<void> {

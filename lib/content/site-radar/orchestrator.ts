@@ -9,13 +9,7 @@ import { categorizeUrl } from './categorizer';
 import { diffVersions } from './diff';
 import { normalizeHtml, pageContentHash, type ContentBlock } from './normalizer';
 import { scoreNewUrl, scorePageDiff, scoreRemovedUrl, type ScoredSignal } from './scorer';
-import {
-  filterEntriesByRobots,
-  normalizeSitemapHost,
-  parseRobots,
-  parseSitemap,
-  type SitemapEntry,
-} from './sitemap';
+import { filterEntriesByRobots, normalizeSitemapHost, parseRobots, parseSitemap, type SitemapEntry } from './sitemap';
 import { buildTheme, isDuplicateTopic } from './strategist';
 
 export type RadarCycleStats = {
@@ -54,8 +48,7 @@ function parseBlocks(json: string | null): ContentBlock[] | null {
     const parsed: unknown = JSON.parse(json);
     if (!Array.isArray(parsed)) return null;
     const blocks = parsed.filter(
-      (b): b is ContentBlock =>
-        !!b && typeof b === 'object' && typeof (b as { text?: unknown }).text === 'string'
+      (b): b is ContentBlock => !!b && typeof b === 'object' && typeof (b as { text?: unknown }).text === 'string'
     );
     return blocks.length ? blocks : null;
   } catch {
@@ -73,7 +66,7 @@ async function notifyHighSignals(signals: ScoredSignal[]): Promise<void> {
   const high = signals.filter((s) => s.severity === 'high').slice(0, 5);
   if (!high.length) return;
   const lines = high.map((s) => `· [${s.severity}] ${s.score} — ${escapeHtml(s.summary.slice(0, 120))}`);
-  await notifyAdminsTelegram('contact_lead', ['Site Radar — значимые изменения:', ...lines]);
+  await notifyAdminsTelegram('content_ops', ['Site Radar — значимые изменения:', ...lines]);
 }
 
 export async function runSiteRadarCycle(priorityOnly = false): Promise<RadarCycleStats> {
@@ -231,7 +224,13 @@ export async function runSiteRadarCycle(priorityOnly = false): Promise<RadarCycl
       take: 40,
       select: { topic: true },
     });
-    if (isDuplicateTopic(theme.topic, recent.map((r) => r.topic))) return;
+    if (
+      isDuplicateTopic(
+        theme.topic,
+        recent.map((r) => r.topic)
+      )
+    )
+      return;
     // Точная тема могла попасть в пул раньше 40 последних (unique source+topic):
     // словарная проверка выше это не ловит, а P2002 обрывал весь цикл радара —
     // темы после упавшей не добавлялись. Дубль — норма, просто пропускаем.

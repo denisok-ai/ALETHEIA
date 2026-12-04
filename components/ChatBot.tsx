@@ -26,6 +26,9 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
   const [contact, setContact] = useState('');
   const [contactState, setContactState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [contactError, setContactError] = useState('');
+  // Ссылка в бота с привязкой к заявке (l-<id>): так человек сам открывает диалог,
+  // и дальше его ведёт воронка бота. Приходит из /api/chat/lead.
+  const [leadTelegramUrl, setLeadTelegramUrl] = useState<string | null>(null);
   const [handoffDismissed, setHandoffDismissed] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -51,6 +54,9 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
         return;
       }
       trackGa4Lead('chat');
+      if (typeof data?.telegramUrl === 'string' && data.telegramUrl.startsWith('https://t.me/')) {
+        setLeadTelegramUrl(data.telegramUrl);
+      }
       setContactState('sent');
       setContact('');
     } catch {
@@ -91,21 +97,12 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        setMessages((prev) => [
-          ...prev,
-          { role: 'bot', text: data?.error || 'Ошибка. Попробуйте позже.' },
-        ]);
+        setMessages((prev) => [...prev, { role: 'bot', text: data?.error || 'Ошибка. Попробуйте позже.' }]);
         return;
       }
-      setMessages((prev) => [
-        ...prev,
-        { role: 'bot', text: data.answer || 'Нет ответа.' },
-      ]);
+      setMessages((prev) => [...prev, { role: 'bot', text: data.answer || 'Нет ответа.' }]);
     } catch {
-      setMessages((prev) => [
-        ...prev,
-        { role: 'bot', text: 'Ошибка соединения. Попробуйте позже.' },
-      ]);
+      setMessages((prev) => [...prev, { role: 'bot', text: 'Ошибка соединения. Попробуйте позже.' }]);
     } finally {
       setLoading(false);
     }
@@ -127,9 +124,7 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
             className="fixed bottom-20 right-4 z-[110] w-[calc(100vw-2rem)] max-w-md rounded-t-[1.75rem] rounded-b-xl border border-[#E2E8F0] bg-white/95 shadow-[var(--shadow-card)] backdrop-blur-md md:bottom-24 md:right-6"
           >
             <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4 rounded-t-[1.75rem] bg-white">
-              <span className="font-bold text-[var(--portal-text)] text-base">
-                Консультант курса «Тело знает всё»
-              </span>
+              <span className="font-bold text-[var(--portal-text)] text-base">Консультант курса «Тело знает всё»</span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -141,18 +136,17 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
                 </svg>
               </button>
             </div>
-            <div
-              ref={listRef}
-              className="h-80 overflow-y-auto p-5 space-y-4 bg-white"
-            >
+            <div ref={listRef} className="h-80 overflow-y-auto p-5 space-y-4 bg-white">
               {messages.length === 0 && (
                 <div className="text-sm text-[var(--portal-text)] space-y-2">
                   <p>
-                    Задайте любой вопрос о курсе, здоровье, усталости, страхах, деньгах или отношениях. Я отвечу по базе знаний курса.
+                    Задайте любой вопрос о курсе, здоровье, усталости, страхах, деньгах или отношениях. Я отвечу по базе
+                    знаний курса.
                   </p>
                   <p className="text-xs text-[var(--portal-text-muted)]">
-                    Не указывайте в сообщениях персональные данные третьих лиц, паспортные данные, адрес и сведения о состоянии здоровья.
-                    Текст запроса обрабатывается для ответа (в т.ч. может передаваться поставщику ИИ). Подробнее — в{' '}
+                    Не указывайте в сообщениях персональные данные третьих лиц, паспортные данные, адрес и сведения о
+                    состоянии здоровья. Текст запроса обрабатывается для ответа (в т.ч. может передаваться поставщику
+                    ИИ). Подробнее — в{' '}
                     <Link href="/privacy" className="text-accent underline hover:opacity-90">
                       Политике обработки персональных данных
                     </Link>
@@ -186,15 +180,26 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
               )}
               {contactState === 'sent' && (
                 <div className="rounded-xl border border-[#E2E8F0] bg-[var(--lavender-light)] px-4 py-3 text-sm text-[var(--portal-text)]">
-                  Спасибо! Специалист школы свяжется с вами.
+                  <p>Спасибо! Специалист школы ответит в течение рабочего дня.</p>
+                  {leadTelegramUrl && (
+                    <>
+                      <p className="mt-2">Быстрее — в Telegram: ответим сразу и поможем выбрать программу.</p>
+                      <a
+                        href={leadTelegramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-block rounded-lg bg-[var(--plum)] px-3 py-2 font-semibold text-white"
+                      >
+                        Продолжить в Telegram
+                      </a>
+                    </>
+                  )}
                 </div>
               )}
               {showHandoff && (
                 <div className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-semibold text-[var(--portal-text)]">
-                      Продолжить с живым специалистом?
-                    </p>
+                    <p className="font-semibold text-[var(--portal-text)]">Продолжить с живым специалистом?</p>
                     <button
                       type="button"
                       onClick={() => setHandoffDismissed(true)}
@@ -289,7 +294,12 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
           </svg>
         ) : (
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+            />
           </svg>
         )}
       </motion.button>

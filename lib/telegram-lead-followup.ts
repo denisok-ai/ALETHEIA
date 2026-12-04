@@ -16,6 +16,7 @@ import { sendOfferNudge, NUDGE_AFTER_OFFER_MS, LOST_AFTER_NUDGE_MS } from './tel
 import { markLost } from './telegram-bot/lead-qualify';
 import { notifyStaleTickets } from './ticket-stale';
 import { UNSUBSCRIBE_HINT } from './telegram-bot/unsubscribe';
+import { runSiteLeadEmailFollowup } from './site-lead-intake';
 
 const STAGE1_AFTER_MS = 2 * 60 * 60 * 1000; // касание 1: 2 часа тишины
 const STAGE2_AFTER_MS = 24 * 60 * 60 * 1000; // касание 2: сутки после касания 1
@@ -99,10 +100,13 @@ async function notifyStaleLeads(now: Date): Promise<number> {
         OR: [
           // не начали диалог с ботом, либо исчерпали прогрев
           // Холодные (info) после единственного касания сюда не попадают: они и так холодные.
+          // ВНИМАНИЕ: `funnelSegment: { not: 'info' }` в SQL — `<> 'info'`, и NULL туда
+          // НЕ попадает. У заявок с сайта (чат, лист ожидания, форма) сегмента нет,
+          // поэтому до 04.12.2026 они в напоминание не попадали никогда. Null — явно.
           {
             status: 'new',
-            funnelSegment: { not: 'info' },
-            OR: [{ telegramChatId: null }, { followupStage: { gte: 2 } }],
+            OR: [{ funnelSegment: null }, { funnelSegment: { not: 'info' } }],
+            AND: [{ OR: [{ telegramChatId: null }, { followupStage: { gte: 2 } }] }],
           },
           // написали, но оффера не было и затихли — вовлечённые, которых нельзя терять
           { status: 'contacted', offerSentAt: null, respondedAt: { lt: staleBefore } },
@@ -123,7 +127,7 @@ async function notifyStaleLeads(now: Date): Promise<number> {
       '',
       ...stale.map((l) => {
         const days = Math.floor((now.getTime() - l.createdAt.getTime()) / STALE_AFTER_MS);
-        return `· ${l.id} ${l.name} (${l.phone}) — ${l.status}, ${l.source ?? 'без источника'}, ${days} дн.`;
+        return `· ${l.id} ${l.name} (${l.phone}) — ${l.status}, ${l.source ?? 'без источника'}, ${days} дн. https://avaterra.pro/portal/admin/crm/leads/${l.id}`;
       }),
     ]);
 
@@ -155,6 +159,8 @@ export type FollowupResult = {
   staleTickets: number;
   nudged: number;
   lostClosed: number;
+  /** Писем-напоминаний заявкам с сайта (lib/site-lead-intake.ts). */
+  siteLeadEmails: number;
   details: string[];
 };
 
@@ -230,6 +236,7 @@ export async function runTelegramLeadFollowup(options: { dryRun?: boolean; now?:
     staleTickets: 0,
     nudged: 0,
     lostClosed: 0,
+    siteLeadEmails: 0,
     details: [],
   };
 
@@ -330,6 +337,16 @@ export async function runTelegramLeadFollowup(options: { dryRun?: boolean; now?:
   await runColdTouch(now, dryRun, result);
 
   await runOfferNudgeAndClose(now, dryRun, result);
+
+  // Заявки с сайта без Telegram: одно письмо через сутки. Сбой почты не должен
+  // ронять прогон догонов в боте — ловим здесь.
+  try {
+    const site = await runSiteLeadEmailFollowup({ dryRun, now });
+    result.siteLeadEmails = site.sent;
+    result.details.push(...site.details);
+  } catch (e) {
+    console.error('[followup] письма заявкам с сайта:', e);
+  }
   return result;
 }
 
