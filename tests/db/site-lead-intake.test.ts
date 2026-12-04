@@ -12,6 +12,7 @@ import {
   FOLLOWUP_MODULE,
 } from '@/lib/site-lead-intake';
 import { parseStartPayload } from '@/lib/telegram-bot/deep-link';
+import { userLinkCodec } from '@/lib/telegram-bot/user-link-sign';
 
 const H = 3600 * 1000;
 
@@ -41,10 +42,11 @@ afterAll(async () => {
 });
 
 describe('ссылка в бота из заявки', () => {
-  it('deep link несёт id лида и источник — бот привяжет диалог к заявке', () => {
+  it('deep link несёт подписанный id лида и источник — бот привяжет диалог к заявке', () => {
+    expect(siteLeadTelegramUrl(42, 'waitlist_master')).toMatch(/l-42-[0-9a-f]{10}/);
     const url = siteLeadTelegramUrl(42, 'waitlist_master');
     expect(url.startsWith('https://t.me/AvaterraProBot?start=')).toBe(true);
-    const payload = parseStartPayload(url.split('start=')[1]);
+    const payload = parseStartPayload(url.split('start=')[1], userLinkCodec);
     expect(payload.leadId).toBe(42);
     expect(payload.entrySource).toBe('site-waitlist');
   });

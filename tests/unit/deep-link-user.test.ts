@@ -70,7 +70,8 @@ describe('payload с учёткой', () => {
   });
 
   it('подделанная u-часть молча игнорируется, остальные части работают', () => {
-    const parsed = parseStartPayload(`s-blog_u-${USER}-0000000000_l-7`, userLinkCodec);
+    const lead = buildStartPayload({ leadId: 7 }, userLinkCodec);
+    const parsed = parseStartPayload(`s-blog_u-${USER}-0000000000_${lead}`, userLinkCodec);
     expect(parsed).toEqual({ entrySource: 'blog', leadId: 7 });
   });
 
@@ -85,11 +86,12 @@ describe('payload с учёткой', () => {
   });
 
   it('старые payload без u-части разбираются как раньше', () => {
-    expect(parseStartPayload('s-blog_l-42', userLinkCodec)).toEqual({ entrySource: 'blog', leadId: 42 });
+    expect(parseStartPayload('s-blog', userLinkCodec)).toEqual({ entrySource: 'blog' });
     expect(parseStartPayload('s-site-footer_rtg01', userLinkCodec)).toEqual({
       entrySource: 'site-footer',
       ref: 'tg-01',
     });
-    expect(parseStartPayload('l-7')).toEqual({ leadId: 7 });
+    // Неподписанная заявка (старый формат) больше не принимается.
+    expect(parseStartPayload('l-7', userLinkCodec)).toEqual({});
   });
 });

@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { buildStartPayload, hasStartPayload, parseStartPayload, sanitizeSource } from '@/lib/telegram-bot/deep-link';
+import { userLinkCodec } from '@/lib/telegram-bot/user-link-sign';
 import { buildTrackedOfferUrl, signOfferLink, verifyOfferLink } from '@/lib/telegram-bot/offer-link';
 import { detectBuyIntent } from '@/lib/telegram-bot/buy-intent';
 import { detectObjection, OBJECTION_LABEL, OBJECTION_REPLY } from '@/lib/telegram-bot/objection';
@@ -13,10 +14,23 @@ import { isUnsubscribeCommand } from '@/lib/telegram-bot/unsubscribe';
 import { sourceLines } from '@/lib/telegram-bot/funnel-stats';
 
 describe('deep-link: /start payload', () => {
-  it('разбирает источник и id лида вместе и по отдельности', () => {
-    expect(parseStartPayload('s-blog_l-42')).toMatchObject({ entrySource: 'blog', leadId: 42 });
+  it('разбирает источник и подписанный id лида вместе и по отдельности', () => {
+    const both = buildStartPayload({ source: 'blog', leadId: 42 }, userLinkCodec);
+    expect(parseStartPayload(both, userLinkCodec)).toMatchObject({ entrySource: 'blog', leadId: 42 });
     expect(parseStartPayload('s-contacts')).toMatchObject({ entrySource: 'contacts' });
-    expect(parseStartPayload('l-7').leadId).toBe(7);
+    const lead = buildStartPayload({ leadId: 7 }, userLinkCodec);
+    expect(parseStartPayload(lead, userLinkCodec).leadId).toBe(7);
+  });
+
+  it('заявку нельзя привязать без подписи или с чужой подписью (перехват чужой заявки)', () => {
+    expect(parseStartPayload('l-7', userLinkCodec).leadId).toBeUndefined();
+    expect(parseStartPayload('l-7-0000000000', userLinkCodec).leadId).toBeUndefined();
+    const sigFor7 = buildStartPayload({ leadId: 7 }, userLinkCodec).split('-')[2];
+    expect(parseStartPayload(`l-8-${sigFor7}`, userLinkCodec).leadId).toBeUndefined();
+    // Подпись заявки не выдать за подпись учётки и наоборот: разные пространства имён.
+    expect(userLinkCodec.verify('7', sigFor7)).toBe(false);
+    // Без кодека (клиентский путь) заявка не принимается даже с верной подписью.
+    expect(parseStartPayload(`l-7-${sigFor7}`).leadId).toBeUndefined();
   });
 
   it('отвергает мусор и невалидные id — без исключений', () => {
@@ -28,8 +42,8 @@ describe('deep-link: /start payload', () => {
   });
 
   it('build → parse — обратимо', () => {
-    const payload = buildStartPayload({ source: 'faq', leadId: 15 });
-    expect(parseStartPayload(payload)).toMatchObject({ entrySource: 'faq', leadId: 15 });
+    const payload = buildStartPayload({ source: 'faq', leadId: 15 }, userLinkCodec);
+    expect(parseStartPayload(payload, userLinkCodec)).toMatchObject({ entrySource: 'faq', leadId: 15 });
   });
 
   it('sanitizeSource оставляет только безопасные символы', () => {

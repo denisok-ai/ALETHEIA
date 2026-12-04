@@ -20,6 +20,7 @@
  */
 import { prisma } from './db';
 import { botDeepLink } from './social-links';
+import { userLinkCodec } from './telegram-bot/user-link-sign';
 import { sendTransactionalEmail } from './email-service';
 import { notifyAdminsTelegramAsync } from './telegram-admin-notify';
 import { buildSiteLeadAckEmail, buildSiteLeadFollowupEmail, type SiteLeadKind } from './email-templates';
@@ -50,7 +51,8 @@ function deepLinkSource(kind: SiteLeadKind): string {
 
 /** Ссылка в бота с привязкой к заявке — её отдаёт API и кладёт в письма. */
 export function siteLeadTelegramUrl(leadId: number, kind: SiteLeadKind): string {
-  return botDeepLink(deepLinkSource(kind), { leadId });
+  // Подпись обязательна: неподписанный l-<id> бот не принимает (deep-link.ts).
+  return botDeepLink(deepLinkSource(kind), { leadId, codec: userLinkCodec });
 }
 
 function mskStamp(d: Date): string {

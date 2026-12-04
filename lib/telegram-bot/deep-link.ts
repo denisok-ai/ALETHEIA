@@ -7,7 +7,10 @@
  *
  * Формат payload (Telegram допускает A-Z a-z 0-9 _ - и до 64 символов):
  *   s-<source>          — метка источника: s-site-footer, s-blog, s-course-mt…
- *   l-<leadId>          — привязка к лиду, уже созданному формой на сайте
+ *   l-<leadId>-<sig>    — привязка к заявке с сайта, подписанная тем же секретом
+ *                         (пространство имён `lead<id>`, не пересекается с учёткой).
+ *                         Без подписи (старое `l-<id>`) — игнорируется: иначе, подставив
+ *                         номер, можно было привязать свой чат к чужой заявке (04.12.2026)
  *   r<code>             — метка соцсети ?ref= без дефиса: rtg01 = tg-01 (первое касание)
  *   u-<userId>-<sig>    — учётка портала, подписанная секретом (user-link-sign.ts);
  *                         без валидной подписи часть молча игнорируется
@@ -46,6 +49,13 @@ const MAX_SOURCE_LEN = 32;
 /** Лимит Telegram на аргумент /start. */
 export const START_PAYLOAD_MAX_LEN = 64;
 const USER_PART_RE = /^u-([A-Za-z0-9]{1,40})-([0-9a-f]{10})$/;
+const LEAD_PART_RE = /^l-(\d{1,10})-([0-9a-f]{10})$/;
+const MAX_LEAD_ID = 2_147_483_647; // Prisma Int (32 бит)
+
+/** Подписываемая строка заявки: отдельное пространство имён от userId (cuid). */
+function leadKey(leadId: number): string {
+  return `lead${leadId}`;
+}
 
 /** Метка source: только строчная латиница, цифры и дефис. */
 export function sanitizeSource(raw: string): string {
@@ -74,7 +84,12 @@ export function buildStartPayload(params: BuildStartParams, codec?: UserLinkCode
     const clean = sanitizeSource(params.source);
     if (clean) source = `s-${clean}`;
   }
-  const lead = params.leadId && Number.isInteger(params.leadId) && params.leadId > 0 ? `l-${params.leadId}` : null;
+  // Заявка — только подписанной: без кодека или секрета привязку не добавляем.
+  let lead: string | null = null;
+  if (params.leadId && Number.isInteger(params.leadId) && params.leadId > 0 && params.leadId <= MAX_LEAD_ID && codec) {
+    const sig = codec.sign(leadKey(params.leadId));
+    if (sig) lead = `l-${params.leadId}-${sig}`;
+  }
   const ref = params.ref ? refSegment(params.ref) : null;
   let user: string | null = null;
   if (params.userId && codec) {
@@ -106,10 +121,13 @@ export function parseStartPayload(raw?: string | null, codec?: UserLinkCodec): S
       continue;
     }
     if (part.startsWith('l-')) {
-      const id = Number.parseInt(part.slice(2), 10);
-      // Верхняя граница — Prisma Int (32 бит): «l-99999999999999999999» иначе
-      // проходил как 1e20 и ронял запрос к БД вместо тихого игнора.
-      if (Number.isSafeInteger(id) && id > 0 && id <= 2_147_483_647) result.leadId = id;
+      const m = LEAD_PART_RE.exec(part);
+      if (!m || !codec) continue;
+      const id = Number.parseInt(m[1], 10);
+      // Верхняя граница — Prisma Int (32 бит): иначе огромный id ронял бы запрос к БД.
+      if (Number.isSafeInteger(id) && id > 0 && id <= MAX_LEAD_ID && codec.verify(leadKey(id), m[2])) {
+        result.leadId = id;
+      }
       continue;
     }
     if (part.startsWith('u-')) {
