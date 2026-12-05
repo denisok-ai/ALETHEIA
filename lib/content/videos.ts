@@ -9,7 +9,9 @@
  * Поля:
  * - file — имя mp4 в uploads/clips/;
  * - poster — имя постера без расширения: uploads/clips/posters/<poster>.jpg (и .webp);
- * - placements — где показывать: 'practicum' (лендинг практикума) и/или slug термина глоссария.
+ * - placements — где показывать: 'practicum' (лендинг практикума) и/или slug термина глоссария;
+ * - captions — субтитры WebVTT в uploads/clips/ (делает scripts/clips-srt-to-vtt.ts из расшифровки,
+ *   заливает scripts/clips-upload.sh; в git не кладём — расшифровка из платного курса).
  */
 
 export type VideoClip = {
@@ -27,6 +29,8 @@ export type VideoClip = {
   uploadDate: string;
   /** 'practicum' или slug термина глоссария. */
   placements: readonly string[];
+  /** Имя файла субтитров .vtt в uploads/clips/ (русские, kind="captions"). */
+  captions?: string;
 };
 
 /** Публичный путь каталога роликов (относительно origin сайта). */
@@ -45,6 +49,7 @@ export const VIDEO_CLIPS: readonly VideoClip[] = [
     height: 1920,
     uploadDate: '2026-10-16T16:30:00+03:00',
     placements: ['practicum', 'stress-reaktsiya'],
+    captions: '05-telo-umeet-razgruzhatsya.vtt',
   },
   {
     slug: '07-iz-chego-skladyvaetsya-praktikum',
@@ -58,6 +63,7 @@ export const VIDEO_CLIPS: readonly VideoClip[] = [
     height: 1920,
     uploadDate: '2026-10-16T16:30:00+03:00',
     placements: ['practicum'],
+    captions: '07-iz-chego-skladyvaetsya-praktikum.vtt',
   },
   // Ролик 08 «Готовы ли вы меняться?» — добавить, когда появятся mp4 и json в AVATERRA/private/clips/:
   // {
@@ -89,6 +95,11 @@ export function clipSrc(clip: VideoClip): string {
   return `${CLIPS_PUBLIC_DIR}/${clip.file}`;
 }
 
+/** Относительный URL субтитров или null, если их нет. */
+export function clipCaptionsSrc(clip: VideoClip): string | null {
+  return clip.captions ? `${CLIPS_PUBLIC_DIR}/${clip.captions}` : null;
+}
+
 export function clipPosterSrc(clip: VideoClip, ext: 'jpg' | 'webp' = 'jpg'): string {
   return `${CLIPS_PUBLIC_DIR}/posters/${clip.poster}.${ext}`;
 }
@@ -104,10 +115,7 @@ export function buildVideoObject(clip: VideoClip, base: string) {
     '@type': 'VideoObject',
     name: clip.title,
     description: clip.description,
-    thumbnailUrl: [
-      absolute(origin, clipPosterSrc(clip, 'jpg')),
-      absolute(origin, clipPosterSrc(clip, 'webp')),
-    ],
+    thumbnailUrl: [absolute(origin, clipPosterSrc(clip, 'jpg')), absolute(origin, clipPosterSrc(clip, 'webp'))],
     uploadDate: clip.uploadDate,
     duration: `PT${clip.durationSec}S`,
     contentUrl: absolute(origin, clipSrc(clip)),

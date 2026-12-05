@@ -6,6 +6,7 @@
 #   <file>.mp4 → uploads/clips/<file>.mp4
 #   posters/<poster>.jpg → uploads/clips/posters/<poster>.jpg (обязательно)
 #   posters/<poster>.webp → uploads/clips/posters/<poster>.webp (если есть локально)
+#   <captions>.vtt → uploads/clips/<captions>.vtt (субтитры; делает scripts/clips-srt-to-vtt.ts)
 # Перед заливкой проверяется, что все эти файлы есть локально. Если нет — ничего не грузим.
 #
 # Права: файлы 644, каталоги 755. Флаг --delete НЕ используется: удалённые на сервере файлы не трогаем.
@@ -60,6 +61,7 @@ fi
 ACTIVE_CATALOG="$(grep -vE '^[[:space:]]*//' "$CATALOG")"
 mapfile -t VIDEO_FILES < <(printf '%s\n' "$ACTIVE_CATALOG" | grep -oE "file: '[^']+'" | sed -E "s/^file: '//; s/'$//")
 mapfile -t POSTER_NAMES < <(printf '%s\n' "$ACTIVE_CATALOG" | grep -oE "poster: '[^']+'" | sed -E "s/^poster: '//; s/'$//")
+mapfile -t CAPTION_FILES < <(printf '%s\n' "$ACTIVE_CATALOG" | grep -oE "captions: '[^']+'" | sed -E "s/^captions: '//; s/'$//")
 
 if [[ ${#VIDEO_FILES[@]} -eq 0 ]]; then
   echo "Ошибка: в $CATALOG не найдено ни одного поля file." >&2
@@ -84,6 +86,12 @@ for p in "${POSTER_NAMES[@]}"; do
     MISSING=1
   fi
 done
+for c in "${CAPTION_FILES[@]}"; do
+  if [[ ! -s "$LOCAL_DIR/$c" ]]; then
+    echo "НЕТ ЛОКАЛЬНО: $LOCAL_DIR/$c (npx tsx scripts/clips-srt-to-vtt.ts)" >&2
+    MISSING=1
+  fi
+done
 if [[ "$MISSING" -ne 0 ]]; then
   echo "Заливка отменена: не все файлы из lib/content/videos.ts есть локально." >&2
   exit 1
@@ -91,6 +99,8 @@ fi
 
 VIDEO_PATHS=()
 for f in "${VIDEO_FILES[@]}"; do VIDEO_PATHS+=("$LOCAL_DIR/$f"); done
+CAPTION_PATHS=()
+for c in "${CAPTION_FILES[@]}"; do CAPTION_PATHS+=("$LOCAL_DIR/$c"); done
 POSTER_JPG=()
 POSTER_WEBP=()
 for p in "${POSTER_NAMES[@]}"; do
@@ -101,8 +111,8 @@ for p in "${POSTER_NAMES[@]}"; do
 done
 
 echo "План заливки → $DEPLOY_SSH:$REMOTE_DIR"
-echo "  роликов: ${#VIDEO_PATHS[@]}, постеров jpg: ${#POSTER_JPG[@]}, постеров webp: ${#POSTER_WEBP[@]}"
-for f in "${VIDEO_PATHS[@]}" "${POSTER_JPG[@]}" "${POSTER_WEBP[@]}"; do
+echo "  роликов: ${#VIDEO_PATHS[@]}, постеров jpg: ${#POSTER_JPG[@]}, постеров webp: ${#POSTER_WEBP[@]}, субтитров: ${#CAPTION_PATHS[@]}"
+for f in "${VIDEO_PATHS[@]}" "${POSTER_JPG[@]}" "${POSTER_WEBP[@]}" "${CAPTION_PATHS[@]}"; do
   echo "  $(basename "$f")"
 done
 
@@ -117,6 +127,11 @@ ssh "${SSH_OPTS[@]}" "$DEPLOY_SSH" "mkdir -p '$REMOTE_DIR/posters' && chmod 755 
 echo "=== Ролики ==="
 rsync -av --chmod=D755,F644 -e "$RSYNC_RSH" "${VIDEO_PATHS[@]}" "$DEPLOY_SSH:$REMOTE_DIR/"
 
+if [[ ${#CAPTION_PATHS[@]} -gt 0 ]]; then
+  echo "=== Субтитры ==="
+  rsync -av --chmod=D755,F644 -e "$RSYNC_RSH" "${CAPTION_PATHS[@]}" "$DEPLOY_SSH:$REMOTE_DIR/"
+fi
+
 echo "=== Постеры ==="
 rsync -av --chmod=D755,F644 -e "$RSYNC_RSH" "${POSTER_JPG[@]}" "${POSTER_WEBP[@]}" "$DEPLOY_SSH:$REMOTE_DIR/posters/"
 
@@ -124,6 +139,7 @@ echo "=== Проверка на сервере ==="
 REMOTE_LIST=""
 for f in "${VIDEO_FILES[@]}"; do REMOTE_LIST+=" '$REMOTE_DIR/$f'"; done
 for p in "${POSTER_NAMES[@]}"; do REMOTE_LIST+=" '$REMOTE_DIR/posters/$p.jpg'"; done
+for c in "${CAPTION_FILES[@]}"; do REMOTE_LIST+=" '$REMOTE_DIR/$c'"; done
 ssh "${SSH_OPTS[@]}" "$DEPLOY_SSH" "ls -l $REMOTE_LIST"
 
 echo "Готово. Ролики доступны по /uploads/clips/ (nginx alias на public/uploads/)."

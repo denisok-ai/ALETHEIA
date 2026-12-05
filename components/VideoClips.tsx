@@ -4,7 +4,14 @@
  * Ролики и постеры отдаются с нашего домена (/uploads/clips/), CSP пропускает их через default-src 'self'.
  */
 import { jsonLdString } from '@/lib/json-ld';
-import { buildVideoObject, clipPosterSrc, clipSrc, getClipsForPlacement, type VideoClip } from '@/lib/content/videos';
+import {
+  buildVideoObject,
+  clipCaptionsSrc,
+  clipPosterSrc,
+  clipSrc,
+  getClipsForPlacement,
+  type VideoClip,
+} from '@/lib/content/videos';
 
 export function VideoClips({
   placement,
@@ -29,26 +36,30 @@ export function VideoClips({
         Короткие ролики школы
       </h2>
       <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((clip) => (
-          <li key={clip.slug}>
-            <figure className="m-0">
-              {/* Субтитров (VTT) к роликам пока нет — задача в docs/Tasktracker.md («Субтитры к роликам»). */}
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-              <video
-                className="aspect-[9/16] w-full rounded-2xl bg-black object-cover shadow-[var(--shadow-soft)]"
-                controls
-                preload="none"
-                playsInline
-                poster={clipPosterSrc(clip, 'jpg')}
-                aria-label={clip.title}
-              >
-                <source src={clipSrc(clip)} type="video/mp4" />
-                Ваш браузер не воспроизводит видео. Ролик доступен по ссылке: {clipSrc(clip)}
-              </video>
-              <figcaption className="mt-2 text-sm font-medium text-[var(--text)]">{clip.title}</figcaption>
-            </figure>
-          </li>
-        ))}
+        {items.map((clip) => {
+          const captions = clipCaptionsSrc(clip);
+          return (
+            <li key={clip.slug}>
+              <figure className="m-0">
+                {/* Субтитры — у роликов с полем captions; ролик без них (новый, ещё без расшифровки) допустим. */}
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                <video
+                  className="aspect-[9/16] w-full rounded-2xl bg-black object-cover shadow-[var(--shadow-soft)]"
+                  controls
+                  preload="none"
+                  playsInline
+                  poster={clipPosterSrc(clip, 'jpg')}
+                  aria-label={clip.title}
+                >
+                  <source src={clipSrc(clip)} type="video/mp4" />
+                  {captions ? <track kind="captions" src={captions} srcLang="ru" label="Русские субтитры" /> : null}
+                  Ваш браузер не воспроизводит видео. Ролик доступен по ссылке: {clipSrc(clip)}
+                </video>
+                <figcaption className="mt-2 text-sm font-medium text-[var(--text)]">{clip.title}</figcaption>
+              </figure>
+            </li>
+          );
+        })}
       </ul>
       {items.map((clip) => (
         <script

@@ -5,13 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { GLOSSARY_TERMS } from '@/lib/content/glossary';
 import { scanPublishBlockers } from '@/lib/content/quality-gates';
 import { titleProblems } from '@/lib/social/captions';
-import {
-  VIDEO_CLIPS,
-  buildVideoObject,
-  clipPosterSrc,
-  clipSrc,
-  getClipsForPlacement,
-} from '@/lib/content/videos';
+import { VIDEO_CLIPS, buildVideoObject, clipPosterSrc, clipSrc, getClipsForPlacement } from '@/lib/content/videos';
 
 const BASE = 'https://avaterra.pro';
 const ISO_WITH_MSK = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+03:00$/;
@@ -34,6 +28,13 @@ describe('каталог роликов', () => {
     }
     for (const p of posters) {
       expect(p).toMatch(/^[\w-]+$/);
+    }
+  });
+
+  it('субтитры — .vtt с тем же slug, без путей', () => {
+    for (const c of VIDEO_CLIPS) {
+      if (!c.captions) continue;
+      expect(c.captions).toBe(`${c.slug}.vtt`);
     }
   });
 
