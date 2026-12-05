@@ -48,7 +48,7 @@ export function assignVariant(leadId: number): OfferVariant {
   return leadId % 2 === 0 ? 'A' : 'B';
 }
 
-async function buildOffer(
+export async function buildOffer(
   siteBase: string,
   leadId: number,
   variant: OfferVariant,

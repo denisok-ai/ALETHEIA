@@ -741,6 +741,10 @@ model Lead {
   /// (BIGINT, добавлена 23.09.2026): SQLite-колонку INTEGER Prisma читает как int32.
   telegramChatId    BigInt?  @map("telegramChatIdBig")
   telegramUsername  String?
+  /// Диалог с ботом школы в MAX (lib/max-bot): заполняется, когда человек нажал «Начать».
+  /// Как и в Telegram, писать первым бот может только после этого. BIGINT — id MAX 64-битные.
+  maxChatId         BigInt?
+  maxUserId         BigInt?
   /// Сегмент воронки бота: info | warm | hot
   funnelSegment     String?
   /// Метка источника из deep link (?start=s-<source>): site-footer, blog, channel…
@@ -782,6 +786,7 @@ model Lead {
   @@index([followupStage])
   @@index([nurtureStage])
   @@index([linkedUserId])
+  @@index([maxChatId])
 }
 
 model Order {

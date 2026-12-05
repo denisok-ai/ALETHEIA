@@ -299,9 +299,14 @@ async function handleCommand(ctx: BotContext): Promise<void> {
             payload.leadId,
             'Открыл диалог в Telegram-боте по ссылке из заявки — дальше ведёт воронка бота.'
           );
+          const { prisma } = await import('@/lib/db');
+          const siteLead = await prisma.lead.findUnique({ where: { id: payload.leadId }, select: { source: true } });
+          const { WAITLIST_NOTE } = await import('@/lib/bot-texts');
           await safeReply(
             ctx.chatId,
-            'Здравствуйте! Вижу вашу заявку с сайта — продолжим здесь, так быстрее. Ниже — пара вопросов, чтобы подобрать то, что подойдёт именно вам.'
+            'Здравствуйте! Вижу вашу заявку с сайта — продолжим здесь, так быстрее. ' +
+              (siteLead?.source === 'waitlist_master' ? WAITLIST_NOTE : '') +
+              'Ниже — пара вопросов, чтобы подобрать то, что подойдёт именно вам.'
           );
         }
       }

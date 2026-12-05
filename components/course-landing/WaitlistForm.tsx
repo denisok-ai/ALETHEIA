@@ -5,9 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { trackGa4Lead } from '@/lib/analytics-events';
+import { MessengerContinue, isMaxBotUrl, isTelegramBotUrl } from '@/components/MessengerContinue';
 
 export const WAITLIST_SUCCESS_TEXT =
-  'Спасибо! Мы записали вас в лист ожидания. Мастер свяжется, когда откроется запись — без обязательств с вашей стороны.';
+  'Спасибо! Вы в листе ожидания личной работы с мастером — без обязательств с вашей стороны.';
 
 /**
  * Лист ожидания личной работы с мастером. Пишет лид через POST /api/waitlist.
@@ -21,6 +22,7 @@ export function WaitlistForm() {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [telegramUrl, setTelegramUrl] = useState<string | null>(null);
+  const [maxUrl, setMaxUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -39,9 +41,8 @@ export function WaitlistForm() {
         return;
       }
       trackGa4Lead('waitlist');
-      if (typeof data.telegramUrl === 'string' && data.telegramUrl.startsWith('https://t.me/')) {
-        setTelegramUrl(data.telegramUrl);
-      }
+      if (isTelegramBotUrl(data.telegramUrl)) setTelegramUrl(data.telegramUrl);
+      if (isMaxBotUrl(data.maxUrl)) setMaxUrl(data.maxUrl);
       setDone(true);
     } catch {
       setError('Нет связи с сервером. Попробуйте ещё раз.');
@@ -57,20 +58,11 @@ export function WaitlistForm() {
         className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-[var(--text)] shadow-[var(--shadow-soft)]"
       >
         <p>{WAITLIST_SUCCESS_TEXT}</p>
-        {telegramUrl ? (
-          <>
-            <p className="mt-3 text-sm text-[var(--text-soft)]">
-              Хотите узнавать новости первыми и задать вопрос сразу — продолжите в Telegram.
-            </p>
-            <a
-              href={telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-block rounded-lg bg-[var(--plum)] px-4 py-2 text-sm font-semibold text-white"
-            >
-              Продолжить в Telegram
-            </a>
-          </>
+        <MessengerContinue telegramUrl={telegramUrl} maxUrl={maxUrl} />
+        {telegramUrl || maxUrl ? (
+          <p className="mt-3 text-xs text-[var(--text-soft)]">
+            Когда откроется запись к мастеру, напишем там же. Без мессенджера — свяжемся по указанному контакту.
+          </p>
         ) : null}
       </div>
     );

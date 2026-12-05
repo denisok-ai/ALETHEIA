@@ -97,5 +97,5 @@ export async function POST(request: NextRequest) {
     repeat,
   });
 
-  return NextResponse.json({ ok: true, telegramUrl: intake.telegramUrl });
+  return NextResponse.json({ ok: true, telegramUrl: intake.telegramUrl, maxUrl: intake.maxUrl });
 }

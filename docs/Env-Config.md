@@ -148,4 +148,14 @@ curl -sS -H "Authorization: Bearer $CRON_SECRET" "https://ваш-домен/api/
 
 Пошаговое восстановление токена, регистрация `setWebhook` у Telegram и диагностика доступности API с VPS — **[Support.md — Telegram-бот](Support.md#telegram-бот-webhook-токен-блокировки)**.
 
+## Бот школы в MAX (собеседник)
+
+| Ключ в БД / переменная | Назначение |
+|------------------------|------------|
+| `max_bot_token` / `MAX_BOT_TOKEN` | Токен бота MAX (зашифрован). Один бот и публикует в канал, и ведёт диалоги. Создаётся на business.max.ru — только для верифицированного ИП, юрлица или самозанятого. |
+| `max_bot_username` / `MAX_BOT_USERNAME` | Username бота: пока не задан, сайт кнопку «Открыть в MAX» не показывает. Пишет `scripts/max-bot-setup.ts` из `GET /me`. |
+| `max_webhook_secret` / `MAX_WEBHOOK_SECRET` | Секрет заголовка `x-max-bot-api-secret` для `POST /api/max/webhook`. Пишет и подписывает `scripts/max-bot-setup.ts`. |
+
+Включение: `bash scripts/max-bot-setup.sh <файл-с-токеном> --delete-file` (после `scripts/max-connect.sh`, если нужен и канал: после подписки на вебхук long polling недоступен).
+
 См. также `docs/Deploy.md`, `docs/Supabase-Setup.md` (при использовании Supabase).

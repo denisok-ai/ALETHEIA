@@ -70,7 +70,7 @@ export const maxTiming = {
   sleep: (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
 };
 
-async function resolveMaxToken(): Promise<string> {
+export async function resolveMaxToken(): Promise<string> {
   const fromEnv = process.env.MAX_BOT_TOKEN?.trim();
   if (fromEnv) return fromEnv;
   const overrides = await getEnvOverrides();
@@ -91,7 +91,7 @@ export function mapMaxApiError(
   status: number,
   code: string | undefined,
   message: string | undefined,
-  opts: { ambiguousOn5xx: boolean },
+  opts: { ambiguousOn5xx: boolean }
 ): MaxPublishError {
   const c = (code ?? '').toLowerCase();
   const m = (message ?? '').toLowerCase();
@@ -105,10 +105,16 @@ export function mapMaxApiError(
   if (status === 429 || c.includes('too.many')) {
     return new MaxPublishError('flood', 'MAX просит снизить частоту запросов (429).', { retryAfterSec: 60 });
   }
-  if (status === 403 || c.includes('denied') || c.includes('access') || m.includes('permission') || m.includes('not admin')) {
+  if (
+    status === 403 ||
+    c.includes('denied') ||
+    c.includes('access') ||
+    m.includes('permission') ||
+    m.includes('not admin')
+  ) {
     return new MaxPublishError(
       'not_admin',
-      `Бот MAX не может публиковать в канал: он не администратор канала или у него нет права «write» (${detail}).`,
+      `Бот MAX не может публиковать в канал: он не администратор канала или у него нет права «write» (${detail}).`
     );
   }
   if (status === 404 || c.includes('chat.not.found') || c === 'not.found') {
@@ -128,7 +134,7 @@ async function callApi<T>(
   pathAndQuery: string,
   body: unknown,
   step: string,
-  opts: ApiCallOpts,
+  opts: ApiCallOpts
 ): Promise<T> {
   const token = await requireToken();
   let res: Response;
@@ -150,7 +156,7 @@ async function callApi<T>(
       opts.ambiguousOnNetwork
         ? `Нет ответа от MAX (${reason}): пост мог уйти в канал. Проверьте канал перед повтором.`
         : `Нет ответа от MAX на шаге «${step}» (${reason}); в канал ничего не ушло.`,
-      { ambiguous: opts.ambiguousOnNetwork },
+      { ambiguous: opts.ambiguousOnNetwork }
     );
   }
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
@@ -180,7 +186,7 @@ function assertText(text: string, what: string): void {
   if (text.length > MAX_TEXT_LIMIT) {
     throw new MaxPublishError(
       'caption_too_long',
-      `${what} ${text.length} знаков: лимит MAX — ${MAX_TEXT_LIMIT}. Сократите текст.`,
+      `${what} ${text.length} знаков: лимит MAX — ${MAX_TEXT_LIMIT}. Сократите текст.`
     );
   }
 }
@@ -212,7 +218,7 @@ async function sendWithRetry(chatId: string, body: unknown): Promise<SocialPubli
         `/messages?chat_id=${encodeURIComponent(chatId)}`,
         body,
         'отправка поста',
-        { timeoutMs: MESSAGE_TIMEOUT_MS, ambiguousOnNetwork: true },
+        { timeoutMs: MESSAGE_TIMEOUT_MS, ambiguousOnNetwork: true }
       );
       return toPublished(data);
     } catch (e) {
@@ -245,10 +251,16 @@ export async function publishVideo(params: MaxPublishVideoParams): Promise<Socia
     throw new MaxPublishError('file_too_big', `Ролик ${mb} МБ: больше лимита MAX для видео (250 МБ).`);
   }
 
-  const upload = await callApi<{ url?: string; token?: string }>('POST', '/uploads?type=video', undefined, 'адрес загрузки', {
-    timeoutMs: API_TIMEOUT_MS,
-    ambiguousOnNetwork: false,
-  });
+  const upload = await callApi<{ url?: string; token?: string }>(
+    'POST',
+    '/uploads?type=video',
+    undefined,
+    'адрес загрузки',
+    {
+      timeoutMs: API_TIMEOUT_MS,
+      ambiguousOnNetwork: false,
+    }
+  );
   if (!upload.url || !upload.token) {
     throw new MaxPublishError('api', 'MAX не выдал адрес загрузки или токен видео (POST /uploads).');
   }
@@ -281,10 +293,16 @@ export type MaxMembership = { is_admin?: boolean; is_owner?: boolean; permission
 
 /** Членство бота в канале: админ ли и есть ли право писать посты. */
 export async function getMembership(chatId: string): Promise<MaxMembership> {
-  return callApi<MaxMembership>('GET', `/chats/${encodeURIComponent(chatId)}/members/me`, undefined, 'членство в канале', {
-    timeoutMs: API_TIMEOUT_MS,
-    ambiguousOnNetwork: false,
-  });
+  return callApi<MaxMembership>(
+    'GET',
+    `/chats/${encodeURIComponent(chatId)}/members/me`,
+    undefined,
+    'членство в канале',
+    {
+      timeoutMs: API_TIMEOUT_MS,
+      ambiguousOnNetwork: false,
+    }
+  );
 }
 
 /** Право публиковать посты в канале (write; в старых ответах — post_edit_delete_message). */
@@ -312,7 +330,7 @@ export type MaxUpdate = { update_type: string; chat_id?: number; timestamp?: num
  */
 export async function getUpdates(
   types: string[],
-  opts: { marker?: number | null; timeoutSec?: number } = {},
+  opts: { marker?: number | null; timeoutSec?: number } = {}
 ): Promise<{ updates: MaxUpdate[]; marker: number | null }> {
   const timeoutSec = opts.timeoutSec ?? 30;
   const q = new URLSearchParams({ timeout: String(timeoutSec), limit: '100', types: types.join(',') });
@@ -322,7 +340,7 @@ export async function getUpdates(
     `/updates?${q.toString()}`,
     undefined,
     'события бота',
-    { timeoutMs: (timeoutSec + 15) * 1000, ambiguousOnNetwork: false },
+    { timeoutMs: (timeoutSec + 15) * 1000, ambiguousOnNetwork: false }
   );
   return { updates: data.updates ?? [], marker: data.marker ?? null };
 }

@@ -11,6 +11,7 @@ import { AVATERRA_OPEN_CHAT_EVENT } from '@/lib/chat-events';
 import { botDeepLink } from '@/lib/social-links';
 import { isMinimalPublicShell } from '@/lib/public-shell-paths';
 import { trackGa4Lead } from '@/lib/analytics-events';
+import { MessengerContinue, isMaxBotUrl, isTelegramBotUrl } from '@/components/MessengerContinue';
 
 type Message = { role: 'user' | 'bot'; text: string };
 
@@ -29,6 +30,7 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
   // Ссылка в бота с привязкой к заявке (l-<id>): так человек сам открывает диалог,
   // и дальше его ведёт воронка бота. Приходит из /api/chat/lead.
   const [leadTelegramUrl, setLeadTelegramUrl] = useState<string | null>(null);
+  const [leadMaxUrl, setLeadMaxUrl] = useState<string | null>(null);
   const [handoffDismissed, setHandoffDismissed] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -54,9 +56,8 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
         return;
       }
       trackGa4Lead('chat');
-      if (typeof data?.telegramUrl === 'string' && data.telegramUrl.startsWith('https://t.me/')) {
-        setLeadTelegramUrl(data.telegramUrl);
-      }
+      if (isTelegramBotUrl(data?.telegramUrl)) setLeadTelegramUrl(data.telegramUrl);
+      if (isMaxBotUrl(data?.maxUrl)) setLeadMaxUrl(data.maxUrl);
       setContactState('sent');
       setContact('');
     } catch {
@@ -180,20 +181,11 @@ export function ChatBot({ acqRef = null }: { acqRef?: string | null }) {
               )}
               {contactState === 'sent' && (
                 <div className="rounded-xl border border-[#E2E8F0] bg-[var(--lavender-light)] px-4 py-3 text-sm text-[var(--portal-text)]">
-                  <p>Спасибо! Специалист школы ответит в течение рабочего дня.</p>
-                  {leadTelegramUrl && (
-                    <>
-                      <p className="mt-2">Быстрее — в Telegram: ответим сразу и поможем выбрать программу.</p>
-                      <a
-                        href={leadTelegramUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-block rounded-lg bg-[var(--plum)] px-3 py-2 font-semibold text-white"
-                      >
-                        Продолжить в Telegram
-                      </a>
-                    </>
+                  <p>Спасибо! Заявку получили.</p>
+                  {!leadTelegramUrl && !leadMaxUrl && (
+                    <p className="mt-1">Специалист школы ответит в течение рабочего дня.</p>
                   )}
+                  <MessengerContinue telegramUrl={leadTelegramUrl} maxUrl={leadMaxUrl} compact />
                 </div>
               )}
               {showHandoff && (

@@ -23,6 +23,7 @@ import { botDeepLink } from './social-links';
 import { userLinkCodec } from './telegram-bot/user-link-sign';
 import { sendTransactionalEmail } from './email-service';
 import { notifyAdminsTelegramAsync } from './telegram-admin-notify';
+import { getMaxBotUsername, maxBotDeepLink } from './max-bot/links';
 import { buildSiteLeadAckEmail, buildSiteLeadFollowupEmail, type SiteLeadKind } from './email-templates';
 
 export const SITE_LEAD_SOURCES: SiteLeadKind[] = ['web_chat', 'waitlist_master', 'form'];
@@ -55,6 +56,37 @@ export function siteLeadTelegramUrl(leadId: number, kind: SiteLeadKind): string 
   return botDeepLink(deepLinkSource(kind), { leadId, codec: userLinkCodec });
 }
 
+/** Ссылка в бота MAX с той же привязкой к заявке; null — бот MAX ещё не подключён. */
+export async function siteLeadMaxUrl(leadId: number, kind: SiteLeadKind): Promise<string | null> {
+  const username = await getMaxBotUsername();
+  return username ? maxBotDeepLink(username, deepLinkSource(kind), { leadId, codec: userLinkCodec }) : null;
+}
+
+/**
+ * wa.me со своим текстом — для менеджера, если человек оставил только телефон и не открыл
+ * ни одного бота. Одно нажатие в алерте — и черновик сообщения уже в WhatsApp.
+ */
+export function whatsappDraftUrl(
+  phone: string,
+  name: string,
+  kind: SiteLeadKind,
+  links: { telegramUrl: string; maxUrl: string | null }
+): string | null {
+  let digits = phone.replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('8')) digits = `7${digits.slice(1)}`;
+  if (digits.length === 10) digits = `7${digits}`;
+  if (digits.length < 11 || digits.length > 15) return null;
+  const who = name.trim() ? `${name.trim()}, здравствуйте!` : 'Здравствуйте!';
+  const about =
+    kind === 'waitlist_master'
+      ? 'Спасибо за заявку на личную работу с мастером — вы в листе ожидания.'
+      : 'Спасибо за вопрос на сайте школы «Аватэрра».';
+  const chat = links.maxUrl
+    ? `Удобнее продолжить в мессенджере — бот школы сразу ответит на вопросы: Telegram ${links.telegramUrl} или MAX ${links.maxUrl}`
+    : `Удобнее продолжить в Telegram — бот школы сразу ответит на вопросы: ${links.telegramUrl}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(`${who} ${about} ${chat}`)}`;
+}
+
 function mskStamp(d: Date): string {
   return d.toLocaleString('ru-RU', { timeZone: 'Europe/Moscow', dateStyle: 'short', timeStyle: 'short' });
 }
@@ -83,7 +115,7 @@ export type SiteLeadIntakeInput = {
   repeat?: boolean;
 };
 
-export type SiteLeadIntakeResult = { telegramUrl: string; ackEmailSent: boolean };
+export type SiteLeadIntakeResult = { telegramUrl: string; maxUrl: string | null; ackEmailSent: boolean };
 
 /**
  * Вызывать сразу после создания/обновления лида. Ошибки не пробрасывает:
@@ -91,8 +123,11 @@ export type SiteLeadIntakeResult = { telegramUrl: string; ackEmailSent: boolean 
  */
 export async function processSiteLead(input: SiteLeadIntakeInput): Promise<SiteLeadIntakeResult> {
   const telegramUrl = siteLeadTelegramUrl(input.leadId, input.kind);
+  const maxUrl = await siteLeadMaxUrl(input.leadId, input.kind).catch(() => null);
   let ackEmailSent = false;
-  const done: string[] = ['ссылка «Продолжить в Telegram» показана на сайте'];
+  const done: string[] = [
+    maxUrl ? 'кнопки Telegram и MAX показаны на сайте' : 'ссылка «Продолжить в Telegram» показана на сайте',
+  ];
 
   const email = input.email?.trim();
   if (email && !input.repeat) {
@@ -125,11 +160,14 @@ export async function processSiteLead(input: SiteLeadIntakeInput): Promise<SiteL
   );
 
   const hasPhone = Boolean(input.phone && /\d{10,}/.test(input.phone.replace(/\D/g, '')));
+  const waUrl =
+    hasPhone && input.phone ? whatsappDraftUrl(input.phone, input.name, input.kind, { telegramUrl, maxUrl }) : null;
+  const botsName = maxUrl ? 'Telegram или MAX' : 'Telegram';
   const nextStep = hasPhone
-    ? 'Следующий шаг: позвонить или написать в мессенджер сегодня — пока интерес горячий.'
+    ? `Если человек откроет бота (${botsName}) — дальше его ведёт бот сам. Иначе — одно касание в WhatsApp, черновик со ссылкой на бота готов:`
     : email
       ? 'Следующий шаг: ответить на почту по сути вопроса; напоминание уйдёт само через сутки.'
-      : 'Следующий шаг: ждём, когда человек откроет Telegram-бота.';
+      : `Следующий шаг: ждём, когда человек откроет бота (${botsName}).`;
 
   notifyAdminsTelegramAsync('contact_lead', [
     `Источник: ${KIND_LABEL[input.kind]}${input.repeat ? ' (повторно)' : ''}`,
@@ -140,10 +178,11 @@ export async function processSiteLead(input: SiteLeadIntakeInput): Promise<SiteL
     '',
     `Сделано автоматически: ${done.join('; ')}.`,
     nextStep,
+    ...(waUrl ? [waUrl] : []),
     `CRM: ${CRM_LEAD_URL(input.leadId)}`,
   ]);
 
-  return { telegramUrl, ackEmailSent };
+  return { telegramUrl, maxUrl, ackEmailSent };
 }
 
 export type SiteLeadFollowupResult = { candidates: number; sent: number; failed: number; details: string[] };
@@ -164,6 +203,7 @@ export async function runSiteLeadEmailFollowup(
       status: 'new',
       email: { not: null },
       telegramChatId: null,
+      maxChatId: null,
       respondedAt: null,
       unsubscribedAt: null,
       createdAt: {

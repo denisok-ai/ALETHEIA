@@ -34,12 +34,12 @@ export const FUNNEL_WELCOME_TEXT =
   'Выберите вариант — пришлю подходящие материалы или передам команде.';
 
 export const FUNNEL_CHOICE_LABELS: Record<FunnelChoice, string> = {
-  learn: 'Хочу узнать о методике подробнее',
+  learn: 'Хочу узнать о подходе подробнее',
   thinking: 'Думаю про практикум — есть вопросы',
   ready: 'Готов(а) обсудить участие',
 };
 
-const FUNNEL_RESPONSES: Record<FunnelChoice, { text: string; notifyAdmin: boolean; segment: FunnelSegment }> = {
+export const FUNNEL_RESPONSES: Record<FunnelChoice, { text: string; notifyAdmin: boolean; segment: FunnelSegment }> = {
   learn: {
     text:
       'Отлично! Короткая подборка для старта:\n\n' +

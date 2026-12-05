@@ -86,5 +86,5 @@ export async function POST(request: NextRequest) {
     question: question || null,
   });
 
-  return NextResponse.json({ ok: true, telegramUrl: intake.telegramUrl });
+  return NextResponse.json({ ok: true, telegramUrl: intake.telegramUrl, maxUrl: intake.maxUrl });
 }

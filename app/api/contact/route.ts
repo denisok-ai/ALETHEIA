@@ -70,6 +70,7 @@ export async function POST(request: NextRequest) {
 
     // Письмо-ответ клиенту, мост в бота, заметка в CRM и алерт — lib/site-lead-intake.ts.
     let telegramUrl: string | undefined;
+    let maxUrl: string | null = null;
     if (leadNum) {
       const intake = await processSiteLead({
         leadId: leadNum,
@@ -80,6 +81,7 @@ export async function POST(request: NextRequest) {
         question: message ? String(message).slice(0, 2000) : null,
       });
       telegramUrl = intake.telegramUrl;
+      maxUrl = intake.maxUrl;
     } else {
       // Лид не записался в БД — админ всё равно должен узнать о человеке.
       notifyAdminsTelegramAsync('contact_lead', [
@@ -90,7 +92,7 @@ export async function POST(request: NextRequest) {
       ]);
     }
 
-    return NextResponse.json({ success: true, telegramUrl });
+    return NextResponse.json({ success: true, telegramUrl, maxUrl });
   } catch (error) {
     console.error('Contact API error:', error);
     return NextResponse.json({ error: 'Ошибка отправки' }, { status: 500 });
