@@ -55,7 +55,7 @@ describe('ссылка в MAX из заявки', () => {
     expect(await siteLeadMaxUrl(42, 'waitlist_master')).toBeNull();
     await prisma.systemSetting.create({ data: { key: MAX_BOT_USERNAME_KEY, value: 'id123_bot' } });
     const url = await siteLeadMaxUrl(42, 'waitlist_master');
-    expect(url).toMatch(/^https:\/\/max\.ru\/id123_bot\?start=s-site-waitlist_l-42-[0-9a-f]{10}$/);
+    expect(url).toMatch(/^https:\/\/max\.ru\/id123_bot\?start=avaterra_s-site-waitlist_l-42-[0-9a-f]{10}$/);
   });
 
   it('черновик WhatsApp: номер нормализуется, текст со ссылкой на бота', () => {
@@ -83,7 +83,7 @@ describe('бот MAX', () => {
     expect(after?.notes).toContain('MAX-боте по ссылке из заявки');
     expect(sent[0].text).toContain('листе ожидания');
     expect(sent[0].text).toContain('Аватэрра');
-    expect(JSON.stringify(sent[0].buttons)).toContain('funnel:ready');
+    expect(JSON.stringify(sent[0].buttons)).toContain('avaterra:funnel:ready');
     expect(await prisma.lead.count()).toBe(1);
   });
 
@@ -140,6 +140,40 @@ describe('бот MAX', () => {
     await handleMaxUpdate({ update_type: 'bot_stopped', timestamp: 3, chat_id: CHAT, user: USER });
     const lead = await prisma.lead.findFirst({ where: { maxChatId: BigInt(CHAT) } });
     expect(lead?.unsubscribedAt).not.toBeNull();
+  });
+});
+
+describe('общий бот: префиксы маршрута avaterra', () => {
+  it('payload старта принимается и с префиксом, и без (Oprosly снимает его сам)', async () => {
+    const lead = await prisma.lead.create({ data: { name: 'Анна', phone: '+79200000001', source: 'form' } });
+    const payload = buildStartPayload({ source: 'site-form', leadId: lead.id }, userLinkCodec);
+    await handleMaxUpdate({
+      update_type: 'bot_started',
+      timestamp: 1,
+      chat_id: CHAT,
+      user: USER,
+      payload: `avaterra_${payload}`,
+    });
+    expect((await prisma.lead.findUnique({ where: { id: lead.id } }))?.maxChatId).toBe(BigInt(CHAT));
+  });
+
+  it('кнопка с префиксом и без — одна и та же реакция', async () => {
+    await handleMaxUpdate({ update_type: 'bot_started', timestamp: 1, chat_id: CHAT, user: USER, payload: 'avaterra' });
+    for (const p of ['avaterra:funnel:learn', 'funnel:learn']) {
+      sent.length = 0;
+      await handleMaxUpdate({
+        update_type: 'message_callback',
+        timestamp: 2,
+        callback: { callback_id: 'c1', payload: p, user: USER },
+        message: { recipient: { chat_id: CHAT, chat_type: 'dialog' } },
+      });
+      expect(sent[0]?.text).toContain('подборка');
+    }
+  });
+
+  it('приветствие подсказывает команду возврата к школе', async () => {
+    await handleMaxUpdate({ update_type: 'bot_started', timestamp: 1, chat_id: CHAT, user: USER });
+    expect(sent[0].text).toContain('/avaterra');
   });
 });
 

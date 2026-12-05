@@ -148,14 +148,16 @@ curl -sS -H "Authorization: Bearer $CRON_SECRET" "https://ваш-домен/api/
 
 Пошаговое восстановление токена, регистрация `setWebhook` у Telegram и диагностика доступности API с VPS — **[Support.md — Telegram-бот](Support.md#telegram-бот-webhook-токен-блокировки)**.
 
-## Бот школы в MAX (собеседник)
+## Бот школы в MAX (маршрут в общем боте «Эхотека»)
+
+Школа работает внутри общего бота ООО «ЭХОТЕКА» «Эхотека: опросы и помощники» (`@id9717194959_1_bot`): у организации в MAX не больше 5 ботов. Подписку бота держит Oprosly и пересылает события школы по маршруту `avaterra` на `POST /api/max/webhook` (схема — `Oprosly/docs/bots/ОБЩИЙ_БОТ_MAX.md`, так же подключены OpusData и ЭхоСуть). Ответы школа отправляет сама токеном общего бота.
 
 | Ключ в БД / переменная | Назначение |
 |------------------------|------------|
-| `max_bot_token` / `MAX_BOT_TOKEN` | Токен бота MAX (зашифрован). Один бот и публикует в канал, и ведёт диалоги. Создаётся на business.max.ru — только для верифицированного ИП, юрлица или самозанятого. |
-| `max_bot_username` / `MAX_BOT_USERNAME` | Username бота: пока не задан, сайт кнопку «Открыть в MAX» не показывает. Пишет `scripts/max-bot-setup.ts` из `GET /me`. |
-| `max_webhook_secret` / `MAX_WEBHOOK_SECRET` | Секрет заголовка `x-max-bot-api-secret` для `POST /api/max/webhook`. Пишет и подписывает `scripts/max-bot-setup.ts`. |
+| `max_bot_token` / `MAX_BOT_TOKEN` | Токен общего бота (зашифрован). |
+| `max_webhook_secret` / `MAX_WEBHOOK_SECRET` | Секрет заголовка `x-max-bot-api-secret`; то же значение — `MAX_ROUTE_SECRET_AVATERRA` в `.env` Oprosly. |
+| `max_bot_username` / `MAX_BOT_USERNAME` | `id9717194959_1_bot`. Пока не задан, кнопки «Открыть в MAX» на сайте нет. |
 
-Включение: `bash scripts/max-bot-setup.sh <файл-с-токеном> --delete-file` (после `scripts/max-connect.sh`, если нужен и канал: после подписки на вебхук long polling недоступен).
+Подключение — `docs/MAX-Bot.md`. **Нельзя** с токеном общего бота: `POST/DELETE /subscriptions`, `GET /updates` (в т.ч. `scripts/max-connect.ts` без `--chat-id`) — бот отключится от Oprosly у всех сервисов.
 
 См. также `docs/Deploy.md`, `docs/Supabase-Setup.md` (при использовании Supabase).

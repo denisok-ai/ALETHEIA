@@ -1,27 +1,25 @@
 /**
- * Включение бота-собеседника школы в MAX (lib/max-bot): клиенты с сайта и из канала
- * ведутся в MAX так же, как в Telegram, без участия человека.
+ * Подключение школы к общему боту MAX «Эхотека: опросы и помощники» (@id9717194959_1_bot,
+ * ООО «ЭХОТЕКА»). Подписку бота держит Oprosly и пересылает события школы по маршруту
+ * `avaterra` на https://avaterra.pro/api/max/webhook (Oprosly/docs/bots/ОБЩИЙ_БОТ_MAX.md).
  *
- * Что делает (идемпотентно, можно запускать повторно):
- *  1. токен из stdin (если передан) проверяется GET /me и сохраняется зашифрованным в
- *     SystemSetting max_bot_token (тот же ключ, что у публикатора канала);
- *  2. username бота → SystemSetting max_bot_username: с этого момента сайт показывает
- *     кнопку «Открыть в MAX» с привязкой к заявке;
- *  3. секрет вебхука (новый случайный при каждом запуске) → max_webhook_secret;
- *  4. подписка POST /subscriptions на https://<сайт>/api/max/webhook.
+ * Что делает (идемпотентно):
+ *  1. токен общего бота из stdin (если передан) проверяется GET /me и сохраняется зашифрованным
+ *     в SystemSetting max_bot_token — им школа САМА отправляет ответы (POST /messages, /answers);
+ *  2. секрет маршрута: оставляет имеющийся max_webhook_secret или (--new-secret / первый запуск)
+ *     создаёт новый; печатает ЕГО ОДНОЙ строкой «SECRET=<значение>» — обёртка .sh кладёт его
+ *     в файл владельцу для MAX_ROUTE_SECRET_AVATERRA в .env Oprosly;
+ *  3. --enable: username бота → max_bot_username, на сайте появляется кнопка «Открыть в MAX».
+ *     Включать ПОСЛЕ того, как маршрут добавлен в Oprosly, иначе ссылка откроет опросы.
  *
- * Порядок с каналом: scripts/max-connect.sh ловит bot_added long polling'ом, а после
- * подписки на вебхук MAX события long polling'ом не отдаёт — канал подключайте ДО этого скрипта.
- *
- * Запуск с машины владельца: bash scripts/max-bot-setup.sh <файл-с-токеном> [--delete-file]
- * На сервере вручную:        npx tsx --env-file=.env scripts/max-bot-setup.ts < token.txt
- * Выключить бота: удалить max_bot_username (кнопка пропадёт) и отписать вебхук в кабинете MAX.
+ * НИКОГДА не вызывает POST/DELETE /subscriptions и GET /updates: это отключило бы общий бот от
+ * Oprosly (и опросы, и ЭхоСуть, и помощников). По той же причине scripts/max-connect.ts с
+ * токеном общего бота запускать только с --chat-id (без long polling).
  */
 import crypto from 'node:crypto';
 import { prisma } from '../lib/db';
 import { encrypt } from '../lib/encrypt';
 import { getMe } from '../lib/social/connectors/max';
-import { maxSubscribeWebhook } from '../lib/max-bot/api';
 import { MAX_BOT_USERNAME_KEY, MAX_WEBHOOK_SECRET_KEY } from '../lib/max-bot/links';
 
 async function readStdinToken(): Promise<string> {
@@ -36,6 +34,7 @@ async function setSetting(key: string, value: string, category = 'env'): Promise
 }
 
 async function main(): Promise<number> {
+  const args = new Set(process.argv.slice(2));
   const token = await readStdinToken();
   if (token) process.env.MAX_BOT_TOKEN = token; // сначала проверяем, потом сохраняем
 
@@ -44,21 +43,28 @@ async function main(): Promise<number> {
     console.error('У бота нет username в ответе /me — ссылку max.ru/<username> собрать нельзя.');
     return 1;
   }
-  console.log(`Токен рабочий: бот «${me.first_name ?? '—'}» (@${me.username}), id ${me.user_id}.`);
+  console.error(`Токен рабочий: бот «${me.first_name ?? '—'}» (@${me.username}).`);
   if (token) {
     await setSetting('max_bot_token', encrypt(token));
-    console.log('Токен сохранён в настройках (зашифрован).');
+    console.error('Токен сохранён в настройках (зашифрован).');
   }
 
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://avaterra.pro').replace(/\/$/, '');
-  const url = `${site}/api/max/webhook`;
-  const secret = crypto.randomBytes(24).toString('hex');
-  await setSetting(MAX_WEBHOOK_SECRET_KEY, secret);
-  await maxSubscribeWebhook(url, secret);
-  console.log(`Вебхук подписан: ${url}`);
+  const existing = await prisma.systemSetting.findUnique({ where: { key: MAX_WEBHOOK_SECRET_KEY } });
+  let secret = existing?.value?.trim() ?? '';
+  if (!secret || args.has('--new-secret')) {
+    secret = crypto.randomBytes(32).toString('hex');
+    await setSetting(MAX_WEBHOOK_SECRET_KEY, secret);
+    console.error('Создан новый секрет маршрута — его нужно вписать в Oprosly (MAX_ROUTE_SECRET_AVATERRA).');
+  }
 
-  await setSetting(MAX_BOT_USERNAME_KEY, me.username, 'social');
-  console.log(`Готово: на сайте появилась кнопка «Открыть в MAX» → https://max.ru/${me.username}`);
+  if (args.has('--enable')) {
+    await setSetting(MAX_BOT_USERNAME_KEY, me.username, 'social');
+    console.error(`Включено: на сайте кнопка «Открыть в MAX» → https://max.ru/${me.username}?start=avaterra_…`);
+  } else {
+    console.error('Кнопка на сайте пока выключена: после маршрута в Oprosly запустите с --enable.');
+  }
+  // Единственная строка в stdout — секрет для Oprosly (обёртка .sh пишет его в файл, не на экран).
+  process.stdout.write(`SECRET=${secret}\n`);
   return 0;
 }
 

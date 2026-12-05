@@ -10,6 +10,10 @@
  *    те же подписанные ссылки с отметкой перехода).
  *  - bot_stopped: человек остановил бота — отписка, авторассылки прекращаются.
  *
+ * Бот общий — «Эхотека: опросы и помощники» (@id9717194959_1_bot, ООО «ЭХОТЕКА»): события школы
+ * пересылает Oprosly по маршруту `avaterra` (lib/max-bot/links.ts). Поэтому кнопки — с префиксом
+ * «avaterra:», команды /menu, /oprosly, /opros* не используем, группы до нас не доходят.
+ *
  * Каждое сообщение — в заметки лида (CRM), админу — алерт в Telegram, как у Telegram-бота.
  * Тексты и правила (без «лечим», «Аватэрра» кириллицей) — общие с Telegram-ботом.
  */
@@ -32,6 +36,7 @@ import {
 import { appendLeadNote, CRM_LEAD_URL } from '@/lib/site-lead-intake';
 import { WAITLIST_NOTE } from '@/lib/bot-texts';
 import { maxAnswerCallback, maxSendMessage, type MaxButton } from './api';
+import { routeCallback, stripCallbackPrefix, stripStartPrefix } from './links';
 
 // ── Типы входящих событий (подмножество Update из @maxhub/max-bot-api 1.1.0) ──
 
@@ -72,7 +77,8 @@ export const MAX_WELCOME_TEXT =
   'Здравствуйте! Это бот школы мышечного тестирования «Аватэрра».\n\n' +
   'Помогу понять, что вам сейчас ближе: освоить подход в практикуме «Тело знает всё», ' +
   'начать с бесплатного «Первого теста» или просто разобраться с вопросами.\n\n' +
-  'Выберите вариант кнопкой или напишите вопрос своими словами.';
+  'Выберите вариант кнопкой или напишите вопрос своими словами. ' +
+  'Этот бот обслуживает несколько сервисов: вернуться к школе — команда /avaterra.';
 
 export const MAX_WELCOME_FROM_SITE = 'Вижу вашу заявку с сайта — продолжим здесь, так быстрее. ';
 
@@ -91,7 +97,7 @@ export function adaptForMax(text: string): string {
 
 export function funnelButtons(): MaxButton[][] {
   return (Object.keys(FUNNEL_CHOICE_LABELS) as FunnelChoice[]).map((key) => [
-    { type: 'callback', text: FUNNEL_CHOICE_LABELS[key], payload: `funnel:${key}` },
+    { type: 'callback', text: FUNNEL_CHOICE_LABELS[key], payload: routeCallback(`funnel:${key}`) },
   ]);
 }
 
@@ -213,7 +219,7 @@ export async function sendMaxOffer(
 // ── Обработчики ──
 
 async function onStarted(u: Extract<MaxUpdate, { update_type: 'bot_started' }>): Promise<void> {
-  const payload = parseStartPayload(u.payload ?? undefined, userLinkCodec);
+  const payload = parseStartPayload(stripStartPrefix(u.payload) || undefined, userLinkCodec);
   const { lead, fromSiteLead, created } = await upsertMaxLead({
     chatId: u.chat_id,
     user: u.user,
@@ -245,7 +251,7 @@ async function onCallback(u: Extract<MaxUpdate, { update_type: 'message_callback
   await maxAnswerCallback(u.callback.callback_id);
   const chatId = u.message?.recipient.chat_id;
   if (!chatId) return;
-  const data = u.callback.payload ?? '';
+  const data = stripCallbackPrefix(u.callback.payload);
   const { lead } = await upsertMaxLead({ chatId, user: u.callback.user });
   if (!data.startsWith('funnel:')) return;
   const key = data.slice('funnel:'.length) as FunnelChoice;

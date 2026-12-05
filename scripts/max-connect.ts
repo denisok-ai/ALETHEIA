@@ -49,7 +49,11 @@ async function waitForChannel(minutes: number): Promise<string | null> {
 async function main(): Promise<number> {
   const args = process.argv.slice(2);
   const waitMin = Number(args.find((a) => a.startsWith('--wait='))?.slice('--wait='.length) ?? '10');
-  let chatId = args.find((a) => a.startsWith('--chat-id='))?.slice('--chat-id='.length).trim() ?? '';
+  let chatId =
+    args
+      .find((a) => a.startsWith('--chat-id='))
+      ?.slice('--chat-id='.length)
+      .trim() ?? '';
 
   const token = await readStdinToken();
   if (token) {
@@ -58,7 +62,9 @@ async function main(): Promise<number> {
   }
 
   const me = await getMe();
-  console.log(`Токен рабочий: бот «${me.first_name ?? '—'}»${me.username ? ` (@${me.username})` : ''}, id ${me.user_id}.`);
+  console.log(
+    `Токен рабочий: бот «${me.first_name ?? '—'}»${me.username ? ` (@${me.username})` : ''}, id ${me.user_id}.`
+  );
   if (token) {
     await prisma.systemSetting.upsert({
       where: { key: 'max_bot_token' },
@@ -73,10 +79,21 @@ async function main(): Promise<number> {
     chatId = existing?.chatId ?? '';
   }
   if (!chatId) {
+    // Общий бот «Эхотека» (scripts/max-bot-setup.ts): подписку держит Oprosly. Long polling
+    // GET /updates забрал бы события всех сервисов бота — в этом режиме только --chat-id.
+    const shared = await prisma.systemSetting.findUnique({ where: { key: 'max_webhook_secret' } });
+    if (shared?.value) {
+      console.error(
+        'Школа подключена к общему боту MAX: ожидание bot_added (GET /updates) запрещено. Укажите --chat-id=<id канала>.'
+      );
+      return 1;
+    }
     chatId = (await waitForChannel(Number.isFinite(waitMin) && waitMin > 0 ? waitMin : 10)) ?? '';
   }
   if (!chatId) {
-    console.error('Канал не найден: бот не получил событие bot_added. Добавьте бота администратором канала и запустите снова.');
+    console.error(
+      'Канал не найден: бот не получил событие bot_added. Добавьте бота администратором канала и запустите снова.'
+    );
     return 1;
   }
 
@@ -85,7 +102,7 @@ async function main(): Promise<number> {
   const ok = canPost(membership);
   console.log(
     `Канал: «${chat.title ?? '—'}», тип ${chat.type ?? '—'}, ссылка ${chat.link ?? '—'}.\n` +
-      `Бот: ${membership.is_admin ? 'администратор' : 'НЕ администратор'}, права: ${(membership.permissions ?? []).join(', ') || '—'}.`,
+      `Бот: ${membership.is_admin ? 'администратор' : 'НЕ администратор'}, права: ${(membership.permissions ?? []).join(', ') || '—'}.`
   );
   if (chat.type && chat.type !== 'channel') {
     console.error(`chat_id ${chatId} — это «${chat.type}», а не канал. Сеть не сохранена.`);
@@ -115,11 +132,13 @@ async function main(): Promise<number> {
   if (!ok) {
     console.error(
       'Сеть max сохранена ВЫКЛЮЧЕННОЙ: у бота нет права публиковать посты (write). ' +
-        'В MAX: канал → Администраторы → бот → включить «Публиковать посты», затем запустить скрипт снова.',
+        'В MAX: канал → Администраторы → бот → включить «Публиковать посты», затем запустить скрипт снова.'
     );
     return 1;
   }
-  console.log('Готово: сеть max включена (mode=auto). Очередь: scripts/social-enqueue.ts --network=max или scripts/social-crosspost.ts.');
+  console.log(
+    'Готово: сеть max включена (mode=auto). Очередь: scripts/social-enqueue.ts --network=max или scripts/social-crosspost.ts.'
+  );
   return 0;
 }
 
