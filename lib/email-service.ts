@@ -23,7 +23,9 @@ export type EmailModule =
   // Заявки с сайта (lib/site-lead-intake.ts): ответ сразу и одно напоминание через сутки.
   // entityId = Lead.id — ключ идемпотентности напоминания.
   | 'lead-ack'
-  | 'lead-email-followup';
+  | 'lead-email-followup'
+  // Застрявшие ученики (lib/learner-reengage.ts): entityId = Enrollment.id.
+  | 'reengage';
 
 /**
  * Название курса в «ёлочках» — но без задвоения, если кавычки уже есть

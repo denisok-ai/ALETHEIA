@@ -28,6 +28,7 @@ import { networkForRef } from '@/lib/social/refs';
 import { addDaysIso } from '@/lib/social/moscow-day';
 import { seoWindows, type DateRange } from './windows';
 import { fetchMetrikaGoals } from './metrika';
+import { fetchSiteChatQuestions } from '@/lib/site-chat-questions';
 
 /** Порог показов за неделю, ниже которого сравнения GSC не интерпретируем. */
 export const MIN_WEEK_IMPRESSIONS = 20;
@@ -75,7 +76,12 @@ function inRange(rows: SeoMetricRow[], range: DateRange): SeoMetricRow[] {
 }
 
 /** Сумма показателя по ключу (визиты по источникам, цели и т.п.). */
-function sumByKey(rows: SeoMetricRow[], source: SeoSource, dimension: SeoDimension, measure: string): Map<string, number> {
+function sumByKey(
+  rows: SeoMetricRow[],
+  source: SeoSource,
+  dimension: SeoDimension,
+  measure: string
+): Map<string, number> {
   const out = new Map<string, number>();
   for (const r of rows) {
     if (r.source !== source || r.dimension !== dimension || r.measure !== measure) continue;
@@ -136,7 +142,13 @@ function pickTopRegressions(list: Regression[], n: number): string[] {
 }
 
 export type SeoWeeklyDigestData = {
-  period: { weekMsk: DateRange; gscWeek: DateRange; gscPrevWeek: DateRange; metrikaWeek: DateRange; metrikaPrevWeek: DateRange };
+  period: {
+    weekMsk: DateRange;
+    gscWeek: DateRange;
+    gscPrevWeek: DateRange;
+    metrikaWeek: DateRange;
+    metrikaPrevWeek: DateRange;
+  };
   gsc: { current: SeoAgg; previous: SeoAgg; enough: boolean };
   positions: { buckets: Record<PositionBucket, { queries: number; impressions: number }>; withoutPosition: number };
   regressions: { queries: Regression[]; pages: Regression[] };
@@ -165,7 +177,18 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
   // Окна общие с дашбордом (lib/seo/windows.ts): лаг GSC 2 дня, Метрика — до вчера.
   const { gscWeek, gscPrevWeek, gsc28, metrikaWeek, metrikaPrevWeek, metrika14: met14 } = seoWindows(now);
 
-  const [gscTotal, gscQuery, gscPage, gscQueryPage, webmasterIdx, metTotal, metSources, metGoals, syncRuns, webmasterOkCount] = await Promise.all([
+  const [
+    gscTotal,
+    gscQuery,
+    gscPage,
+    gscQueryPage,
+    webmasterIdx,
+    metTotal,
+    metSources,
+    metGoals,
+    syncRuns,
+    webmasterOkCount,
+  ] = await Promise.all([
     getSeoMetrics({ source: 'gsc', dimension: 'total', dateFrom: gsc28.from, dateTo: gsc28.to }),
     getSeoMetrics({ source: 'gsc', dimension: 'query', dateFrom: gsc28.from, dateTo: gsc28.to }),
     getSeoMetrics({ source: 'gsc', dimension: 'page', dateFrom: gsc28.from, dateTo: gsc28.to }),
@@ -173,7 +196,12 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
     getSeoMetrics({ source: 'gsc', dimension: 'query_page', dateFrom: gsc28.from, dateTo: gsc28.to }),
     getSeoMetrics({ source: 'webmaster', dimension: 'indexing', dateFrom: gscPrevWeek.from, dateTo: gscWeek.to }),
     getSeoMetrics({ source: 'metrika', dimension: 'total', dateFrom: met14.from, dateTo: met14.to }),
-    getSeoMetrics({ source: 'metrika', dimension: 'traffic_source', dateFrom: metrikaWeek.from, dateTo: metrikaWeek.to }),
+    getSeoMetrics({
+      source: 'metrika',
+      dimension: 'traffic_source',
+      dateFrom: metrikaWeek.from,
+      dateTo: metrikaWeek.to,
+    }),
     getSeoMetrics({ source: 'metrika', dimension: 'goal', dateFrom: metrikaWeek.from, dateTo: metrikaWeek.to }),
     lastSeoSyncRuns(),
     prisma.seoSyncRun.count({ where: { source: 'webmaster', state: 'ok' } }),
@@ -212,19 +240,28 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
   const pageWeek = inRange(gscPage, gscWeek);
   const pagePrevWeek = inRange(gscPage, gscPrevWeek);
   const positions = positionBuckets(queryWeek);
-  const regQueries = regressions(queryWeek, queryPrevWeek, { dimension: 'query', minImpressions: MIN_WEEK_IMPRESSIONS });
+  const regQueries = regressions(queryWeek, queryPrevWeek, {
+    dimension: 'query',
+    minImpressions: MIN_WEEK_IMPRESSIONS,
+  });
   const regPages = regressions(pageWeek, pagePrevWeek, { dimension: 'page', minImpressions: MIN_WEEK_IMPRESSIONS });
   // Страницы с кликами за оба окна не трогаем (правило плана: title с кликами не меняем).
   const protectedPages = new Set(
-    [...pageWeek, ...pagePrevWeek].filter((r) => r.measure === 'clicks' && r.value > 0).map((r) => r.key),
+    [...pageWeek, ...pagePrevWeek].filter((r) => r.measure === 'clicks' && r.value > 0).map((r) => r.key)
   );
-  const outliers = ctrOutliers(pageWeek, { dimension: 'page', minImpressions: MIN_WEEK_IMPRESSIONS, protectedKeys: protectedPages });
+  const outliers = ctrOutliers(pageWeek, {
+    dimension: 'page',
+    minImpressions: MIN_WEEK_IMPRESSIONS,
+    protectedKeys: protectedPages,
+  });
   const opps = opportunities(gscQuery, { minImpressions: 5, pairs: queryPagePairs(gscQueryPage) }).slice(0, 5);
 
   // --- Метрика ---
   const visitsCur = sumOf(sumByKey(inRange(metTotal, metrikaWeek), 'metrika', 'total', 'visits'));
   const visitsPrev = sumOf(sumByKey(inRange(metTotal, metrikaPrevWeek), 'metrika', 'total', 'visits'));
-  const sources = [...sumByKey(metSources, 'metrika', 'traffic_source', 'visits').entries()].sort((a, b) => b[1] - a[1]);
+  const sources = [...sumByKey(metSources, 'metrika', 'traffic_source', 'visits').entries()].sort(
+    (a, b) => b[1] - a[1]
+  );
   const goals = [...sumByKey(metGoals, 'metrika', 'goal', 'reaches').entries()].sort((a, b) => b[1] - a[1]);
 
   // --- Продажи и заявки ---
@@ -262,7 +299,7 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
   // --- Тревоги сторожа: текущая неделя против прошлой ---
   const alerts = seoWatchdog(
     [...gscCurRows, ...inRange(webmasterIdx, gscWeek)],
-    [...gscPrevRows, ...inRange(webmasterIdx, gscPrevWeek)],
+    [...gscPrevRows, ...inRange(webmasterIdx, gscPrevWeek)]
   );
 
   const data: SeoWeeklyDigestData = {
@@ -301,7 +338,7 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
 
   const body: string[] = [];
   body.push(
-    `Период: ${dm(metrikaWeek.from)}–${dm(metrikaWeek.to)} · поиск (GSC) — ${dm(gscWeek.from)}–${dm(gscWeek.to)}, лаг 2 дня`,
+    `Период: ${dm(metrikaWeek.from)}–${dm(metrikaWeek.to)} · поиск (GSC) — ${dm(gscWeek.from)}–${dm(gscWeek.to)}, лаг 2 дня`
   );
 
   for (const source of ['gsc', 'metrika', 'webmaster'] as const) {
@@ -311,17 +348,19 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
 
   if (gscEnough) {
     body.push(
-      `GSC (поиск): показы ${fmtNum(gscCur.impressions)} (было ${fmtNum(gscPrev.impressions)}), клики ${fmtNum(gscCur.clicks)} (было ${fmtNum(gscPrev.clicks)}), средняя позиция ${fmtPos(gscCur.position)}`,
+      `GSC (поиск): показы ${fmtNum(gscCur.impressions)} (было ${fmtNum(gscPrev.impressions)}), клики ${fmtNum(gscCur.clicks)} (было ${fmtNum(gscPrev.clicks)}), средняя позиция ${fmtPos(gscCur.position)}`
     );
   } else {
     // Цифры показываем и при малом трафике — выводы (падения, корзины) нет.
     body.push(
-      `GSC (поиск): показы ${fmtNum(gscCur.impressions)}, клики ${fmtNum(gscCur.clicks)} — мало данных для выводов`,
+      `GSC (поиск): показы ${fmtNum(gscCur.impressions)}, клики ${fmtNum(gscCur.clicks)} — мало данных для выводов`
     );
   }
 
   if (gscEnough) {
-    const parts = POSITION_BUCKETS.map((b) => `${b} — ${positions.buckets[b].queries} зап./${fmtNum(positions.buckets[b].impressions)} пок.`);
+    const parts = POSITION_BUCKETS.map(
+      (b) => `${b} — ${positions.buckets[b].queries} зап./${fmtNum(positions.buckets[b].impressions)} пок.`
+    );
     body.push(`Позиции запросов: ${parts.join(' · ')}`);
   } else {
     body.push('Позиции запросов: мало данных');
@@ -339,20 +378,27 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
   // Визиты — главная цифра при любом трафике; MIN_WEEK_VISITS отвечает только за пометку.
   body.push(
     `Метрика: визиты ${fmtNum(visitsCur)} (было ${fmtNum(visitsPrev)})` +
-      (visitsCur < MIN_WEEK_VISITS ? ' — мало данных для выводов' : ''),
+      (visitsCur < MIN_WEEK_VISITS ? ' — мало данных для выводов' : '')
   );
   if (sources.length > 0) {
     body.push(
       `Источники: ${sources
         .slice(0, 4)
         .map(([k, v]) => `${TRAFFIC_LABEL[k] ?? k} ${fmtNum(v)}`)
-        .join(' · ')}`,
+        .join(' · ')}`
     );
   }
   if (goals.length > 0) {
     // Названия целей из Метрики; при сбое API — номер цели (fetchMetrikaGoals не бросает).
-    const goalNames = new Map((await fetchMetrikaGoals()).map((g) => [String(g.id), g.name.replace(/^Автоцель:\s*/, '')]));
-    body.push(`Цели: ${goals.slice(0, 5).map(([k, v]) => `${goalNames.get(k) ?? `цель ${k}`} — ${fmtNum(v)}`).join(' · ')}`);
+    const goalNames = new Map(
+      (await fetchMetrikaGoals()).map((g) => [String(g.id), g.name.replace(/^Автоцель:\s*/, '')])
+    );
+    body.push(
+      `Цели: ${goals
+        .slice(0, 5)
+        .map(([k, v]) => `${goalNames.get(k) ?? `цель ${k}`} — ${fmtNum(v)}`)
+        .join(' · ')}`
+    );
   }
 
   if (salesList.length === 0) {
@@ -364,16 +410,14 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
   if (leads.length === 0) {
     body.push('Заявки за неделю: нет');
   } else {
-    body.push(
-      `Заявки за неделю: ${leads.length} (${data.leads.byChannel.map(([c, n]) => `${c} ${n}`).join(' · ')})`,
-    );
+    body.push(`Заявки за неделю: ${leads.length} (${data.leads.byChannel.map(([c, n]) => `${c} ${n}`).join(' · ')})`);
   }
 
   if (linksCount === 0) {
     body.push('Переходов по меткам нет');
   } else {
     body.push(
-      `Переходы из соцсетей за неделю: ${linksCount} (${data.socialLinks.byChannel.map(([c, n]) => `${c} ${n}`).join(' · ')})`,
+      `Переходы из соцсетей за неделю: ${linksCount} (${data.socialLinks.byChannel.map(([c, n]) => `${c} ${n}`).join(' · ')})`
     );
     body.push(`Топ меток: ${topRefs.map(([ref, n]) => `${ref} — ${n}`).join(' · ')}`);
   }
@@ -393,7 +437,13 @@ export async function buildSeoWeeklyDigest(now: Date): Promise<{ lines: string[]
     }
   }
 
+  // Вопросы посетителей в чате на сайте — сырьё для FAQ, статей и базы знаний бота.
+  const chat = await fetchSiteChatQuestions(new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000));
+  if (chat.count > 0) {
+    body.push('', `Вопросы в чате на сайте за неделю: ${chat.count}. Последние:`);
+    for (const q of chat.recent) body.push(`· «${q.slice(0, 120)}»`);
+  }
+
   const lines = alerts.length > 0 ? ['🚨 Тревоги:', ...alerts.map((a) => `· ${a}`), '', ...body] : body;
   return { lines, data };
 }
-

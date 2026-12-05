@@ -5,6 +5,7 @@ import { checkRateLimit } from '@/lib/rate-limit';
 import { logSuspiciousLlmInput, sanitizeLlmInput } from '@/lib/llm-guard';
 import { answerPublicQuestion } from '@/lib/ai/public-chat';
 import { logLlmRequest } from '@/lib/llm-request-log';
+import { logSiteChatQuestion } from '@/lib/site-chat-questions';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,6 +30,9 @@ export async function POST(request: NextRequest) {
     if (!message) {
       return NextResponse.json({ error: 'Напишите ваш вопрос.' }, { status: 400 });
     }
+
+    // Что спрашивают посетители — в журнал (без контактов, 90 дней), см. lib/site-chat-questions.ts.
+    void logSiteChatQuestion(message);
 
     const result = await answerPublicQuestion({
       message,
