@@ -61,12 +61,14 @@ export function buildReengageEmail(p: {
 }): { subject: string; html: string } {
   const course = quoteTitle(p.courseTitle);
   const subject = `${course}: продолжим с того места, где вы остановились`;
+  // В середине фразы — со строчной: «Вы начали курс «Интенсив»…», а не «…начали Курс…».
+  const courseInText = course.replace(/^Курс /, 'курс ');
   const html = `<p>${personalGreeting(p.name)}</p>
-<p>Вы начали ${course} — место, где вы остановились, сохранено. Откройте курс и нажмите «Продолжить»:</p>
+<p>Вы начали ${courseInText} — место, где вы остановились, сохранено. Откройте курс и нажмите «Продолжить»:</p>
 <p><a href="${p.courseUrl}" style="display:inline-block;background:#2D1B4E;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;">Продолжить обучение</a></p>
 <p>Практика лучше всего идёт короткими шагами: 10–15 минут в спокойный момент дня — и одно упражнение, а не весь модуль сразу.</p>
 <p>Если что-то мешало — не открывалось видео, непонятно упражнение или хочется свериться, правильно ли получается, — просто ответьте на это письмо. Вопрос по ходу урока можно задать и помощнику прямо в курсе, или написать нам в <a href="${p.botUrl}">Telegram</a>.</p>
-<p>С теплом,<br/>школа «Аватэрра»</p>
+<p>С теплом,<br/>команда «Аватэрра»</p>
 <p style="font-size:13px;color:#5c5854;">Это напоминание о вашем курсе в ${p.portalTitle}. Больше одного-двух таких писем мы не присылаем.</p>`;
   return { subject, html };
 }

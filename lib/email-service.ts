@@ -33,7 +33,9 @@ export type EmailModule =
  */
 export function quoteTitle(title: string): string {
   const t = title.trim();
-  return /^[«"„]/.test(t) ? t : `«${t}»`;
+  // Кавычки уже есть (в начале или внутри: «Курс «Интенсив» — поток 50») — не оборачиваем,
+  // иначе получатся кавычки в кавычках.
+  return /[«"„]/.test(t) ? t : `«${t}»`;
 }
 
 export interface EmailDeliveryContext {

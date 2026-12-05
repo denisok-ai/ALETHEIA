@@ -98,6 +98,20 @@ describe('тексты', () => {
     expect(html).toContain('https://avaterra.pro/portal/student/courses/c1');
     expect(html).toContain('Здравствуйте, Анна!');
     expect(html).not.toMatch(/леч|калибров|гарант|исцел/i);
+    expect(html).toContain('команда «Аватэрра»');
+  });
+
+  it('название с кавычками внутри не оборачивается повторно', () => {
+    const { subject, html } = buildReengageEmail({
+      name: null,
+      courseTitle: 'Курс «Интенсив» — поток 50',
+      courseUrl: 'https://avaterra.pro/x',
+      botUrl: 'https://t.me/x',
+      portalTitle: 'AVATERRA',
+    });
+    expect(subject.startsWith('Курс «Интенсив» — поток 50:')).toBe(true);
+    expect(subject).not.toContain('««');
+    expect(html).toContain('Вы начали курс «Интенсив» — поток 50');
   });
 
   it('контакты вырезаются из вопроса чата', () => {
