@@ -72,7 +72,7 @@ const CONTENT_REVISED: Record<string, string> = {
   '/about': '2026-12-01',
   '/faq': '2026-12-01',
   '/obuchenie-kineziologii-onlajn': '2026-12-01',
-  '/contacts': '2026-10-13',
+  '/contacts': '2026-12-06',
   '/news': '2026-07-19',
   '/oferta': '2026-10-13',
   '/privacy': '2026-10-18',

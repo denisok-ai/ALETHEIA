@@ -13,9 +13,11 @@ type Props = {
   address: string | null;
   /** Метка первого касания из серверной страницы (cookie av_ref). */
   acqRef?: string | null;
+  /** Диплинк на бота школы в MAX; null — бот не включён. */
+  maxBotHref?: string | null;
 };
 
-export function ContactsPageContent({ phone, phoneHref, address, acqRef = null }: Props) {
+export function ContactsPageContent({ phone, phoneHref, address, acqRef = null, maxBotHref = null }: Props) {
   return (
     <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
       <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Контакты' }]} />
@@ -68,15 +70,22 @@ export function ContactsPageContent({ phone, phoneHref, address, acqRef = null }
         </p>
         <p className="mt-1 text-[var(--text-muted)]">Юридический адрес: {SELLER_LEGAL_ADDRESS}.</p>
         <p className="mt-1 text-[var(--text-muted)]">
-          Email для обращений: <a href={`mailto:${SELLER_EMAIL}`} className="text-plum hover:underline">{SELLER_EMAIL}</a>
+          Email для обращений:{' '}
+          <a href={`mailto:${SELLER_EMAIL}`} className="text-plum hover:underline">
+            {SELLER_EMAIL}
+          </a>
         </p>
         <p className="mt-3 text-sm text-[var(--text-muted)]">
-          Полный текст условий — <Link href="/oferta" className="font-medium text-plum hover:underline">публичная оферта</Link>.
+          Полный текст условий —{' '}
+          <Link href="/oferta" className="font-medium text-plum hover:underline">
+            публичная оферта
+          </Link>
+          .
         </p>
       </section>
 
       <div className="mt-8">
-        <TelegramPromo variant="card" source="contacts" acqRef={acqRef} />
+        <TelegramPromo variant="card" source="contacts" acqRef={acqRef} maxBotHref={maxBotHref} />
       </div>
 
       <p className="mt-10 text-center text-sm text-[var(--text-muted)]">

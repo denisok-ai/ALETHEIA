@@ -32,11 +32,14 @@ export function TelegramPromo({
   variant = 'card',
   source = 'site-promo',
   acqRef = null,
+  maxBotHref = null,
 }: {
   variant?: Variant;
   source?: string;
   /** Метка первого касания (cookie av_ref), читает родительская серверная страница. */
   acqRef?: string | null;
+  /** Диплинк на бота школы в MAX (готовая строка с сервера); null — ссылку не показываем. */
+  maxBotHref?: string | null;
 }) {
   const inner = (
     <div className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)] md:p-8">
@@ -80,6 +83,16 @@ export function TelegramPromo({
           >
             Подписаться на канал
           </a>
+          {maxBotHref ? (
+            <a
+              href={maxBotHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl border border-[var(--border)] px-5 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:border-plum hover:text-plum"
+            >
+              Написать в MAX
+            </a>
+          ) : null}
           <p className="text-center text-xs text-[var(--text-muted)]">{TELEGRAM_BOT_USERNAME}</p>
         </div>
       </div>

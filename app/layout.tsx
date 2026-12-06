@@ -19,15 +19,14 @@ import { normalizeSiteUrl } from '@/lib/site-url';
 import { BRAND_SITE_NAME } from '@/lib/brand';
 import { getPublicProducts } from '@/lib/shop/public-products';
 import { currentAcqRef } from '@/lib/social/current-ref';
+import { getMaxBotUsername, maxBotDeepLink } from '@/lib/max-bot/links';
 
 export const dynamic = 'force-dynamic';
-
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
   const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro');
-  const yandexVerification =
-    process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || '0dec6f2dc03cbfd9';
+  const yandexVerification = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || '0dec6f2dc03cbfd9';
   // Из БД (Портал → Настройки → google_site_verification): токен можно
   // вставить с телефона без деплоя. Env остаётся резервным путём.
   const googleSiteVerification = settings.google_site_verification?.trim();
@@ -123,6 +122,9 @@ export default async function RootLayout({
   // Метка первого касания для ссылок в бота (футер и чат-бот — клиентские, получают строку пропом).
   const acqRef = await currentAcqRef();
   const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro');
+  // Бот школы в MAX: ссылка только когда бот включён (клиентскому футеру отдаём готовую строку).
+  const maxUsername = await getMaxBotUsername();
+  const maxBotHref = maxUsername ? maxBotDeepLink(maxUsername, 'site-footer', { ref: acqRef }) : null;
   // Продуктовая линейка для hasOfferCatalog в разметке организации
   const orgOffers = (await getPublicProducts()).map((p) => ({
     name: p.name,
@@ -149,7 +151,11 @@ export default async function RootLayout({
             <Header />
             <RootMain>{children}</RootMain>
             <ChatBotLazy acqRef={acqRef} />
-            <FooterOnPublicOnly contactPhone={settings.contact_phone || undefined} acqRef={acqRef} />
+            <FooterOnPublicOnly
+              contactPhone={settings.contact_phone || undefined}
+              acqRef={acqRef}
+              maxBotHref={maxBotHref}
+            />
           </Suspense>
           <Toaster richColors position="top-center" />
         </SessionProvider>

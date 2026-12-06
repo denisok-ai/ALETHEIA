@@ -8,11 +8,13 @@ import { isMinimalPublicShell } from '@/lib/public-shell-paths';
 export function FooterOnPublicOnly({
   contactPhone,
   acqRef,
+  maxBotHref,
 }: {
   contactPhone?: string | null;
   acqRef?: string | null;
+  maxBotHref?: string | null;
 }) {
   const pathname = usePathname();
   if (pathname?.startsWith('/portal') || isMinimalPublicShell(pathname)) return null;
-  return <Footer contactPhone={contactPhone} acqRef={acqRef} />;
+  return <Footer contactPhone={contactPhone} acqRef={acqRef} maxBotHref={maxBotHref} />;
 }

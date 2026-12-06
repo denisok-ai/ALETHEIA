@@ -25,6 +25,8 @@ interface FooterProps {
   contactPhone?: string | null;
   /** Метка первого касания (cookie av_ref), передаётся из layout. */
   acqRef?: string | null;
+  /** Диплинк на бота школы в MAX; null — бот не включён, ссылку не показываем. */
+  maxBotHref?: string | null;
 }
 
 /**
@@ -36,7 +38,7 @@ interface FooterProps {
  * телефону просто не дозвонится. Лучше не показать контакт, чем показать
  * ложный: пустое место видно владельцу, а фальшивый номер выглядит настоящим.
  */
-export function Footer({ contactPhone, acqRef = null }: FooterProps) {
+export function Footer({ contactPhone, acqRef = null, maxBotHref = null }: FooterProps) {
   const phone = contactPhone?.trim() || null;
   const phoneHref = phone && phone.replace(/\D/g, '').length >= 10 ? `tel:${phone.replace(/\D/g, '')}` : null;
   const op = getPdnOperatorPublic();
@@ -86,6 +88,21 @@ export function Footer({ contactPhone, acqRef = null }: FooterProps) {
                   <FooterTelegramIcon className="h-4 w-4" /> Бот {TELEGRAM_BOT_USERNAME}
                 </a>
               </li>
+              {maxBotHref ? (
+                <li>
+                  <a
+                    href={maxBotHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 md:justify-start hover:text-plum transition-colors"
+                  >
+                    <span className="inline-flex h-4 items-center text-[10px] font-bold leading-none" aria-hidden>
+                      MAX
+                    </span>{' '}
+                    Бот в MAX
+                  </a>
+                </li>
+              ) : null}
               {op.address ? (
                 <li className="flex items-center justify-center gap-2 md:justify-start">
                   <MapPin className="h-4 w-4" /> {op.address}

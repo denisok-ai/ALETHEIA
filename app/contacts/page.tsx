@@ -8,6 +8,7 @@ import { buildPublicPageMetadata } from '@/lib/seo/metadata-helpers';
 import { DEFAULT_OG_IMAGE_PATH, SEO_CONTACTS } from '@/lib/seo/pages';
 import { normalizeSiteUrl } from '@/lib/site-url';
 import { currentAcqRef } from '@/lib/social/current-ref';
+import { getMaxBotUsername, maxBotDeepLink } from '@/lib/max-bot/links';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
@@ -30,13 +31,16 @@ export default async function ContactsPage() {
   // Только реальные данные из настроек: заглушки уходили в schema.org и
   // выдавали поисковикам несуществующие телефон и адрес. См. Footer.tsx.
   const phone = settings.contact_phone?.trim() || null;
-  const phoneHref =
-    phone && phone.replace(/\D/g, '').length >= 10 ? `tel:${phone.replace(/\D/g, '')}` : null;
+  const phoneHref = phone && phone.replace(/\D/g, '').length >= 10 ? `tel:${phone.replace(/\D/g, '')}` : null;
   const notifyEmail = settings.resend_notify_email?.trim() || 'support@avaterra.pro';
   const streetAddress = settings.company_legal_address?.trim() || null;
   // Город указываем только вместе с адресом — иначе в разметке остаётся
   // «Москва» без улицы, что для ContactPoint бесполезно.
   const addressLocality = streetAddress ? 'Москва' : null;
+
+  const acqRef = await currentAcqRef();
+  const maxUsername = await getMaxBotUsername();
+  const maxBotHref = maxUsername ? maxBotDeepLink(maxUsername, 'contacts', { ref: acqRef }) : null;
 
   return (
     <>
@@ -55,7 +59,13 @@ export default async function ContactsPage() {
           { name: 'Контакты', url: pageUrl },
         ]}
       />
-      <ContactsPageContent phone={phone} phoneHref={phoneHref} address={streetAddress} acqRef={await currentAcqRef()} />
+      <ContactsPageContent
+        phone={phone}
+        phoneHref={phoneHref}
+        address={streetAddress}
+        acqRef={acqRef}
+        maxBotHref={maxBotHref}
+      />
     </>
   );
 }
