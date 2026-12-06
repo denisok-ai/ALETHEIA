@@ -68,7 +68,7 @@ function newestOf(dates: (Date | null | undefined)[]): Date | undefined {
  * не узнает об изменении.
  */
 const CONTENT_REVISED: Record<string, string> = {
-  '/course/navyki-myshechnogo-testirovaniya': '2026-10-25',
+  '/course/navyki-myshechnogo-testirovaniya': '2026-12-06',
   '/about': '2026-12-01',
   '/faq': '2026-12-01',
   '/obuchenie-kineziologii-onlajn': '2026-12-01',

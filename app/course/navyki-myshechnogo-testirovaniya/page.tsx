@@ -86,6 +86,9 @@ export default async function CourseNavykiPage() {
   // Цена практикума — из БД (товар telo-znaet-vse) для Offer в schema.org Course
   const practicum = (await getPublicProducts()).find((p) => p.slug === MT_PRODUCT_SLUG);
   const priceRange = practicum ? { low: practicum.price, high: practicum.price } : undefined;
+  // Та же цена — в тексте страницы: разметка Offer должна совпадать с тем, что видит человек (SEO-цикл, неделя 1).
+  const priceLabel = practicum ? `${practicum.price.toLocaleString('ru-RU')} ₽` : null;
+  const buyLabel = priceLabel ? `Начать практикум — ${priceLabel}` : 'Начать практикум';
 
   return (
     <>
@@ -118,7 +121,7 @@ export default async function CourseNavykiPage() {
           trust={MT_HERO.trust}
           imageSrc="/images/tatiana/tatiana-hero.png"
           imageAlt="Татьяна Стрельцова — основательница школы кинезиологии АВАТЕРРА"
-          ctaPrimary={{ label: 'Начать практикум', href: buyHref }}
+          ctaPrimary={{ label: buyLabel, href: buyHref }}
           ctaSecondary={{ label: 'Программа практикума', href: '#program' }}
         />
 
@@ -226,12 +229,7 @@ export default async function CourseNavykiPage() {
           <ResultsGrid items={MT_RESULTS} />
         </LandingSection>
 
-        <LandingSection
-          id="author"
-          eyebrow="Автор практикума"
-          title="Татьяна Стрельцова"
-          tone="lavender"
-        >
+        <LandingSection id="author" eyebrow="Автор практикума" title="Татьяна Стрельцова" tone="lavender">
           <AuthorMiniBlock
             name="Татьяна Стрельцова"
             roleLabel="Основательница школы «Аватэрра»"
@@ -245,12 +243,7 @@ export default async function CourseNavykiPage() {
           />
         </LandingSection>
 
-        <LandingSection
-          id="reviews"
-          eyebrow="Отзывы"
-          title="Истории тех, кто прошёл практикум"
-          tone="bg"
-        >
+        <LandingSection id="reviews" eyebrow="Отзывы" title="Истории тех, кто прошёл практикум" tone="bg">
           <TestimonialsCompact
             items={MT_TESTIMONIALS.map((t) => ({
               text: t.text,
@@ -282,7 +275,13 @@ export default async function CourseNavykiPage() {
           </div>
 
           <p className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-sm leading-relaxed text-[var(--text-muted)]">
-            <span className="font-semibold text-[var(--text)]">Перед покупкой.</span> Можно начать с бесплатного знакомства «Первый тест» и посмотреть полную программу. Доступ к материалам открывается сразу после оплаты на 3 месяца; возврат предусмотрен, если доступ не был предоставлен по вине школы — условия в <a href="/oferta#vozvrat" className="font-medium text-plum underline hover:opacity-90">публичной оферте</a>.
+            <span className="font-semibold text-[var(--text)]">Перед покупкой.</span> Можно начать с бесплатного
+            знакомства «Первый тест» и посмотреть полную программу. Доступ к материалам открывается сразу после оплаты
+            на 3 месяца; возврат предусмотрен, если доступ не был предоставлен по вине школы — условия в{' '}
+            <a href="/oferta#vozvrat" className="font-medium text-plum underline hover:opacity-90">
+              публичной оферте
+            </a>
+            .
           </p>
         </LandingSection>
 
@@ -302,8 +301,8 @@ export default async function CourseNavykiPage() {
 
         <FinalCTA
           title="Готовы начать диалог с вашим телом?"
-          subtitle="Начните самостоятельный практикум: 6 модулей, доступ 3 месяца, в своём темпе."
-          ctaPrimary={{ label: 'Начать практикум', href: buyHref }}
+          subtitle={`Начните самостоятельный практикум: 6 модулей, доступ 3 месяца, в своём темпе${priceLabel ? `. Стоимость — ${priceLabel}` : ''}.`}
+          ctaPrimary={{ label: buyLabel, href: buyHref }}
           ctaSecondary={{ label: 'Хочу личную работу с мастером', href: '#waitlist' }}
           supportLabel="Помощник в личном кабинете"
           disclaimer="Практикум не является медицинской услугой и не заменяет врача. При наличии диагнозов консультируйтесь с врачом. Все техники рассчитаны на ресурсное состояние и этичную подачу."
