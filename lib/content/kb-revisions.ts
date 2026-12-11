@@ -12,7 +12,7 @@ import { articleDates } from '@/lib/content/article-dates';
  * см. lib/content/article-dates.ts.
  */
 export const KB_REVISED: Record<string, string> = {
-  'myshechnoe-testirovanie-dlya-psihologov': '2026-10-18',
+  'myshechnoe-testirovanie-dlya-psihologov': '2026-12-11',
   'myshechnoe-testirovanie-obuchenie': '2026-10-18',
   // 13.10.2026: практикум «Тело знает всё» (самостоятельно, без кураторов и сертификата)
   'chem-otlichaetsya-ot-kursov-samorazvitiya': '2026-10-25',
@@ -38,7 +38,7 @@ export const KB_REVISED: Record<string, string> = {
   'zhizn-na-avtopilote': '2026-10-18',
   'lobnyy-obhvat': '2026-10-18',
   'starye-obidy-i-otnosheniya': '2026-11-29',
-  'myshechnoe-testirovanie-komu-podhodit-i-kogda-nuzhen-vrach': '2026-10-18',
+  'myshechnoe-testirovanie-komu-podhodit-i-kogda-nuzhen-vrach': '2026-12-11',
   // 18.10.2026: правки по независимой экспертной проверке (юрист, клинический психолог, редактор)
   'praktiki-osoznannosti-s-chego-nachat': '2026-10-18',
 };
