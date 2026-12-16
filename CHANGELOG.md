@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (2026-12-16)
+
+- Сайт переехал на avaterra-school.ru (avaterra.pro истёк): код, контент, почта (alias-домен в mailcow), сертификаты, nginx с 301 со старого домена, Метрика/Вебмастер/GSC/IndexNow. Подробности — Diary 16.12.
+
 ### Fixed (2026-12-09)
 
 - Практикум «Тело знает всё»: экраны «ждёт практическое занятие, введите код» после разделов заменены на «Раздел пройден, введите слово «…»» (живых занятий в практикуме нет); обложка курса без обещаний кураторских занятий. Скрипт `scripts/scorm-unlock-section-gates.py`.
