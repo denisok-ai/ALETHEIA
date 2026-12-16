@@ -35,6 +35,7 @@
   HTTP-уведомлений в кабинете переведён на https://avaterra-school.ru/api/payments/yookassa/webhook (доступ к курсу
   открывается только по этому уведомлению, опроса нет). PTR 95.181.224.70 в кабинете IHC → mail.avaterra-school.ru
   (заявка подана 16.12). Название магазина в ЮKassa по-прежнему «https://avaterra.pro/» — косметика.
+- **MAX-бот:** на сервере Oprosly `MAX_ROUTES` avaterra → https://avaterra-school.ru/api/max/webhook, пересоздан opros-api (healthy).
 - **За владельцем:** ссылки на сайт в Яндекс Бизнесе, профилях соцсетей, описаниях ботов. VPS у IHC оплачен до 21.12.2026,
   баланс 0 ₽.
 
