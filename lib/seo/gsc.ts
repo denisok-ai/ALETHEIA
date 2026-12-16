@@ -10,8 +10,8 @@ import { SEO_HOST, type SeoConnectorStatus, type SeoDimension, type SeoMetricRow
 import { queryPageKey } from './analysis';
 
 const API = 'https://www.googleapis.com/webmasters/v3';
-/** Ресурс аккаунта — префиксный (https://avaterra-school.ru/). Доменного sc-domain: пока нет. */
-export const GSC_SITE_URL = 'https://avaterra-school.ru/';
+/** Доменный ресурс (с 16.12.2026, после переезда с avaterra.pro; подтверждён DNS TXT в зоне reg.ru). */
+export const GSC_SITE_URL = 'sc-domain:avaterra-school.ru';
 const DEFAULT_ROW_LIMIT = 5000;
 /** Максимум строк одним запросом у API. */
 const MAX_ROW_LIMIT = 25000;
