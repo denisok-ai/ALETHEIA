@@ -24,7 +24,7 @@ SECRET=$(grep '^CRON_SECRET=' "$ENV_FILE" | cut -d= -f2-)
 NO_AUTH=$(curl -s --max-time 15 -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/cron/installment-payments)
 BAD=$(curl -s --max-time 15 -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer wrong' http://127.0.0.1:3000/api/cron/installment-payments)
 GOOD=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $SECRET" http://127.0.0.1:3000/api/cron/installment-payments)
-HEALTH=$(curl -s --max-time 15 https://avaterra.pro/api/health)
+HEALTH=$(curl -s --max-time 15 https://avaterra-school.ru/api/health)
 
 echo "NO_AUTH=$NO_AUTH BAD=$BAD GOOD=$GOOD"
 echo "health=$HEALTH"

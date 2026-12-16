@@ -3,7 +3,7 @@
  * боты, YMYL, коммерческие факторы, цены. Только публичный GET, пауза ≥300 мс, ≤300 запросов.
  * Логика — в lib/seo/weekly-check.ts (юнит-тесты), здесь только сеть и сборка отчёта.
  *
- * Запуск: npx tsx scripts/seo-weekly-check.ts [https://avaterra.pro] [--out отчёт.md] [--json данные.json]
+ * Запуск: npx tsx scripts/seo-weekly-check.ts [https://avaterra-school.ru] [--out отчёт.md] [--json данные.json]
  * Код выхода 1, если есть FAIL.
  */
 import { writeFileSync } from 'node:fs';
@@ -33,7 +33,10 @@ const flag = (name: string): string | null => {
   return i >= 0 ? (args[i + 1] ?? null) : null;
 };
 const flagValues = new Set([flag('--out'), flag('--json')].filter(Boolean));
-const BASE = (args.find((a) => !a.startsWith('--') && !flagValues.has(a)) ?? 'https://avaterra.pro').replace(/\/$/, '');
+const BASE = (args.find((a) => !a.startsWith('--') && !flagValues.has(a)) ?? 'https://avaterra-school.ru').replace(
+  /\/$/,
+  ''
+);
 
 const MAX_REQUESTS = 300;
 const PAUSE_MS = 300;

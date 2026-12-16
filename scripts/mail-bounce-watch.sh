@@ -58,7 +58,7 @@ while IFS= read -r line; do
   to=$(echo "$line" | grep -oE 'to=<[^>]+>' | head -1 | sed -E 's/to=<|>//g')
   [ -z "$qid" ] || [ -z "$to" ] && continue
   # свои внутренние адреса не считаем (интересуют письма клиентам)
-  case "$to" in *@avaterra.pro) continue ;; esac
+  case "$to" in *@avaterra-school.ru) continue ;; esac
   grep -qxF "$qid" "$SEEN_FILE" && continue
 
   reason=$(echo "$line" | sed -E 's/.*status=bounced \(//; s/\)[[:space:]]*$//' | cut -c1-240)

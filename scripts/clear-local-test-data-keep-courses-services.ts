@@ -40,7 +40,7 @@ function assertSafeToRun() {
     console.error('[local-clean] Отказ: DATABASE_URL не задан');
     process.exit(1);
   }
-  const prodMarkers = ['95.181.224.70', 'avaterra.pro', 'neon.tech', 'supabase.co', 'amazonaws.com'];
+  const prodMarkers = ['95.181.224.70', 'avaterra-school.ru', 'neon.tech', 'supabase.co', 'amazonaws.com'];
   for (const m of prodMarkers) {
     if (url.includes(m)) {
       console.error(`[local-clean] Отказ: DATABASE_URL похож на удалённый/прод (${m})`);

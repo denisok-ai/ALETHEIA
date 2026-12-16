@@ -116,7 +116,7 @@ export function YooKassaSettingsBlock() {
     };
   }, []);
 
-  const webhookUrl = `${(siteUrl || 'https://avaterra.pro').replace(/\/$/, '')}/api/payments/yookassa/webhook`;
+  const webhookUrl = `${(siteUrl || 'https://avaterra-school.ru').replace(/\/$/, '')}/api/payments/yookassa/webhook`;
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -189,9 +189,9 @@ export function YooKassaSettingsBlock() {
     <div className="mt-6 portal-card p-6">
       <h2 className="text-base font-semibold text-[var(--portal-text)]">Платежи (ЮKassa)</h2>
       <p className="mt-1 text-sm text-[var(--portal-text-muted)]">
-        Провайдер выбирает, через какую кассу создаётся платёж при «Приём оплаты: онлайн». Уже созданные
-        заказы возвращаются и проводятся через тот провайдер, которым были оплачены. Секреты после сохранения
-        не показываются; пустое поле не меняет сохранённый секрет.
+        Провайдер выбирает, через какую кассу создаётся платёж при «Приём оплаты: онлайн». Уже созданные заказы
+        возвращаются и проводятся через тот провайдер, которым были оплачены. Секреты после сохранения не показываются;
+        пустое поле не меняет сохранённый секрет.
       </p>
 
       <form onSubmit={save} className="mt-4 space-y-4">
@@ -212,12 +212,7 @@ export function YooKassaSettingsBlock() {
         </div>
 
         <div className="flex items-center gap-2">
-          <input
-            id="yk_use_test"
-            type="checkbox"
-            checked={useTest}
-            onChange={(e) => setUseTest(e.target.checked)}
-          />
+          <input id="yk_use_test" type="checkbox" checked={useTest} onChange={(e) => setUseTest(e.target.checked)} />
           <Label htmlFor="yk_use_test" className="font-normal cursor-pointer">
             Использовать тестовый магазин ЮKassa
           </Label>
@@ -227,7 +222,13 @@ export function YooKassaSettingsBlock() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="yk_shop_id">shopId (боевой)</Label>
-              <Input id="yk_shop_id" className="mt-1" value={shopId} onChange={(e) => setShopId(e.target.value)} autoComplete="off" />
+              <Input
+                id="yk_shop_id"
+                className="mt-1"
+                value={shopId}
+                onChange={(e) => setShopId(e.target.value)}
+                autoComplete="off"
+              />
             </div>
             <div>
               <Label htmlFor="yk_secret">Секретный ключ (боевой)</Label>
@@ -246,7 +247,13 @@ export function YooKassaSettingsBlock() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="yk_test_shop_id">shopId (тестовый)</Label>
-              <Input id="yk_test_shop_id" className="mt-1" value={testShopId} onChange={(e) => setTestShopId(e.target.value)} autoComplete="off" />
+              <Input
+                id="yk_test_shop_id"
+                className="mt-1"
+                value={testShopId}
+                onChange={(e) => setTestShopId(e.target.value)}
+                autoComplete="off"
+              />
             </div>
             <div>
               <Label htmlFor="yk_test_secret">Секретный ключ (тестовый)</Label>
@@ -279,33 +286,61 @@ export function YooKassaSettingsBlock() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="yk_tax">Система налогообложения</Label>
-              <select id="yk_tax" className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm" value={taxCode} onChange={(e) => setTaxCode(e.target.value)}>
+              <select
+                id="yk_tax"
+                className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm"
+                value={taxCode}
+                onChange={(e) => setTaxCode(e.target.value)}
+              >
                 {TAX_OPTIONS.map(([v, label]) => (
-                  <option key={v} value={v}>{label}</option>
+                  <option key={v} value={v}>
+                    {label}
+                  </option>
                 ))}
               </select>
             </div>
             <div>
               <Label htmlFor="yk_vat">Ставка НДС</Label>
-              <select id="yk_vat" className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm" value={vatCode} onChange={(e) => setVatCode(e.target.value)}>
+              <select
+                id="yk_vat"
+                className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm"
+                value={vatCode}
+                onChange={(e) => setVatCode(e.target.value)}
+              >
                 {VAT_OPTIONS.map(([v, label]) => (
-                  <option key={v} value={v}>{label}</option>
+                  <option key={v} value={v}>
+                    {label}
+                  </option>
                 ))}
               </select>
             </div>
             <div>
               <Label htmlFor="yk_subject">Предмет расчёта</Label>
-              <select id="yk_subject" className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm" value={paymentSubject} onChange={(e) => setPaymentSubject(e.target.value)}>
+              <select
+                id="yk_subject"
+                className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm"
+                value={paymentSubject}
+                onChange={(e) => setPaymentSubject(e.target.value)}
+              >
                 {PAYMENT_SUBJECTS.map((v) => (
-                  <option key={v} value={v}>{SUBJECT_LABELS[v] ?? v}</option>
+                  <option key={v} value={v}>
+                    {SUBJECT_LABELS[v] ?? v}
+                  </option>
                 ))}
               </select>
             </div>
             <div>
               <Label htmlFor="yk_mode">Признак способа расчёта</Label>
-              <select id="yk_mode" className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm" value={paymentMode} onChange={(e) => setPaymentMode(e.target.value)}>
+              <select
+                id="yk_mode"
+                className="mt-1 block w-full rounded-md border border-[var(--portal-border)] bg-[var(--portal-bg)] px-3 py-2 text-sm"
+                value={paymentMode}
+                onChange={(e) => setPaymentMode(e.target.value)}
+              >
                 {PAYMENT_MODES.map((v) => (
-                  <option key={v} value={v}>{MODE_LABELS[v] ?? v}</option>
+                  <option key={v} value={v}>
+                    {MODE_LABELS[v] ?? v}
+                  </option>
                 ))}
               </select>
             </div>
@@ -320,7 +355,7 @@ export function YooKassaSettingsBlock() {
               className="mt-1"
               value={returnUrl}
               onChange={(e) => setReturnUrl(e.target.value)}
-              placeholder={siteUrl || 'https://avaterra.pro'}
+              placeholder={siteUrl || 'https://avaterra-school.ru'}
             />
             <p className="mt-1 text-xs text-[var(--portal-text-muted)]">Пусто — берётся адрес сайта из «Основные».</p>
           </div>

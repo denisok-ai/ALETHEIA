@@ -57,10 +57,11 @@ export async function answerPublicQuestion(params: {
 
   const systemSettings = await getSystemSettings();
   const siteBase = normalizeSiteUrl(
-    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra.pro'
+    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra-school.ru'
   ).replace(/\/$/, '');
   const courseUrl = absoluteCourseCheckoutUrl(siteBase);
-  const supportEmail = (systemSettings.resend_notify_email || 'support@avaterra.pro').trim() || 'support@avaterra.pro';
+  const supportEmail =
+    (systemSettings.resend_notify_email || 'support@avaterra-school.ru').trim() || 'support@avaterra-school.ru';
 
   const knowledgeBase = await getKnowledgeBase();
   if (!knowledgeBase.trim()) {
@@ -74,7 +75,7 @@ export async function answerPublicQuestion(params: {
     'Практикум без кураторов, живых занятий, проверки домашних заданий и сертификата — не придумывай их. ' +
     'Личная работа с мастером — только лист ожидания «Хочу личную работу с мастером», без обещаний сроков. ' +
     'Бесплатное знакомство — «Первый тест». Другие цены не называй: отправляй на страницу тарифа. ' +
-    'Строго следуй правилам из базы: медицинский дисклеймер при ответах про здоровье/психику; при отсутствии информации не выдумывай, предложи написать в поддержку support@avaterra.pro; ' +
+    'Строго следуй правилам из базы: медицинский дисклеймер при ответах про здоровье/психику; при отсутствии информации не выдумывай, предложи написать в поддержку support@avaterra-school.ru; ' +
     'своди к мышечному тесту и практикуму; в конце давай ссылку на практикум. Названия и заголовки пиши без частицы «не».\n\n---\n\n';
   let model = DEFAULT_MODEL;
   let temperature = 0.5;

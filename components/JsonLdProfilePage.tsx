@@ -17,7 +17,7 @@ export function JsonLdProfilePage({
   knowsAbout,
   worksFor,
 }: {
-  /** Стабильный URI сущности Person, напр. https://avaterra.pro/about#person */
+  /** Стабильный URI сущности Person, напр. https://avaterra-school.ru/about#person */
   id: string;
   name: string;
   description: string;
@@ -54,7 +54,5 @@ export function JsonLdProfilePage({
     },
   };
 
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />;
 }

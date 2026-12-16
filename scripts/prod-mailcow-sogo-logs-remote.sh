@@ -17,7 +17,7 @@ set +a
 M=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/{print;exit}')
 echo "=== mailbox columns ==="
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT username, domain, kind, active, quota FROM mailbox WHERE username='admin@avaterra.pro'\G"
+  "SELECT username, domain, kind, active, quota FROM mailbox WHERE username='admin@avaterra-school.ru'\G"
 echo ""
 echo "=== sogo logs ==="
 docker compose logs sogo-mailcow --tail 80 2>&1

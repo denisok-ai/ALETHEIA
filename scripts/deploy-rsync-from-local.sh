@@ -74,8 +74,8 @@ if [[ "${SKIP_LOCAL_BUILD:-}" != "1" ]]; then
   echo "=== Локальная сборка (next build) ==="
   # next-auth/react при сборке вшивает parseUrl(process.env.NEXTAUTH_URL): пустое значение → падение клиента (/login).
   if [[ -z "${NEXTAUTH_URL:-}" ]]; then
-    export NEXTAUTH_URL="https://avaterra.pro"
-    echo "   NEXTAUTH_URL не задан в окружении — для сборки задан https://avaterra.pro (задайте свой URL при другом домене)"
+    export NEXTAUTH_URL="https://avaterra-school.ru"
+    echo "   NEXTAUTH_URL не задан в окружении — для сборки задан https://avaterra-school.ru (задайте свой URL при другом домене)"
   fi
   # Не доверять устаревшему BUILD_COMMIT из окружения (иначе в UI/health — старый sha).
   export BUILD_COMMIT
@@ -312,4 +312,4 @@ npx tsx scripts/blog-publish-kb-articles.ts 2>&1 | grep -E "Создано|Index
 REMOTE
 
 echo ""
-echo "=== Готово. Проверьте: curl -sI https://avaterra.pro/ ==="
+echo "=== Готово. Проверьте: curl -sI https://avaterra-school.ru/ ==="

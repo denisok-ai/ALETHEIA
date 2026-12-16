@@ -16,7 +16,7 @@
 эмоционально не закрыто. Разбираем, как это устроено с точки зрения
 физиологии стресса и что помогает, — без мистики и без обещаний чуда.
 
-Читать: https://avaterra.pro/blog/ustalost-ne-prohodit-posle-otdyha
+Читать: https://avaterra-school.ru/blog/ustalost-ne-prohodit-posle-otdyha
 
 ## 2. Что такое мышечное тестирование — простыми словами
 
@@ -25,7 +25,7 @@
 метод, что он может и чего не может. Честно, включая границы: мы не лечим
 и не заменяем врача.
 
-Читать: https://avaterra.pro/blog/chto-takoe-myshechnoe-testirovanie
+Читать: https://avaterra-school.ru/blog/chto-takoe-myshechnoe-testirovanie
 
 ## 3. «Я всё понимаю, но ничего не меняется»
 
@@ -33,7 +33,7 @@
 Почему понимание само по себе не меняет жизнь, и при чём здесь телесная
 память, которая хранит старые реакции глубже слов.
 
-Читать: https://avaterra.pro/blog/ponimayu-no-nichego-ne-menyaetsya
+Читать: https://avaterra-school.ru/blog/ponimayu-no-nichego-ne-menyaetsya
 
 ## 4. Мышечное тестирование: правда или самовнушение?
 
@@ -41,7 +41,7 @@
 мистики: что говорит физиология, где реальная ловушка самовнушения и как
 проверить метод на себе, не веря никому на слово.
 
-Читать: https://avaterra.pro/blog/myshechnoe-testirovanie-pravda-ili-samovnushenie
+Читать: https://avaterra-school.ru/blog/myshechnoe-testirovanie-pravda-ili-samovnushenie
 
 ## 5. Лобный обхват: техника снятия стресса за пару минут
 
@@ -49,7 +49,7 @@
 лобный обхват, откуда он взялся и в каких ситуациях помогает вернуть
 ясность. Одна из немногих техник, которой мы делимся целиком открыто.
 
-Читать: https://avaterra.pro/blog/lobnyy-obhvat
+Читать: https://avaterra-school.ru/blog/lobnyy-obhvat
 
 ## 6. Почему старые обиды мешают новым отношениям
 
@@ -57,7 +57,7 @@
 не «вы сегодняшний», а давняя непрожитая реакция, записанная в теле.
 Как это работает и с чего начать распутывать.
 
-Читать: https://avaterra.pro/blog/starye-obidy-i-otnosheniya
+Читать: https://avaterra-school.ru/blog/starye-obidy-i-otnosheniya
 
 ## 7. Кому подходит мышечное тестирование, а когда — сначала к врачу
 
@@ -66,7 +66,7 @@
 психотерапевта. Прямо называем границы: доверие начинается там, где метод
 говорит, чего он НЕ делает.
 
-Читать: https://avaterra.pro/blog/myshechnoe-testirovanie-komu-podhodit-i-kogda-nuzhen-vrach
+Читать: https://avaterra-school.ru/blog/myshechnoe-testirovanie-komu-podhodit-i-kogda-nuzhen-vrach
 
 ## 8. Денежные установки: при чём здесь тело
 
@@ -74,7 +74,7 @@
 в словах, а в телесной реакции — и работать эффективнее именно с ней.
 Почему так и что это меняет на практике.
 
-Читать: https://avaterra.pro/blog/dengi-i-telesnye-ubezhdeniya
+Читать: https://avaterra-school.ru/blog/dengi-i-telesnye-ubezhdeniya
 
 ## 9. Мышечное тестирование для психологов и коучей
 
@@ -82,7 +82,7 @@
 находить корень запроса клиента, меньше сессий на диагностику, точнее
 работа. Инструмент, который дополняет вашу практику, а не заменяет её.
 
-Читать: https://avaterra.pro/blog/myshechnoe-testirovanie-dlya-psihologov
+Читать: https://avaterra-school.ru/blog/myshechnoe-testirovanie-dlya-psihologov
 
 ## 10. Как выбрать: «Тело не врёт» или «Пробуждение»
 
@@ -90,4 +90,4 @@
 или мягко вернуть контакт с собой за 21 день практик. Разбираем различия
 честно, чтобы вы выбрали то, что нужно именно вам.
 
-Читать: https://avaterra.pro/blog/kak-vybrat-kurs-avaterra
+Читать: https://avaterra-school.ru/blog/kak-vybrat-kurs-avaterra

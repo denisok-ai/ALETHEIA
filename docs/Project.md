@@ -1,7 +1,7 @@
 # AVATERRA — описание проекта
 
 **Проект:** Веб-сайт школы AVATERRA (Phygital школа мышечного тестирования, курс «Тело не врет»)  
-**Домен:** https://avaterra.pro  
+**Домен:** https://avaterra-school.ru  
 **Версия документа:** 3.7.0 (совпадает с `package.json`)  
 **Дата:** 2026-07-10
 
@@ -211,7 +211,7 @@ AVATERRA/
 | `docs/Diary.md` | Дневник решений, наблюдений и проблем |
 | `docs/qa.md` | Вопросы по архитектуре и требованиям |
 | `docs/Production-Server.md` | Продуктивный VPS: `/opt/ALETHEIA`, systemd, расширенная диагностика `scripts/prod-diagnostics.sh` |
-| `docs/Server-Setup.md` | **Legacy:** сценарий `/var/www` + PM2 — не смешивать с текущим продом avaterra.pro |
+| `docs/Server-Setup.md` | **Legacy:** сценарий `/var/www` + PM2 — не смешивать с текущим продом avaterra-school.ru |
 
 ---
 

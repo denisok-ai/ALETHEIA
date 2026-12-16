@@ -83,14 +83,46 @@ describe('fetchWebmasterDaily', () => {
 
     expect(r.status).toEqual({ state: 'ok' });
     expect(r.rows).toHaveLength(4);
-    expect(r.rows.every((row) => row.source === 'webmaster' && row.host === 'avaterra.pro')).toBe(true);
+    expect(r.rows.every((row) => row.source === 'webmaster' && row.host === 'avaterra-school.ru')).toBe(true);
     expect(r.rows).toEqual(
       expect.arrayContaining([
-        { host: 'avaterra.pro', source: 'webmaster', date: '2026-10-08', dimension: 'indexing', key: 'http_2xx', measure: 'pages', value: 100 },
-        { host: 'avaterra.pro', source: 'webmaster', date: '2026-10-08', dimension: 'indexing', key: 'http_4xx', measure: 'pages', value: 3 },
-        { host: 'avaterra.pro', source: 'webmaster', date: '2026-10-08', dimension: 'query', key: 'кинезиология', measure: 'impressions', value: 12 },
-        { host: 'avaterra.pro', source: 'webmaster', date: '2026-10-08', dimension: 'query', key: 'кинезиология', measure: 'clicks', value: 2 },
-      ]),
+        {
+          host: 'avaterra-school.ru',
+          source: 'webmaster',
+          date: '2026-10-08',
+          dimension: 'indexing',
+          key: 'http_2xx',
+          measure: 'pages',
+          value: 100,
+        },
+        {
+          host: 'avaterra-school.ru',
+          source: 'webmaster',
+          date: '2026-10-08',
+          dimension: 'indexing',
+          key: 'http_4xx',
+          measure: 'pages',
+          value: 3,
+        },
+        {
+          host: 'avaterra-school.ru',
+          source: 'webmaster',
+          date: '2026-10-08',
+          dimension: 'query',
+          key: 'кинезиология',
+          measure: 'impressions',
+          value: 12,
+        },
+        {
+          host: 'avaterra-school.ru',
+          source: 'webmaster',
+          date: '2026-10-08',
+          dimension: 'query',
+          key: 'кинезиология',
+          measure: 'clicks',
+          value: 2,
+        },
+      ])
     );
 
     // даты запроса истории — с границами дней по Москве

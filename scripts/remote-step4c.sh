@@ -10,4 +10,4 @@ code=$(curl -s -o /tmp/inmail_sync.json -w %{http_code} -H "Authorization: Beare
 echo HTTP $code
 head -c 4000 /tmp/inmail_sync.json; echo
 echo ========== 5 after sync ==========
-sqlite3 /opt/ALETHEIA/prisma/dev.db "SELECT im.username, im.lastSyncStatus, im.lastSyncError FROM InboundMailbox im WHERE im.username IN ('info@avaterra.pro','yarik@avaterra.pro');"
+sqlite3 /opt/ALETHEIA/prisma/dev.db "SELECT im.username, im.lastSyncStatus, im.lastSyncError FROM InboundMailbox im WHERE im.username IN ('info@avaterra-school.ru','yarik@avaterra-school.ru');"

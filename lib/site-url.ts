@@ -3,7 +3,7 @@
  */
 export function normalizeSiteUrl(raw: string): string {
   const s = (raw || '').trim();
-  if (!s) return 'https://avaterra.pro';
+  if (!s) return 'https://avaterra-school.ru';
   if (!/^https?:\/\//i.test(s)) return `https://${s.replace(/^\/+/, '')}`;
   return s.replace(/\/+$/, '');
 }
@@ -15,7 +15,7 @@ export function siteUrlHostForRobots(raw: string): string {
   try {
     return new URL(normalizeSiteUrl(raw)).host;
   } catch {
-    return 'avaterra.pro';
+    return 'avaterra-school.ru';
   }
 }
 
@@ -27,7 +27,7 @@ export function isLoopbackHostname(host: string): boolean {
 
 /** Первый не-loopback URL из кандидатов; в production loopback никогда не применяется. */
 export function pickPublicSiteUrl(candidates: Array<string | null | undefined>): string {
-  const fallback = 'https://avaterra.pro';
+  const fallback = 'https://avaterra-school.ru';
   const isProd = process.env.NODE_ENV === 'production';
 
   for (const candidate of candidates) {
@@ -91,9 +91,7 @@ export function applyNextAuthUrlToProcessEnv(params: {
       }
     });
     if (hadLoopback) {
-      console.warn(
-        `[applyNextAuthUrlToProcessEnv] Loopback URL в настройках — NEXTAUTH_URL=${effective}`
-      );
+      console.warn(`[applyNextAuthUrlToProcessEnv] Loopback URL в настройках — NEXTAUTH_URL=${effective}`);
     }
   }
 

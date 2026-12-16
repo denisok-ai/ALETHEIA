@@ -19,16 +19,14 @@ export type PdnOperatorPublic = {
 };
 
 export function getPdnOperatorPublic(): PdnOperatorPublic {
-  const name =
-    process.env.NEXT_PUBLIC_PDN_OPERATOR_NAME?.trim() || SELLER_LEGAL_NAME;
+  const name = process.env.NEXT_PUBLIC_PDN_OPERATOR_NAME?.trim() || SELLER_LEGAL_NAME;
   const inn = process.env.NEXT_PUBLIC_PDN_OPERATOR_INN?.trim() || SELLER_INN;
   const envOgrnip = process.env.NEXT_PUBLIC_PDN_OPERATOR_OGRNIP?.trim() || null;
   const ogrn = envOgrnip || SELLER_OGRN;
   const ogrnLabel: 'ОГРН' | 'ОГРНИП' = envOgrnip ? 'ОГРНИП' : 'ОГРН';
   // Адрес оператора ПДн — обязательный реквизит политики; заглушки сюда не ставить.
   const address = process.env.NEXT_PUBLIC_PDN_OPERATOR_ADDRESS?.trim() || SELLER_LEGAL_ADDRESS;
-  const dpoEmail =
-    process.env.NEXT_PUBLIC_PDN_DPO_EMAIL?.trim() || 'support@avaterra.pro';
+  const dpoEmail = process.env.NEXT_PUBLIC_PDN_DPO_EMAIL?.trim() || 'support@avaterra-school.ru';
 
   // Реквизиты продавца/оператора подвал уже показывает строкой SELLER_FOOTER_LINE.
   const footerLine = '© АВАТЕРРА.';

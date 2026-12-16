@@ -24,7 +24,7 @@ vi.mock('@/lib/telegram-bot/offer', () => ({
   assignVariant: () => 'A',
   buildOffer: vi.fn(async (_b: string, leadId: number) => ({
     text: '<b>Практикум</b>',
-    keyboard: { inline_keyboard: [[{ text: 'Оплатить', url: `https://avaterra.pro/go/${leadId}` }]] },
+    keyboard: { inline_keyboard: [[{ text: 'Оплатить', url: `https://avaterra-school.ru/go/${leadId}` }]] },
   })),
 }));
 

@@ -111,7 +111,7 @@ export async function recordCheckoutRequest(input: CheckoutRequestInput): Promis
 
   try {
     const settings = await getSystemSettings();
-    const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+    const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
     await notifyAdminsTelegram('checkout_request', [
       '🛒 Клиент хочет оплатить — онлайн-касса выключена, свяжитесь и пришлите способ оплаты',
       `Тариф: ${input.productName} — ${input.amount.toLocaleString('ru-RU')} ₽`,
@@ -119,7 +119,9 @@ export async function recordCheckoutRequest(input: CheckoutRequestInput): Promis
       `Email: ${email}`,
       `Телефон: ${phone || '—'}`,
       `Заказ: ${input.orderNumber} (${input.via})`,
-      leadId ? `Карточка: ${base}/portal/admin/crm/leads/${leadId}` : 'Карточку лида создать не удалось — заказ в разделе оплат',
+      leadId
+        ? `Карточка: ${base}/portal/admin/crm/leads/${leadId}`
+        : 'Карточку лида создать не удалось — заказ в разделе оплат',
     ]);
   } catch (e) {
     console.error('[checkout-request] уведомление:', e);

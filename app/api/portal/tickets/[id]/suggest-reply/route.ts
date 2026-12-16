@@ -9,11 +9,7 @@ import { prisma } from '@/lib/db';
 import { applyPublicChatPlaceholders } from '@/lib/ai-placeholders';
 import { absoluteCourseCheckoutUrl } from '@/lib/content/course-lynda-teaser';
 import { getLlmApiKey } from '@/lib/llm';
-import {
-  DEFAULT_ANTHROPIC_MODEL,
-  completeLlmChat,
-  resolveChatbotProvider,
-} from '@/lib/llm-chat-completion';
+import { DEFAULT_ANTHROPIC_MODEL, completeLlmChat, resolveChatbotProvider } from '@/lib/llm-chat-completion';
 import { getEnvOverrides, getKnowledgeBase, getSystemSettings } from '@/lib/settings';
 import { normalizeSiteUrl } from '@/lib/site-url';
 import { logLlmRequest } from '@/lib/llm-request-log';
@@ -35,10 +31,7 @@ function parseMessages(raw: string): { role: string; content: string; at: string
   }
 }
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const rateLimitRes = checkRateLimit(request, 'llm-suggest-reply', 15);
   if (rateLimitRes) return rateLimitRes;
 
@@ -57,10 +50,7 @@ export async function POST(
 
   const apiKey = await getLlmApiKey('chatbot');
   if (!apiKey) {
-    return NextResponse.json(
-      { error: 'Настройте API-ключ в Настройки AI → Ключи моделей' },
-      { status: 503 }
-    );
+    return NextResponse.json({ error: 'Настройте API-ключ в Настройки AI → Ключи моделей' }, { status: 503 });
   }
 
   const messages = parseMessages(ticket.messages);
@@ -76,19 +66,17 @@ export async function POST(
 
   const systemSettings = await getSystemSettings();
   const siteBase = normalizeSiteUrl(
-    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra.pro'
+    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra-school.ru'
   ).replace(/\/$/, '');
   const courseUrl = absoluteCourseCheckoutUrl(siteBase);
   const supportEmail =
-    (systemSettings.resend_notify_email || 'support@avaterra.pro').trim() || 'support@avaterra.pro';
+    (systemSettings.resend_notify_email || 'support@avaterra-school.ru').trim() || 'support@avaterra-school.ru';
 
   let knowledgeSnippet = '';
   try {
     const kb = await getKnowledgeBase();
     if (kb.trim()) {
-      const raw = kb.trim().length > KB_MAX_CHARS
-        ? kb.trim().slice(0, KB_MAX_CHARS) + '\n\n[...]'
-        : kb.trim();
+      const raw = kb.trim().length > KB_MAX_CHARS ? kb.trim().slice(0, KB_MAX_CHARS) + '\n\n[...]' : kb.trim();
       knowledgeSnippet = applyPublicChatPlaceholders(raw, { siteBase, courseUrl, supportEmail });
     }
   } catch {
@@ -149,8 +137,14 @@ export async function POST(
     promptChars: sys.length + userContent.length,
     responseChars: content.length,
     durationMs: Date.now() - startMs,
-    userId: session?.user && typeof session.user === 'object' && 'id' in session.user ? (session.user as { id: string }).id : undefined,
-    role: session?.user && typeof session.user === 'object' && 'role' in session.user ? (session.user as { role?: string }).role : undefined,
+    userId:
+      session?.user && typeof session.user === 'object' && 'id' in session.user
+        ? (session.user as { id: string }).id
+        : undefined,
+    role:
+      session?.user && typeof session.user === 'object' && 'role' in session.user
+        ? (session.user as { role?: string }).role
+        : undefined,
   });
 
   return NextResponse.json({ content });

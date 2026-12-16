@@ -85,7 +85,7 @@ export async function reengageStalledLearners(opts: { dryRun: boolean; now?: num
   const dryRun = opts.dryRun || !enabled;
 
   const settings = await getSystemSettings();
-  const siteUrl = (settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const siteUrl = (settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const portalTitle = settings.portal_title || 'AVATERRA';
 
   const staff = await prisma.profile.findMany({

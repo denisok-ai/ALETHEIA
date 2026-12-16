@@ -29,7 +29,7 @@
 | `{ГОРОД}` | Город/регион ведения деятельности | у владельца |
 | `{ТЕЛЕФОН}` | Публичный телефон для карточек | у владельца; на сайте телефона сейчас нет |
 
-Что уже известно и **не** требует уточнения: email `support@avaterra.pro`, сайт `https://avaterra.pro`,
+Что уже известно и **не** требует уточнения: email `support@avaterra-school.ru`, сайт `https://avaterra-school.ru`,
 Instagram [@avaterrapro](https://www.instagram.com/avaterrapro/), YouTube [@AVATERRAPRO](https://www.youtube.com/@AVATERRAPRO),
 Telegram-бот [@AvaterraProBot](https://t.me/AvaterraProBot).
 
@@ -50,8 +50,8 @@ Telegram-бот [@AvaterraProBot](https://t.me/AvaterraProBot).
 Юридическое лицо: ИП Стрельцова Татьяна, ИНН {ИНН}, ОГРНИП {ОГРНИП}
 Формат работы: онлайн, без офиса; обучение на русском языке, доступ из любой страны
 Регион: {ГОРОД} и онлайн по России и СНГ
-Сайт: https://avaterra.pro
-Email: support@avaterra.pro
+Сайт: https://avaterra-school.ru
+Email: support@avaterra-school.ru
 Телефон: {ТЕЛЕФОН}
 Telegram-бот: https://t.me/AvaterraProBot
 Instagram: https://www.instagram.com/avaterrapro/
@@ -100,7 +100,7 @@ YouTube: https://www.youtube.com/@AVATERRAPRO
 ## 3. Услуги для карточки
 
 Каталоги обычно просят список услуг с ценами. Цены — на 31.08.2026, сверяйте с
-[avaterra.pro/services](https://avaterra.pro/services) перед публикацией.
+[avaterra-school.ru/services](https://avaterra-school.ru/services) перед публикацией.
 
 | Услуга | Цена | Ссылка |
 |---|---|---|
@@ -160,7 +160,7 @@ YouTube: https://www.youtube.com/@AVATERRAPRO
 
 Принципиальная позиция школы: мы не лечим, не ставим диагнозы и не заменяем медицинскую или психотерапевтическую помощь. Есть состояния, при которых сначала нужен врач, — и об этом в школе говорят прямо.
 
-Подробнее: https://avaterra.pro/about
+Подробнее: https://avaterra-school.ru/about
 ```
 
 ---
@@ -176,7 +176,7 @@ YouTube: https://www.youtube.com/@AVATERRAPRO
 - **Название:** `АВАТЕРРА`
 - **Категория:** Курсы / Онлайн-образование (дополнительно — Кинезиология, если доступна)
 - **Описание:** версия на 900 символов из раздела 2
-- **Сайт:** `https://avaterra.pro/?utm_source=yandex_business&utm_medium=referral&utm_campaign=catalog`
+- **Сайт:** `https://avaterra-school.ru/?utm_source=yandex_business&utm_medium=referral&utm_campaign=catalog`
 - **Соцсети:** все три ссылки из NAP-блока
 - **Услуги:** таблица из раздела 3
 - После публикации — привязать карточку к Яндекс.Метрике (счётчик 108390990) и Вебмастеру.
@@ -186,7 +186,7 @@ YouTube: https://www.youtube.com/@AVATERRAPRO
 Тип — «онлайн-услуги / сервисная зона», без адреса. Требуется верификация (обычно видео или почта).
 
 - Название, категория и описание — те же, что для Яндекс.Бизнеса (единство NAP!)
-- **Сайт:** `https://avaterra.pro/?utm_source=google_business&utm_medium=referral&utm_campaign=catalog`
+- **Сайт:** `https://avaterra-school.ru/?utm_source=google_business&utm_medium=referral&utm_campaign=catalog`
 
 ### 2ГИС
 
@@ -194,7 +194,7 @@ YouTube: https://www.youtube.com/@AVATERRAPRO
 пропускаем и не выдумываем адрес. Фиктивный адрес в 2ГИС хуже отсутствия карточки: его проверяют.
 
 - Описание — версия на 300 символов
-- **Сайт:** `https://avaterra.pro/?utm_source=2gis&utm_medium=referral&utm_campaign=catalog`
+- **Сайт:** `https://avaterra-school.ru/?utm_source=2gis&utm_medium=referral&utm_campaign=catalog`
 
 ### Zoon
 
@@ -203,7 +203,7 @@ YouTube: https://www.youtube.com/@AVATERRAPRO
 - Описание — версия на 900 символов
 - Услуги с ценами — таблица из раздела 3
 - Фото: логотип + портрет Татьяны (те же, что на `/about` — единство визуального образа)
-- **Сайт:** `https://avaterra.pro/?utm_source=zoon&utm_medium=referral&utm_campaign=catalog`
+- **Сайт:** `https://avaterra-school.ru/?utm_source=zoon&utm_medium=referral&utm_campaign=catalog`
 
 ### Yell и общие бизнес-справочники
 
@@ -211,12 +211,12 @@ YouTube: https://www.youtube.com/@AVATERRAPRO
 подход и больше не возвращаемся. **Не** регистрироваться в каталогах-однодневках ради количества —
 за это прилетает фильтр (Минусинск / Penguin), см. «Чего НЕ делать» в плане ссылок.
 
-- **Сайт:** `https://avaterra.pro/?utm_source={площадка}&utm_medium=referral&utm_campaign=catalog`
+- **Сайт:** `https://avaterra-school.ru/?utm_source={площадка}&utm_medium=referral&utm_campaign=catalog`
 
 ### b17.ru и профильные каталоги специалистов
 
 Здесь регистрируется **Татьяна как специалист**, не школа. Профиль из раздела 4 (развёрнутая версия),
-в поле «услуги» — консультации и обучение, ссылка на `https://avaterra.pro/about`.
+в поле «услуги» — консультации и обучение, ссылка на `https://avaterra-school.ru/about`.
 Такие площадки позволяют публиковать статьи — туда идут переупакованные материалы блога
 (не копии: дубль вредит) со ссылкой на первоисточник.
 

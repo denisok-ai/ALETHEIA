@@ -38,7 +38,7 @@
 
 [Mail-Current-State.md](Mail-Current-State.md) — текущее состояние ·
 [Mail-Server.md](Mail-Server.md) — развёртывание Mailcow ·
-[Mail-DNS-avaterra.pro.md](Mail-DNS-avaterra.pro.md) — DNS ·
+[Mail-DNS-avaterra-school.ru.md](Mail-DNS-avaterra-school.ru.md) — DNS ·
 [Mail-VPS-Audit-Checklist.md](Mail-VPS-Audit-Checklist.md) — чеклист VPS
 
 ## Платежи и модули

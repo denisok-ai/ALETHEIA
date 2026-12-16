@@ -10,7 +10,7 @@
 
 | Переменная | Назначение |
 |------------|------------|
-| `DATABASE_URL` | Подключение Prisma до чтения настроек. **VPS с SQLite (avaterra.pro):** предпочтительно абсолютный путь, например `file:/opt/ALETHEIA/prisma/dev.db` в `.env` — см. [Production-Server.md — §5](Production-Server.md). |
+| `DATABASE_URL` | Подключение Prisma до чтения настроек. **VPS с SQLite (avaterra-school.ru):** предпочтительно абсолютный путь, например `file:/opt/ALETHEIA/prisma/dev.db` в `.env` — см. [Production-Server.md — §5](Production-Server.md). |
 | `NEXTAUTH_SECRET` | Подпись сессий NextAuth и расшифровка секретов в БД (≥ 32 символов в проде) |
 
 Опционально: `NODE_ENV`, переменные сборки (`NEXT_PUBLIC_APP_VERSION`, `VERCEL_GIT_COMMIT_SHA` и т.д. — см. `docs/Deploy.md`).
@@ -79,7 +79,7 @@
 
 **Входящие IMAP (модуль синхронизации):** если почтовый сервер отдаёт самоподписанный TLS-сертификат и в админке видно ошибку `self-signed certificate`, в `.env` процесса задайте **`MAIL_IMAP_TLS_REJECT_UNAUTHORIZED=false`** — см. [Mail-Server.md](Mail-Server.md) и [.env.example](../.env.example).
 
-## Автономная почта @avaterra.pro (bootstrap только из `.env`)
+## Автономная почта @avaterra-school.ru (bootstrap только из `.env`)
 
 Провижининг ящиков Mailcow и хосты IMAP/SMTP для записей **не хранятся в таблице `SystemSetting`** — задаются переменными процесса Next.js на VPS (см. [.env.example](../.env.example), раздел «Автономная почта»):
 
@@ -144,7 +144,7 @@ curl -sS -H "Authorization: Bearer $CRON_SECRET" "https://ваш-домен/api/
 | `telegram_webhook_secret` / `TELEGRAM_WEBHOOK_SECRET` | Опционально: значение для заголовка `X-Telegram-Bot-Api-Secret-Token` при вызове webhook ([Bot API: setWebhook](https://core.telegram.org/bots/api#setwebhook), параметр `secret_token`). |
 | `HTTPS_PROXY` / `https_proxy` / `HTTP_PROXY` / `http_proxy` | Опционально: исходящий HTTP(S)-прокси для запросов к `api.telegram.org` (отправка сообщений, тест «Проверить Telegram»). Задаётся **только** в окружении процесса Node (`.env` или unit systemd), не в таблице настроек. См. `lib/telegram-fetch.ts`. |
 
-**Webhook приложения (публичный URL):** `POST /api/portal/telegram/webhook` — полный URL на проде: `https://avaterra.pro/api/portal/telegram/webhook` (подставьте свой `site_url`, если домен другой).
+**Webhook приложения (публичный URL):** `POST /api/portal/telegram/webhook` — полный URL на проде: `https://avaterra-school.ru/api/portal/telegram/webhook` (подставьте свой `site_url`, если домен другой).
 
 Пошаговое восстановление токена, регистрация `setWebhook` у Telegram и диагностика доступности API с VPS — **[Support.md — Telegram-бот](Support.md#telegram-бот-webhook-токен-блокировки)**.
 

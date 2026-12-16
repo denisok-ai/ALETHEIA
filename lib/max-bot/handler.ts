@@ -69,7 +69,7 @@ export type MaxUpdate =
     }
   | { update_type: string; timestamp?: number };
 
-const SITE = 'https://avaterra.pro';
+const SITE = 'https://avaterra-school.ru';
 const OFFER_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const OFFER_HARD_FLOOR_MS = 60 * 60 * 1000;
 

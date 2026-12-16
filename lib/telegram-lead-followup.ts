@@ -27,11 +27,11 @@ const FINAL_STAGE = 3;
 /** Холодные (`info`): одно мягкое касание через 3 дня, без оффера. */
 const COLD_TOUCH_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
 const COLD_TOUCH_STAGE = 1;
-const LINK_WHAT_IS = 'https://avaterra.pro/blog/chto-takoe-myshechnoe-testirovanie';
+const LINK_WHAT_IS = 'https://avaterra-school.ru/blog/chto-takoe-myshechnoe-testirovanie';
 
-const LINK_BODY = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
-const LINK_FREE = 'https://avaterra.pro/services/kod-tela-start';
-const LINK_FAQ = 'https://avaterra.pro/faq';
+const LINK_BODY = 'https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya';
+const LINK_FREE = 'https://avaterra-school.ru/services/kod-tela-start';
+const LINK_FAQ = 'https://avaterra-school.ru/faq';
 
 type Stage = 1 | 2 | 3;
 
@@ -127,7 +127,7 @@ async function notifyStaleLeads(now: Date): Promise<number> {
       '',
       ...stale.map((l) => {
         const days = Math.floor((now.getTime() - l.createdAt.getTime()) / STALE_AFTER_MS);
-        return `· ${l.id} ${l.name} (${l.phone}) — ${l.status}, ${l.source ?? 'без источника'}, ${days} дн. https://avaterra.pro/portal/admin/crm/leads/${l.id}`;
+        return `· ${l.id} ${l.name} (${l.phone}) — ${l.status}, ${l.source ?? 'без источника'}, ${days} дн. https://avaterra-school.ru/portal/admin/crm/leads/${l.id}`;
       }),
     ]);
 

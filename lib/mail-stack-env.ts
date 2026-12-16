@@ -10,9 +10,9 @@ export function getMailProvisioningMode(): MailProvisioningMode {
   return m === 'mailcow' ? 'mailcow' : 'none';
 }
 
-/** Хост IMAP для записей InboundMailbox (напр. mail.avaterra.pro). */
+/** Хост IMAP для записей InboundMailbox (напр. mail.avaterra-school.ru). */
 export function getMailImapHost(): string {
-  return process.env.MAIL_IMAP_HOST?.trim() || 'mail.avaterra.pro';
+  return process.env.MAIL_IMAP_HOST?.trim() || 'mail.avaterra-school.ru';
 }
 
 export function getMailImapPort(): number {
@@ -32,7 +32,7 @@ export function getMailSmtpPort(): number {
 
 /** Основной домен почты (локальная часть ящика + домен). */
 export function getMailDomain(): string {
-  return process.env.MAIL_DOMAIN?.trim() || 'avaterra.pro';
+  return process.env.MAIL_DOMAIN?.trim() || 'avaterra-school.ru';
 }
 
 export function getMailcowApiUrl(): string | null {

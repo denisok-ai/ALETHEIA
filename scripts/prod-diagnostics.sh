@@ -119,7 +119,7 @@ sec "curl localhost (API health)"
 curl -sS -m 5 "http://127.0.0.1:3000/api/health" 2>/dev/null | head -c 600 || echo "(недоступно или другой порт — см. PORT в .env)"
 
 sec "curl внешний shop products (обрезка)"
-curl -sS -m 10 "https://avaterra.pro/api/shop/products" 2>/dev/null | head -c 800 || echo "(ошибка curl)"
+curl -sS -m 10 "https://avaterra-school.ru/api/shop/products" 2>/dev/null | head -c 800 || echo "(ошибка curl)"
 
 sec "Git в $CANON"
 if [[ -d "$CANON/.git" ]]; then

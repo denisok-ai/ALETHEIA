@@ -37,9 +37,9 @@ fi
 
 echo "--- App ---"
 curl -sf --max-time 10 http://127.0.0.1:3000/api/health >/dev/null && ok "local health" || fail "local health"
-curl -sf --max-time 10 https://avaterra.pro/api/health >/dev/null && ok "public health" || fail "public health"
+curl -sf --max-time 10 https://avaterra-school.ru/api/health >/dev/null && ok "public health" || fail "public health"
 
-scorm_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://avaterra.pro/uploads/scorm/ || echo "000")
+scorm_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://avaterra-school.ru/uploads/scorm/ || echo "000")
 [[ "$scorm_code" == "401" || "$scorm_code" == "403" ]] && ok "SCORM anon denied ($scorm_code)" || warn "SCORM anon HTTP $scorm_code"
 
 grep -q 'internal/scorm-auth-check' /etc/nginx/sites-available/aletheia 2>/dev/null && ok "nginx SCORM auth_request" || warn "nginx SCORM auth missing"

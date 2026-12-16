@@ -1,6 +1,6 @@
 # social-media-skills и ведение соцсетей школы
 
-Дата: 2026-10-16. Вопрос: что полезного для ведения соцсетей AVATERRA (avaterra.pro), Magic Master (magicmaster.pro) и echoteka.ai дают скилы из репозитория `charlie947/social-media-skills`, и что из этого нужно школе сейчас.
+Дата: 2026-10-16. Вопрос: что полезного для ведения соцсетей AVATERRA (avaterra-school.ru), Magic Master (magicmaster.pro) и echoteka.ai дают скилы из репозитория `charlie947/social-media-skills`, и что из этого нужно школе сейчас.
 Связано с: [audience-platforms-2026-10.md](audience-platforms-2026-10.md) (ставка VK + MAX + Дзен), [Plan-SEO-Social-2026-10.md](../Plan-SEO-Social-2026-10.md) (этапы 3–5).
 Результат в коде: скилы `.claude/skills/avaterra-*` (8 штук, включая чек-лист правил) и тест `tests/unit/skills-lint.test.ts`.
 

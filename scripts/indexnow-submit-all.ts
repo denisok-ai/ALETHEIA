@@ -1,11 +1,11 @@
 /**
  * Первичная отправка всех публичных URL из sitemap.xml в IndexNow (Яндекс/Bing).
- * Запуск (локально или на сервере): npx tsx scripts/indexnow-submit-all.ts [https://avaterra.pro]
+ * Запуск (локально или на сервере): npx tsx scripts/indexnow-submit-all.ts [https://avaterra-school.ru]
  */
 import { pingIndexNow } from '../lib/indexnow';
 import { fetchSitemapText, readSitemapUrls } from '../lib/seo/sitemap-read';
 
-const base = (process.argv[2] || 'https://avaterra.pro').replace(/\/$/, '');
+const base = (process.argv[2] || 'https://avaterra-school.ru').replace(/\/$/, '');
 
 async function main() {
   // /sitemap.xml — индекс: адреса страниц лежат в дочерних картах разделов.

@@ -30,7 +30,7 @@ const bgSvg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg
   <text x="80" y="378" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="34" fill="#856b92">и кинезиологии</text>
   <text x="80" y="470" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="26" fill="#5f5467">Ваше тело знает ответ —</text>
   <text x="80" y="508" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="26" fill="#5f5467">научитесь его понимать</text>
-  <text x="80" y="580" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="24" font-weight="bold" fill="#ce8fb0">avaterra.pro</text>
+  <text x="80" y="580" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="24" font-weight="bold" fill="#ce8fb0">avaterra-school.ru</text>
 </svg>`;
 
 await mkdir('public/images/og', { recursive: true });

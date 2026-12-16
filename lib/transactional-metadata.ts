@@ -5,12 +5,9 @@ import { normalizeSiteUrl } from '@/lib/site-url';
 /**
  * SEO для служебных URL (оплата, токены, выход): не попадают в выдачу как дубли главной.
  */
-export async function transactionalPageMetadata(
-  pathname: string,
-  title: string
-): Promise<Metadata> {
+export async function transactionalPageMetadata(pathname: string, title: string): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru');
   const p = pathname.startsWith('/') ? pathname : `/${pathname}`;
   return {
     title,

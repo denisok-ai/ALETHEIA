@@ -23,7 +23,7 @@ import {
   type SitemapSource,
 } from '@/lib/seo/sitemap-entries';
 
-const DEFAULT_BASE = 'https://avaterra.pro';
+const DEFAULT_BASE = 'https://avaterra-school.ru';
 
 async function safely<T>(name: string, load: () => Promise<T>, fallback: T): Promise<T> {
   try {

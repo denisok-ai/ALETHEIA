@@ -109,7 +109,7 @@ BACKFILL_CONFIRM=YES npx tsx scripts/backfill-leads-from-orders.ts
 
 ### Прод-почта: `[NO] Authentication failed` (IMAP)
 
-**Симптом:** в **Портал → Почта → Входящие** у ящика `@avaterra.pro` — `lastSyncError` с `Authentication failed` / `AUTHENTICATIONFAILED`.
+**Симптом:** в **Портал → Почта → Входящие** у ящика `@avaterra-school.ru` — `lastSyncError` с `Authentication failed` / `AUTHENTICATIONFAILED`.
 
 **Частая причина:** на VPS не заданы `MAIL_PROVISIONING_MODE=mailcow` и `MAILCOW_API_KEY` — ящик создан только в БД приложения, пароль в Dovecot/Mailcow не совпадает. Подробнее — [Mail-Server.md — ошибка Authentication failed](Mail-Server.md#ошибка-no-authentication-failed-при-imap).
 
@@ -120,10 +120,10 @@ BACKFILL_CONFIRM=YES npx tsx scripts/backfill-leads-from-orders.ts
 ssh root@95.181.224.70 'cd /opt/ALETHEIA && sudo bash scripts/setup-mailcow-api-prod.sh && sudo systemctl restart aletheia'
 
 # 2. Выровнять пароль существующего ящика (MySQL hash в Mailcow):
-MAILBOX_EMAIL=info@avaterra.pro bash scripts/prod-mailcow-create-domain-mailbox-remote.sh
+MAILBOX_EMAIL=info@avaterra-school.ru bash scripts/prod-mailcow-create-domain-mailbox-remote.sh
 
 # Альтернатива — через Mailcow API (если MAILCOW_API_* уже в .env на VPS):
-MAILBOX_EMAIL=info@avaterra.pro bash scripts/prod-mailcow-align-password-remote.sh
+MAILBOX_EMAIL=info@avaterra-school.ru bash scripts/prod-mailcow-align-password-remote.sh
 
 # 3. Обновить статус синка всех ящиков в UI:
 bash scripts/prod-inmail-sync-all-remote.sh
@@ -262,7 +262,7 @@ POST-оповещения проверяются по подписи `md5(id + s
 | PayKeeper | `/portal/admin/paykeeper` | Здоровье интеграции: токен, `/info/systems/list/`, `/info/errors/total/` (если доступны на стороне PayKeeper). |
 | Логи PayKeeper | `/portal/admin/paykeeper-logs` | Журнал `PaykeeperIntegrationLog` с фильтрами по событию, статусу, номеру заказа. Секреты в payload не пишутся. Проверка протокола: `npm run test:paykeeper`. |
 | CRM | `/portal/admin/crm` | Лиды: поиск, фильтр по статусу/источнику, смена статуса, заметки, конвертация в пользователя, экспорт CSV |
-| Ящики домена | `/portal/admin/domain-mailboxes` | Создание ящиков **@avaterra.pro** через Mailcow (`MAIL_PROVISIONING_MODE=mailcow`) или только запись в БД + `InboundMailbox`. Переменные `MAIL_*`, `MAILCOW_*` в `.env` на VPS — **docs/Mail-Server.md**. |
+| Ящики домена | `/portal/admin/domain-mailboxes` | Создание ящиков **@avaterra-school.ru** через Mailcow (`MAIL_PROVISIONING_MODE=mailcow`) или только запись в БД + `InboundMailbox`. Переменные `MAIL_*`, `MAILCOW_*` в `.env` на VPS — **docs/Mail-Server.md**. |
 | Входящие | `/portal/admin/inmail` | **IMAP:** один или несколько ящиков (хост, порт, TLS, пароль приложения — шифрование в БД через `NEXTAUTH_SECRET`). Импорт писем в SQLite (`InboundMessage`), ручная синхронизация и **GET `/api/cron/inmail-sync`** с `Authorization: Bearer CRON_SECRET`. Список, фильтры, привязка отправителя к пользователю по email. Просмотр HTML (санитизация), ответ через **SMTP** (поля SMTP в карточке ящика). Исходящие массовые письма по-прежнему через **Коммуникации**/Resend. Обзор ТЗ: `docs/archive/Inbound-Mail-Scope.md`. |
 | Коммуникации | `/portal/admin/communications` | **Оперативные** письма и Telegram по шаблону или **разовое сообщение** без шаблона. Шаблоны: CRUD, превью email (тестовые подстановки), кнопки вставки `{{name}}` и др., доп. ключи переменных. Тестовая отправка на один email. Вложения (email): POST `/api/portal/admin/comms/upload` → `uploads/comms/`, до 5 файлов. Получатели: все/роль/список/**группы**, исключение групп. Журнал с фильтрами и пагинацией; в логе — текст ошибки Resend/Telegram. **≥25 получателей** — фоновая отправка, прогресс в **Мониторинг → Выполняемые задачи**. **Рассылки** — отдельный модуль (планирование, %шаблоны%, отписка) — см. строку «Рассылки». Spike редакторов: `docs/archive/Comms-OSS-Editor-Spike.md`. |
 | Наборы уведомлений | `/portal/admin/notification-sets` | Каталог наборов (прикрепляются к курсам на вкладке «Уведомления»). Переход в карточку набора |
@@ -414,7 +414,7 @@ journalctl -u aletheia-telegram-poll -n 40 --no-pager
 curl -sS "https://api.telegram.org/bot<TOKEN>/getWebhookInfo"
 ```
 
-Если прод-домен не `avaterra.pro`, URL webhook не нужен — бот работает через polling.
+Если прод-домен не `avaterra-school.ru`, URL webhook не нужен — бот работает через polling.
 
 ### Блокировка api.telegram.org (РФ и др.)
 

@@ -72,10 +72,14 @@ export async function POST(req: NextRequest, props: { params: Promise<{ token: s
       via: 'персональная ссылка оплаты',
       acqRef: acqRefFromRequest(req),
     });
-    return NextResponse.json({ requestAccepted: true, message: CHECKOUT_REQUEST_CLIENT_MESSAGE, orderNumber: order.orderNumber });
+    return NextResponse.json({
+      requestAccepted: true,
+      message: CHECKOUT_REQUEST_CLIENT_MESSAGE,
+      orderNumber: order.orderNumber,
+    });
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://avaterra.pro';
+  const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://avaterra-school.ru';
 
   // Провайдер ЮKassa: платёж создаём сразу, ссылку на товар связываем с заказом.
   if ((await getPaymentsProvider()) === 'yookassa') {

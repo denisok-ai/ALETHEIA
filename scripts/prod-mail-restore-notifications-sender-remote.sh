@@ -18,7 +18,7 @@ else
 fi
 ssh -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes "${USER}@${HOST}" bash -se <<'REMOTE'
 set -euo pipefail
-sqlite3 /opt/ALETHEIA/prisma/dev.db "UPDATE SystemSetting SET value='notifications@avaterra.pro' WHERE key='resend_from';"
+sqlite3 /opt/ALETHEIA/prisma/dev.db "UPDATE SystemSetting SET value='notifications@avaterra-school.ru' WHERE key='resend_from';"
 pm2 restart aletheia >/dev/null
 sqlite3 /opt/ALETHEIA/prisma/dev.db "SELECT key,value FROM SystemSetting WHERE key='resend_from';"
 REMOTE

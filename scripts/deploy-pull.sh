@@ -162,22 +162,22 @@ fi
 echo ""
 echo "7. Проверка ответа сайта снаружи..."
 if command -v curl >/dev/null 2>&1; then
-  code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 https://avaterra.pro/ 2>/dev/null || echo "000")
-  echo "   https://avaterra.pro/ → HTTP $code"
+  code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 https://avaterra-school.ru/ 2>/dev/null || echo "000")
+  echo "   https://avaterra-school.ru/ → HTTP $code"
   if [ "$code" = "502" ] || [ "$code" = "503" ]; then
     echo "   Если шаг 6 показал не 200 — чините падение Node (логи выше). Если шаг 6 = 200 — проверьте nginx (proxy_pass порт, SSL upstream)."
   fi
-  html=$(curl -sS --max-time 20 https://avaterra.pro/ 2>/dev/null || true)
+  html=$(curl -sS --max-time 20 https://avaterra-school.ru/ 2>/dev/null || true)
   chunk_path=$(printf '%s' "$html" | grep -oE '"/_next/static/chunks/[0-9]+-[a-f0-9]+\.js"' | head -1 | tr -d '"')
   if [ -n "$chunk_path" ]; then
-    ccode=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "https://avaterra.pro${chunk_path}" 2>/dev/null || echo "000")
+    ccode=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "https://avaterra-school.ru${chunk_path}" 2>/dev/null || echo "000")
     echo "   JS-чанк из HTML ${chunk_path} → HTTP $ccode"
     if [ "$ccode" != "200" ]; then
       echo "   ВНИМАНИЕ: чанк не отдаётся 200 — часто из-за кеша HTML или неполного деплоя .next/static. Сбросьте кеш прокси и убедитесь, что после build перезапущен next start."
     fi
   fi
   echo "   /api/health (version, commit):"
-  curl -sS --max-time 10 "https://avaterra.pro/api/health" 2>/dev/null || echo "   (не удалось запросить)"
+  curl -sS --max-time 10 "https://avaterra-school.ru/api/health" 2>/dev/null || echo "   (не удалось запросить)"
 else
   echo "   (curl нет — пропуск)"
 fi

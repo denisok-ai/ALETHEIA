@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
   // Дострел переобхода свежих статей (за 8 дней — с запасом к недельному крону).
   const weekAgo = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000);
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const fresh = await prisma.blogPost.findMany({
     where: { status: 'published', publishedAt: { gte: weekAgo } },
     select: { slug: true },
@@ -90,7 +90,11 @@ export async function GET(request: NextRequest) {
     top8.length ? 'Топ запросов (показы/клики):' : 'Показов по запросам пока нет.',
     ...top8.map((q) => `· ${q.shows}/${q.clicks} — ${q.query.slice(0, 60)}`),
     ...(topicIdeas.length
-      ? ['', '💡 Показывают, но не кликают — темы для статей/глоссария:', ...topicIdeas.map((q) => `· ${q.query.slice(0, 60)} (${q.shows} показов)`)]
+      ? [
+          '',
+          '💡 Показывают, но не кликают — темы для статей/глоссария:',
+          ...topicIdeas.map((q) => `· ${q.query.slice(0, 60)} (${q.shows} показов)`),
+        ]
       : []),
     ...(newQueries.length && prevQueries.length
       ? ['', '🆕 Новые запросы за неделю:', ...newQueries.map((q) => `· ${q.slice(0, 60)}`)]

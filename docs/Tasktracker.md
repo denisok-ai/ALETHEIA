@@ -114,7 +114,7 @@
 | Задача | Приоритет | Статус | Описание |
 |--------|-----------|--------|----------|
 | Подготовка к релизу (CHANGELOG, чек-лист, predeploy) | Высокий | Завершена | CHANGELOG дополнен; Deploy.md — чек-лист, проверка после деплоя; npm run predeploy (lint+build) |
-| Деплой на прод | Критический | Завершена | Прод avaterra.pro на VPS 95.181.224.70 (`/opt/ALETHEIA`, systemd `aletheia` за nginx) работает с 06.2026; smoke и `/api/health` стабильны. Инфраструктура выката развита в этапе 19. См. [Production-Server.md](Production-Server.md) |
+| Деплой на прод | Критический | Завершена | Прод avaterra-school.ru на VPS 95.181.224.70 (`/opt/ALETHEIA`, systemd `aletheia` за nginx) работает с 06.2026; smoke и `/api/health` стабильны. Инфраструктура выката развита в этапе 19. См. [Production-Server.md](Production-Server.md) |
 | Документация для поддержки | Низкий | Завершена | docs/Support.md, docs/Local-Prisma.md |
 
 ---
@@ -281,7 +281,7 @@
 | Telegram: миграция webhook → long-polling | Критический | Завершена | `lib/telegram-long-poll.ts`, `aletheia-telegram-poll.service`, deleteWebhook; причина — `Connection timed out` inbound webhook из РФ; offset `TELEGRAM_POLL_STATE_DIR`; Diary 2026-06-15 |
 | Telegram Phase 1 UX (/about, FAQ, latency) | Высокий | Завершена | FAQ из DenisBot1 knowledge base; `/about` + кнопка «О школе»; кэш admin-check 30 с; `TELEGRAM_API_TIMEOUT_MS`; Diary 2026-06-15 |
 | Деплой: systemd-only, rsync lib/app, poll worker | Высокий | Завершена | `deploy-rsync-from-local.sh`: build до stop, rsync `lib/`/`app/`, `pm2 delete aletheia`, restart poll worker; Production-Server.md §7 |
-| SSL Let's Encrypt (сайт + mail) | Средний | Завершена | `avaterra.pro`/`www` и `mail.avaterra.pro` продлены **2026-06-15**, истекают **2026-09-13**; nginx reload; `/api/health` 200; Diary 2026-06-15 |
+| SSL Let's Encrypt (сайт + mail) | Средний | Завершена | `avaterra-school.ru`/`www` и `mail.avaterra-school.ru` продлены **2026-06-15**, истекают **2026-09-13**; nginx reload; `/api/health` 200; Diary 2026-06-15 |
 | Деплой 3.5.5 + рестарт aletheia-jobs | Высокий | Завершена | Коммит 48 файлов, rsync deploy, бэкап БД, fix deploy script (jobs restart), content integrity OK (7 ContentItem сохранены) |
 
 ---

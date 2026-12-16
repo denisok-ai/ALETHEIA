@@ -13,7 +13,7 @@ import { currentAcqRef } from '@/lib/social/current-ref';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/faq`;
   return {
     ...buildPublicPageMetadata({
@@ -28,16 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FaqPage() {
   const settings = await getSystemSettings();
   const acqRef = await currentAcqRef();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/faq`;
   const faqJsonLd = buildLandingFaqPageJsonLd();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }} />
       <JsonLdBreadcrumbList
         items={[
           { name: 'Главная', url: `${base}/` },
@@ -46,11 +43,10 @@ export default async function FaqPage() {
       />
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Вопросы и ответы' }]} />
-        <h1 className="font-heading text-3xl font-semibold text-[var(--text)] sm:text-4xl">
-          Вопросы и ответы
-        </h1>
+        <h1 className="font-heading text-3xl font-semibold text-[var(--text)] sm:text-4xl">Вопросы и ответы</h1>
         <p className="mt-4 text-[var(--text-muted)] leading-relaxed">
-          Ответы о практиках и форматах, а также о курсе мышечного тестирования. Первые пять вопросов совпадают с блоком на{' '}
+          Ответы о практиках и форматах, а также о курсе мышечного тестирования. Первые пять вопросов совпадают с блоком
+          на{' '}
           <Link href="/#faq" className="font-medium text-plum underline-offset-2 hover:underline">
             главной странице
           </Link>
@@ -94,8 +90,7 @@ export default async function FaqPage() {
           <Link href="/contacts" className="font-medium text-plum hover:underline">
             Напишите нам
           </Link>
-          ,{' '}
-          {/* Бот отвечает на частые вопросы сам и заводит обращение в CRM. */}
+          , {/* Бот отвечает на частые вопросы сам и заводит обращение в CRM. */}
           <a
             href={botDeepLink('faq', { ref: acqRef })}
             target="_blank"

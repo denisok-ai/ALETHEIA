@@ -6,7 +6,7 @@
 
 | Что делает человек | Что происходит |
 |---|---|
-| Нажимает «Открыть в MAX» после заявки на сайте: `https://max.ru/id9717194959_1_bot?start=avaterra_s-site-waitlist_l-<лид>-<подпись>` | Oprosly снимает `avaterra_` и пересылает `bot_started` на `https://avaterra.pro/api/max/webhook`; бот школы привязывает диалог к заявке и ведёт воронку |
+| Нажимает «Открыть в MAX» после заявки на сайте: `https://max.ru/id9717194959_1_bot?start=avaterra_s-site-waitlist_l-<лид>-<подпись>` | Oprosly снимает `avaterra_` и пересылает `bot_started` на `https://avaterra-school.ru/api/max/webhook`; бот школы привязывает диалог к заявке и ведёт воронку |
 | Пишет текст | Пока человек не выбрал другой сервис в `/menu` — текст приходит школе: FAQ → AI → оффер со ссылкой на оплату |
 | Нажимает кнопку школы (`avaterra:funnel:…`) | Приходит школе, даже если человек успел переключиться |
 | `/avaterra` или «Аватэрра» в `/menu` | Школа получает «открытие бота» и здоровается заново |
@@ -22,11 +22,11 @@
    Берётся строка `MAX_BOT_TOKEN=` (по `ОБЩИЙ_БОТ_MAX.md` это токен общего бота). Секрет маршрута сохраняется в `~/.secrets/avaterra-max-route.secret`. Кнопка на сайте пока выключена.
 2. **Oprosly — маршрут** (сервер Oprosly, `.env` API; дописать к прежнему значению `MAX_ROUTES` через запятую, прежние маршруты не трогать):
    ```bash
-   MAX_ROUTES=<прежние>,avaterra=https://avaterra.pro/api/max/webhook
+   MAX_ROUTES=<прежние>,avaterra=https://avaterra-school.ru/api/max/webhook
    MAX_ROUTE_LABEL_AVATERRA=Школа «Аватэрра»
    MAX_ROUTE_SECRET_AVATERRA=<содержимое ~/.secrets/avaterra-max-route.secret>
    ```
-   Перезапустить API Oprosly. Проверка: `curl -s -o /dev/null -w '%{http_code}' -X POST https://avaterra.pro/api/max/webhook -H 'x-max-bot-api-secret: wrong' -d '{}'` → `401`.
+   Перезапустить API Oprosly. Проверка: `curl -s -o /dev/null -w '%{http_code}' -X POST https://avaterra-school.ru/api/max/webhook -H 'x-max-bot-api-secret: wrong' -d '{}'` → `401`.
 3. **Проверка в MAX**: открыть `https://max.ru/id9717194959_1_bot?start=avaterra` → приветствие школы с тремя кнопками; `/menu` → среди сервисов «Школа «Аватэрра»».
 4. **Кнопка на сайте**:
    ```bash

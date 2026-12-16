@@ -28,7 +28,7 @@ export function JsonLdOrganization({
     legalName: SELLER_LEGAL_NAME,
     taxID: SELLER_INN,
     // Кириллические написания из реальных запросов Вебмастера («аватера курсы», «аватерра прайс»)
-    alternateName: ['АВАТЕРРА', 'Аватэрра', 'Аватерра', 'Аватера', 'AVATERRA', 'avaterra.pro'],
+    alternateName: ['АВАТЕРРА', 'Аватэрра', 'Аватерра', 'Аватера', 'AVATERRA', 'avaterra-school.ru'],
     url,
     logo: `${url}${BRAND_LOGO_URL}`,
     description:
@@ -75,10 +75,5 @@ export function JsonLdOrganization({
       : {}),
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: jsonLdString(data) }}
-    />
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />;
 }

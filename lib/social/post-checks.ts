@@ -9,7 +9,7 @@
  *    дисклеймер по триггерам, окно длины по типу поста, CTA по default_cta типа, латиница;
  *  - не берём из evaluateText: checkProhibited (уже в buildCaption), checkUrls, checkNoFaqAcronym,
  *    checkNoCalibration, checkNoMethodWord, checkLatinBrand (их даёт scanPublishBlockers; для постов
- *    эти проверки одинаковы, все продуктовые ссылки в avaterra.yaml ведут на avaterra.pro).
+ *    эти проверки одинаковы, все продуктовые ссылки в avaterra.yaml ведут на avaterra-school.ru).
  *
  * Важно: buildCaption нормализует лексику («калибровка» → «замер через баланс тела», «AVATERRA» →
  * «Аватэрра»), поэтому стоп-слова ищем в исходном тексте title+body, а не в подписи.
@@ -115,7 +115,9 @@ export function checkQueuedPost(input: QueuedPostInput): QueuedPostChecks {
         break;
       case 'missing_cta':
         if (postType && typeHasCta) {
-          warnings.push(`тип «${postType}» ждёт CTA (default_cta: ${template?.default_cta}), а в тексте нет ссылки или призыва`);
+          warnings.push(
+            `тип «${postType}» ждёт CTA (default_cta: ${template?.default_cta}), а в тексте нет ссылки или призыва`
+          );
         }
         break;
       default:

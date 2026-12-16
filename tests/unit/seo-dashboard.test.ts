@@ -26,8 +26,8 @@ const r = (
   key: string,
   measure: SeoMeasure,
   value: number,
-  source: SeoSource = 'gsc',
-): SeoMetricRow => ({ host: 'avaterra.pro', source, date, dimension, key, measure, value });
+  source: SeoSource = 'gsc'
+): SeoMetricRow => ({ host: 'avaterra-school.ru', source, date, dimension, key, measure, value });
 
 /** «Сегодня» 15.10.2026 13:00 МСК: GSC — до 13.10, Метрика — до 14.10. */
 const NOW = new Date('2026-10-15T10:00:00Z');
@@ -60,8 +60,8 @@ describe('deltaPct и форматирование', () => {
 
 describe('relativeUrl', () => {
   it('убирает протокол и хост', () => {
-    expect(relativeUrl('https://avaterra.pro/kurs/')).toBe('/kurs/');
-    expect(relativeUrl('https://avaterra.pro')).toBe('/');
+    expect(relativeUrl('https://avaterra-school.ru/kurs/')).toBe('/kurs/');
+    expect(relativeUrl('https://avaterra-school.ru')).toBe('/');
     expect(relativeUrl('/blog/x')).toBe('/blog/x');
   });
 });
@@ -146,9 +146,9 @@ describe('таблицы', () => {
 
   it('страницы: относительный URL', () => {
     const pages = [
-      r('2026-10-01', 'page', 'https://avaterra.pro/kurs/', 'impressions', 50),
-      r('2026-10-01', 'page', 'https://avaterra.pro/kurs/', 'clicks', 2),
-      r('2026-10-01', 'page', 'https://avaterra.pro/kurs/', 'position', 3),
+      r('2026-10-01', 'page', 'https://avaterra-school.ru/kurs/', 'impressions', 50),
+      r('2026-10-01', 'page', 'https://avaterra-school.ru/kurs/', 'clicks', 2),
+      r('2026-10-01', 'page', 'https://avaterra-school.ru/kurs/', 'position', 3),
     ];
     const rows = buildPageRows(pages, 20);
     expect(rows).toEqual([{ url: '/kurs/', impressions: 50, clicks: 2, position: 3 }]);
@@ -168,13 +168,13 @@ describe('таблицы', () => {
 
   it('показы без кликов: страницы с кликами за любую неделю исключаются', () => {
     const pages = [
-      r('2026-10-10', 'page', 'https://avaterra.pro/a/', 'impressions', 40),
-      r('2026-10-10', 'page', 'https://avaterra.pro/a/', 'clicks', 0),
-      r('2026-10-10', 'page', 'https://avaterra.pro/b/', 'impressions', 40),
-      r('2026-10-10', 'page', 'https://avaterra.pro/b/', 'clicks', 0),
+      r('2026-10-10', 'page', 'https://avaterra-school.ru/a/', 'impressions', 40),
+      r('2026-10-10', 'page', 'https://avaterra-school.ru/a/', 'clicks', 0),
+      r('2026-10-10', 'page', 'https://avaterra-school.ru/b/', 'impressions', 40),
+      r('2026-10-10', 'page', 'https://avaterra-school.ru/b/', 'clicks', 0),
       // /b/ кликали на прошлой неделе — трогать нельзя.
-      r('2026-10-02', 'page', 'https://avaterra.pro/b/', 'clicks', 1),
-      r('2026-10-10', 'page', 'https://avaterra.pro/c/', 'impressions', 5),
+      r('2026-10-02', 'page', 'https://avaterra-school.ru/b/', 'clicks', 1),
+      r('2026-10-10', 'page', 'https://avaterra-school.ru/c/', 'impressions', 5),
     ];
     expect(buildCtrOutlierRows(pages, W, 20, 20)).toEqual([{ url: '/a/', impressions: 40 }]);
   });
@@ -210,7 +210,7 @@ describe('статус синков', () => {
         metrika: run({ source: 'metrika', state: 'error', rows: 0, message: 'таймаут' }),
         webmaster: run({ source: 'webmaster', state: 'not_configured', rows: 0 }),
       },
-      true,
+      true
     );
     expect(rows[0]).toMatchObject({ stateLabel: 'ок', tone: 'ok', rows: 42, range: '2026-10-08 … 2026-10-13' });
     expect(rows[1]).toMatchObject({ stateLabel: 'ошибка', tone: 'warn', message: 'таймаут' });

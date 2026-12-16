@@ -43,7 +43,7 @@ git push origin v3.0.0
 
 ### Проверка после выката на прод (smoke)
 
-Выполнить на **боевом домене** (например https://avaterra.pro) после `deploy-pull` / systemd restart / первого деплоя Vercel:
+Выполнить на **боевом домене** (например https://avaterra-school.ru) после `deploy-pull` / systemd restart / первого деплоя Vercel:
 
 1. **API:** `GET /api/health` — `200`, в теле `ok: true`, `database: "ok"`; при необходимости сверить `version` / `commit` с ожидаемой сборкой. Если `503` — проверить `DATABASE_URL`, права на файл SQLite, миграции Prisma.
 2. **Публичный сайт:** главная, `/about`, `/faq`, `/contacts`, `/blog`, страница курса `/course/navyki-myshechnogo-testirovaniya` (старый `/courses` редиректит на неё) — без 5xx; кастомная **404** на несуществующем пути.
@@ -60,7 +60,7 @@ git push origin v3.0.0
 
 Локально используется SQLite (`file:./dev.db`).
 
-**Продуктивный VPS (avaterra.pro):** фактический режим задаётся **`DATABASE_URL`** в `.env` процесса приложения. SQLite на одном сервере (`file:./dev.db` → файл в `prisma/` по правилам Prisma) может быть **текущим рабочим** вариантом; не считать его ошибкой, пока не запланирована миграция. Проверка и единый источник правды по каталогу и БД: [Production-Server.md](Production-Server.md), скрипт [`scripts/prod-diagnostics.sh`](../scripts/prod-diagnostics.sh).
+**Продуктивный VPS (avaterra-school.ru):** фактический режим задаётся **`DATABASE_URL`** в `.env` процесса приложения. SQLite на одном сервере (`file:./dev.db` → файл в `prisma/` по правилам Prisma) может быть **текущим рабочим** вариантом; не считать его ошибкой, пока не запланирована миграция. Проверка и единый источник правды по каталогу и БД: [Production-Server.md](Production-Server.md), скрипт [`scripts/prod-diagnostics.sh`](../scripts/prod-diagnostics.sh).
 
 **Целевой вариант для масштабирования** (несколько инстансов, отказоустойчивость) — PostgreSQL:
 
@@ -111,7 +111,7 @@ git push origin v3.0.0
 
 ### Свой домен на Vercel (позже)
 
-В проекте Vercel: **Settings → Domains** → добавь домен (например `avaterra.pro`). Vercel подскажет, какие DNS-записи создать у регистратора.
+В проекте Vercel: **Settings → Domains** → добавь домен (например `avaterra-school.ru`). Vercel подскажет, какие DNS-записи создать у регистратора.
 
 ### Обновление сайта
 
@@ -272,7 +272,7 @@ sudo ufw enable
 http://95.181.224.70
 ```
 
-Сейчас основной вход — с доменом: https://avaterra.pro.
+Сейчас основной вход — с доменом: https://avaterra-school.ru.
 
 ---
 
@@ -298,7 +298,7 @@ http://avaterra.95.181.224.70.sslip.io
 ## Проверка (тест)
 
 1. На сервере: `curl -I http://127.0.0.1` — должен вернуться ответ с `200 OK` или `304`.
-2. С вашего компьютера или телефона откройте в браузере: `http://95.181.224.70` или https://avaterra.pro.
+2. С вашего компьютера или телефона откройте в браузере: `http://95.181.224.70` или https://avaterra-school.ru.
 3. Должна открыться главная страница AVATERRA; проверьте разделы и картинки.
 
 ---
@@ -319,7 +319,7 @@ http://avaterra.95.181.224.70.sslip.io
 - [ ] Установлен Nginx (и при необходимости PM2 для Next.js), конфиг с `root` или proxy.
 - [ ] Конфиг включён в `sites-enabled`, `nginx -t`, `systemctl reload nginx`.
 - [ ] Порт 80 открыт в ufw.
-- [ ] Сайт открывается по https://avaterra.pro или `http://95.181.224.70`.
+- [ ] Сайт открывается по https://avaterra-school.ru или `http://95.181.224.70`.
 
 ---
 
@@ -368,7 +368,7 @@ sudo systemctl restart aletheia.service
 
 В папке `scripts/` есть скрипты для автоматизации обновления на сервере.
 
-**Продуктивный VPS:** `95.181.224.70`, каталог **`/opt/ALETHEIA`**, домен https://avaterra.pro. Подробные команды — в [Production-Server.md](Production-Server.md).
+**Продуктивный VPS:** `95.181.224.70`, каталог **`/opt/ALETHEIA`**, домен https://avaterra-school.ru. Подробные команды — в [Production-Server.md](Production-Server.md).
 
 ### Выгрузка с гита (pull + build + restart)
 

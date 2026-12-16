@@ -22,7 +22,7 @@ export const REF_PREFIX_TO_NETWORK: Readonly<Record<string, string>> = {
 
 /** Код сети → префикс метки (обратная таблица). */
 export const NETWORK_TO_REF_PREFIX: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.entries(REF_PREFIX_TO_NETWORK).map(([prefix, network]) => [network, prefix]),
+  Object.entries(REF_PREFIX_TO_NETWORK).map(([prefix, network]) => [network, prefix])
 );
 
 export function isValidRefCode(value: unknown): value is string {
@@ -41,10 +41,7 @@ export const REF_COOKIE_NAME = 'av_ref';
  * Правило первого касания: уже сохранённая валидная метка не перезаписывается.
  * Возвращает значение, которое нужно записать, или null, если менять нечего.
  */
-export function firstTouchRef(
-  current: string | null | undefined,
-  incoming: string | null | undefined,
-): string | null {
+export function firstTouchRef(current: string | null | undefined, incoming: string | null | undefined): string | null {
   return refFromValue(current) ?? refFromValue(incoming);
 }
 
@@ -68,8 +65,8 @@ export function refCodeFor(networkCode: string, itemNumber: number): string {
 }
 
 /**
- * Ссылка с меткой: trackedUrl('https://avaterra.pro/lufs?utm=x#faq', 'tg-01')
- * → 'https://avaterra.pro/lufs?utm=x&ref=tg-01#faq'.
+ * Ссылка с меткой: trackedUrl('https://avaterra-school.ru/lufs?utm=x#faq', 'tg-01')
+ * → 'https://avaterra-school.ru/lufs?utm=x&ref=tg-01#faq'.
  *
  * Query не переписываем через URLSearchParams: он перекодирует чужие параметры.
  * Старый ref в query заменяется, якорь (#…) остаётся последним.
@@ -93,9 +90,7 @@ export function trackedUrl(url: string, refCode: string): string {
   const base = queryAt >= 0 ? beforeHash.slice(0, queryAt) : beforeHash;
   const query = queryAt >= 0 ? beforeHash.slice(queryAt + 1) : '';
 
-  const params = query
-    .split('&')
-    .filter((part) => part !== '' && part.split('=')[0] !== 'ref');
+  const params = query.split('&').filter((part) => part !== '' && part.split('=')[0] !== 'ref');
   params.push(`ref=${refCode}`);
   return `${base}?${params.join('&')}${hash}`;
 }

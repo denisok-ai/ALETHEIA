@@ -53,7 +53,9 @@ describe('getGoogleAccessToken', () => {
   });
 
   it('invalid_grant → error с понятным текстом про refresh-токен', async () => {
-    fetchMock.mockResolvedValueOnce(json({ error: 'invalid_grant', error_description: 'Token has been expired or revoked.' }, 400));
+    fetchMock.mockResolvedValueOnce(
+      json({ error: 'invalid_grant', error_description: 'Token has been expired or revoked.' }, 400)
+    );
     const r = await getGoogleAccessToken();
     expect(r.token).toBeNull();
     expect(r.status.state).toBe('error');
@@ -94,11 +96,21 @@ describe('fetchGscDaily', () => {
       }
       if (dims.length === 3) {
         return json({
-          rows: [{ keys: ['2026-10-09', 'кинезиология', 'https://avaterra.pro/glossary/kinezilogiya'], clicks: 1, impressions: 5, ctr: 0.2, position: 7 }],
+          rows: [
+            {
+              keys: ['2026-10-09', 'кинезиология', 'https://avaterra-school.ru/glossary/kinezilogiya'],
+              clicks: 1,
+              impressions: 5,
+              ctr: 0.2,
+              position: 7,
+            },
+          ],
         });
       }
       if (dims[1] === 'query') {
-        return json({ rows: [{ keys: ['2026-10-09', 'кинезиология'], clicks: 1, impressions: 5, ctr: 0.2, position: 7 }] });
+        return json({
+          rows: [{ keys: ['2026-10-09', 'кинезиология'], clicks: 1, impressions: 5, ctr: 0.2, position: 7 }],
+        });
       }
       return json({});
     });
@@ -110,10 +122,42 @@ describe('fetchGscDaily', () => {
 
     const total = r.rows.filter((x) => x.dimension === 'total');
     expect(total).toEqual([
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'total', key: '', measure: 'clicks', value: 3 },
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'total', key: '', measure: 'impressions', value: 40 },
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'total', key: '', measure: 'ctr', value: 0.075 },
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'total', key: '', measure: 'position', value: 12.5 },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'total',
+        key: '',
+        measure: 'clicks',
+        value: 3,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'total',
+        key: '',
+        measure: 'impressions',
+        value: 40,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'total',
+        key: '',
+        measure: 'ctr',
+        value: 0.075,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'total',
+        key: '',
+        measure: 'position',
+        value: 12.5,
+      },
     ]);
 
     const query = r.rows.filter((x) => x.dimension === 'query');
@@ -130,7 +174,13 @@ describe('fetchGscDaily', () => {
       if (dims.length === 3) {
         return json({
           rows: [
-            { keys: ['2026-10-09', 'на автопилоте это', 'https://avaterra.pro/glossary/avtopilot'], clicks: 0, impressions: 15, ctr: 0, position: 6.3 },
+            {
+              keys: ['2026-10-09', 'на автопилоте это', 'https://avaterra-school.ru/glossary/avtopilot'],
+              clicks: 0,
+              impressions: 15,
+              ctr: 0,
+              position: 6.3,
+            },
             // Строка без страницы — не нужна для связки, пропускаем.
             { keys: ['2026-10-09', 'без страницы'], clicks: 0, impressions: 2, ctr: 0, position: 9 },
           ],
@@ -143,10 +193,42 @@ describe('fetchGscDaily', () => {
     expect(dimsSeen).toContainEqual(['date', 'query', 'page']);
     const qp = r.rows.filter((x) => x.dimension === 'query_page');
     expect(qp).toEqual([
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'query_page', key: 'на автопилоте это\thttps://avaterra.pro/glossary/avtopilot', measure: 'clicks', value: 0 },
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'query_page', key: 'на автопилоте это\thttps://avaterra.pro/glossary/avtopilot', measure: 'impressions', value: 15 },
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'query_page', key: 'на автопилоте это\thttps://avaterra.pro/glossary/avtopilot', measure: 'ctr', value: 0 },
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-09', dimension: 'query_page', key: 'на автопилоте это\thttps://avaterra.pro/glossary/avtopilot', measure: 'position', value: 6.3 },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'query_page',
+        key: 'на автопилоте это\thttps://avaterra-school.ru/glossary/avtopilot',
+        measure: 'clicks',
+        value: 0,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'query_page',
+        key: 'на автопилоте это\thttps://avaterra-school.ru/glossary/avtopilot',
+        measure: 'impressions',
+        value: 15,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'query_page',
+        key: 'на автопилоте это\thttps://avaterra-school.ru/glossary/avtopilot',
+        measure: 'ctr',
+        value: 0,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-09',
+        dimension: 'query_page',
+        key: 'на автопилоте это\thttps://avaterra-school.ru/glossary/avtopilot',
+        measure: 'position',
+        value: 6.3,
+      },
     ]);
   });
 
@@ -157,9 +239,13 @@ describe('fetchGscDaily', () => {
       const body = bodyOf(init);
       if ((body.dimensions as string[]).length !== 1) return json({});
       seen.push(body.startRow as number);
-      const page = (body.startRow as number) === 0
-        ? [{ keys: ['2026-10-01'], clicks: 1 }, { keys: ['2026-10-02'], clicks: 2 }]
-        : [{ keys: ['2026-10-03'], clicks: 3 }];
+      const page =
+        (body.startRow as number) === 0
+          ? [
+              { keys: ['2026-10-01'], clicks: 1 },
+              { keys: ['2026-10-02'], clicks: 2 },
+            ]
+          : [{ keys: ['2026-10-03'], clicks: 3 }];
       return json({ rows: page });
     });
 
@@ -218,13 +304,27 @@ describe('sitemaps', () => {
     fetchMock.mockImplementation(async (url: string) => {
       if (isTokenCall(url)) return tokenOk();
       return json({
-        sitemap: [{ path: 'https://avaterra.pro/sitemap.xml', lastSubmitted: '2026-10-01T00:00:00Z', isPending: false, errors: '0', warnings: '2' }],
+        sitemap: [
+          {
+            path: 'https://avaterra-school.ru/sitemap.xml',
+            lastSubmitted: '2026-10-01T00:00:00Z',
+            isPending: false,
+            errors: '0',
+            warnings: '2',
+          },
+        ],
       });
     });
     const r = await listSitemaps();
     expect(r.status.state).toBe('ok');
     expect(r.sitemaps).toEqual([
-      { path: 'https://avaterra.pro/sitemap.xml', lastSubmitted: '2026-10-01T00:00:00Z', isPending: false, errors: 0, warnings: 2 },
+      {
+        path: 'https://avaterra-school.ru/sitemap.xml',
+        lastSubmitted: '2026-10-01T00:00:00Z',
+        isPending: false,
+        errors: 0,
+        warnings: 2,
+      },
     ]);
   });
 
@@ -235,15 +335,15 @@ describe('sitemaps', () => {
       call = { url, method: init?.method };
       return new Response(null, { status: 204 });
     });
-    const r = await submitSitemap('https://avaterra.pro/sitemap.xml');
+    const r = await submitSitemap('https://avaterra-school.ru/sitemap.xml');
     expect(r.status.state).toBe('ok');
     expect(call?.method).toBe('PUT');
-    expect(call?.url).toContain(`/sitemaps/${encodeURIComponent('https://avaterra.pro/sitemap.xml')}`);
+    expect(call?.url).toContain(`/sitemaps/${encodeURIComponent('https://avaterra-school.ru/sitemap.xml')}`);
   });
 
   it('submitSitemap при 429 → error про квоту', async () => {
     fetchMock.mockImplementation(async (url: string) => (isTokenCall(url) ? tokenOk() : json({}, 429)));
-    const r = await submitSitemap('https://avaterra.pro/sitemap.xml');
+    const r = await submitSitemap('https://avaterra-school.ru/sitemap.xml');
     expect(r.status.state).toBe('error');
     if (r.status.state === 'error') expect(r.status.reason).toContain('квота');
   });

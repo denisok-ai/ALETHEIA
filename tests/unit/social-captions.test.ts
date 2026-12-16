@@ -12,7 +12,7 @@ import {
   titleProblems,
 } from '@/lib/social/captions';
 
-const URL_BASE = 'https://avaterra.pro/blog/why-is-my-suno-song-so-quiet';
+const URL_BASE = 'https://avaterra-school.ru/blog/why-is-my-suno-song-so-quiet';
 
 describe('титулы: частица «не» (правило Татьяны)', () => {
   it('ловит «не» отдельным словом в любом регистре', () => {
@@ -74,7 +74,7 @@ describe('buildCaption', () => {
     });
     expect(r.link).toBe(`${URL_BASE}?ref=tg-01`);
     expect(r.caption).toBe(
-      `Почему тихая песня\n\nКороткий текст про громкость.\n\n${URL_BASE}?ref=tg-01\n#suno #музыка`,
+      `Почему тихая песня\n\nКороткий текст про громкость.\n\n${URL_BASE}?ref=tg-01\n#suno #музыка`
     );
     expect(r.warnings).toEqual([]);
   });
@@ -128,7 +128,7 @@ describe('buildCaption', () => {
 });
 
 describe('buildPlainCaption: плоская подпись готового поста', () => {
-  const COURSE = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
+  const COURSE = 'https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya';
 
   it('VK: текст, ссылка с ?ref=vk-01, не больше трёх хештегов, без HTML', () => {
     const r = buildPlainCaption({
@@ -141,7 +141,7 @@ describe('buildPlainCaption: плоская подпись готового по
     });
     expect(r.link).toBe(`${COURSE}?ref=vk-01`);
     expect(r.caption).toBe(
-      `Тело знает всё\n\nКороткая заметка для стены.\n\n${COURSE}?ref=vk-01\n#мышечноетестирование #кинезиология #аватэрра`,
+      `Тело знает всё\n\nКороткая заметка для стены.\n\n${COURSE}?ref=vk-01\n#мышечноетестирование #кинезиология #аватэрра`
     );
     expect(r.caption).not.toMatch(/<|>|&lt;|&amp;/);
     expect(r.warnings).toEqual([]);
@@ -191,7 +191,6 @@ describe('buildPlainCaption: плоская подпись готового по
 });
 
 describe('buildCaption: проверки и предупреждения', () => {
-
   it('некорректная метка: предупреждение и ссылка без ?ref=, без исключения', () => {
     const r = buildCaption({
       networkCode: 'telegram',

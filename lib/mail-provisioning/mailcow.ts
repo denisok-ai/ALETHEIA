@@ -17,7 +17,7 @@ export type MailcowApiResult =
   | { ok: true; raw: unknown; summary?: string }
   | { ok: false; error: string; httpStatus?: number; raw?: unknown };
 
-/** Квота по умолчанию для ящиков @avaterra.pro (MiB, как в Mailcow UI / domain.defquota). */
+/** Квота по умолчанию для ящиков @avaterra-school.ru (MiB, как в Mailcow UI / domain.defquota). */
 export const MAILBOX_DEFAULT_QUOTA_MIB = '3072';
 
 /**
@@ -103,8 +103,7 @@ export async function mailcowAddMailbox(input: MailcowAddMailboxInput): Promise<
   if (!base || !key) {
     return {
       ok: false,
-      error:
-        'Не заданы MAILCOW_API_URL или MAILCOW_API_KEY в окружении процесса Next.js (см. docs/Mail-Server.md).',
+      error: 'Не заданы MAILCOW_API_URL или MAILCOW_API_KEY в окружении процесса Next.js (см. docs/Mail-Server.md).',
     };
   }
 
@@ -218,8 +217,7 @@ export async function mailcowApplyMailboxDefaults(
   if (!base || !key) {
     return {
       ok: false,
-      error:
-        'Не заданы MAILCOW_API_URL или MAILCOW_API_KEY в окружении процесса Next.js (см. docs/Mail-Server.md).',
+      error: 'Не заданы MAILCOW_API_URL или MAILCOW_API_KEY в окружении процесса Next.js (см. docs/Mail-Server.md).',
     };
   }
 
@@ -281,9 +279,6 @@ export async function mailcowApplyMailboxDefaults(
  * Меняет пароль ящика в Mailcow (тот же формат, что и при создании).
  * Эндпоинт: POST /api/v1/edit/mailbox
  */
-export async function mailcowEditMailboxPassword(
-  fullEmail: string,
-  password: string
-): Promise<MailcowApiResult> {
+export async function mailcowEditMailboxPassword(fullEmail: string, password: string): Promise<MailcowApiResult> {
   return mailcowApplyMailboxDefaults(fullEmail, { password });
 }

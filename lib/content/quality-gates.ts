@@ -29,12 +29,12 @@ const DEFAULT_WHITELIST = new Set(['CTA', 'Telegram', 'VIP', 'URL', 'DM']);
 
 const CTA_HINT_PATTERNS = [
   /https?:\/\//i,
-  /avaterra\.pro/i,
+  /avaterra(?:-school\.ru|\.pro)/i,
   /(?<![\p{L}\p{N}])курс[аеуы]?(?![\p{L}\p{N}])/iu,
   /(?<![\p{L}\p{N}])(?:сохраните|поделитесь|напишите|задайте)(?![\p{L}\p{N}])/iu,
   /(?<![\p{L}\p{N}])подробнее(?![\p{L}\p{N}])/iu,
   /(?<![\p{L}\p{N}])(?:программ[ау]|каталог)(?![\p{L}\p{N}])/iu,
-  /support@avaterra\.pro/i,
+  /support@avaterra(?:-school\.ru|\.pro)/i,
 ];
 
 const FAQ_ACRONYM = /\bFAQ\b/;
@@ -126,7 +126,7 @@ function checkNoMethodWord(text: string): QualityIssue | null {
 }
 
 function checkLatinBrand(text: string): QualityIssue | null {
-  const stripped = text.replace(URL_PATTERN, ' ').replace(/\bavaterra\.pro\b\S*/gi, ' ');
+  const stripped = text.replace(URL_PATTERN, ' ').replace(/\bavaterra(?:-school\.ru|\.pro)\b\S*/gi, ' ');
   if (!LATIN_BRAND.test(stripped)) return null;
   return { code: 'latin_brand', message: 'Avaterra латиницей', suggestion: 'замени на «Аватэрра»' };
 }
@@ -136,12 +136,55 @@ function checkLatinBrand(text: string): QualityIssue | null {
  * «ше», «шинство» в списке нет: поэтому «больше» и «большинство» не срабатывают на триггер «боль».
  */
 const RU_TRIGGER_ENDINGS = [
-  '', 'а', 'я', 'у', 'ю', 'ь', 'и', 'ы', 'о', 'е',
-  'ой', 'ей', 'ью', 'ам', 'ям', 'ах', 'ях', 'ом', 'ем', 'ою', 'ею',
-  'ия', 'ии', 'ию', 'ией', 'ика', 'ики', 'ике', 'ику',
-  'ов', 'ев', 'ий', 'ая', 'ое', 'ые', 'ых', 'ым', 'ую',
-  'ной', 'ная', 'ную', 'ные', 'ным', 'ных', 'но',
-  'ами', 'ями', 'ими', 'ыми',
+  '',
+  'а',
+  'я',
+  'у',
+  'ю',
+  'ь',
+  'и',
+  'ы',
+  'о',
+  'е',
+  'ой',
+  'ей',
+  'ью',
+  'ам',
+  'ям',
+  'ах',
+  'ях',
+  'ом',
+  'ем',
+  'ою',
+  'ею',
+  'ия',
+  'ии',
+  'ию',
+  'ией',
+  'ика',
+  'ики',
+  'ике',
+  'ику',
+  'ов',
+  'ев',
+  'ий',
+  'ая',
+  'ое',
+  'ые',
+  'ых',
+  'ым',
+  'ую',
+  'ной',
+  'ная',
+  'ную',
+  'ные',
+  'ным',
+  'ных',
+  'но',
+  'ами',
+  'ями',
+  'ими',
+  'ыми',
 ];
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -188,7 +231,10 @@ function checkDisclaimer(text: string, topic: string, brand: BrandNorm): Quality
 }
 
 function stripScheme(value: string): string {
-  let cleaned = value.trim().replace(/[.,;:!?)]+$/, '').toLowerCase();
+  let cleaned = value
+    .trim()
+    .replace(/[.,;:!?)]+$/, '')
+    .toLowerCase();
   for (const p of ['https://', 'http://']) {
     if (cleaned.startsWith(p)) cleaned = cleaned.slice(p.length);
   }
@@ -215,7 +261,7 @@ function allowedUrls(brand: BrandNorm): Set<string> {
 }
 
 /** Домены, разрешённые в постах всегда (свой сайт и свой Telegram). */
-const ALWAYS_ALLOWED_HOSTS = ['avaterra.pro', 't.me'];
+const ALWAYS_ALLOWED_HOSTS = ['avaterra-school.ru', 't.me'];
 
 /** Хосты всех ссылок, встречающихся в тексте (с http(s):// и вида «домен.зона/…»). */
 function extractHosts(text: string): { host: string; raw: string }[] {
@@ -239,15 +285,17 @@ function checkUrls(text: string, brand?: BrandNorm): QualityIssue | null {
   const allowedHosts = new Set(ALWAYS_ALLOWED_HOSTS);
   if (brand) {
     for (const entry of allowedUrls(brand)) {
-      const host = entry.split('/')[0]?.toLowerCase().replace(/^www\./, '');
+      const host = entry
+        .split('/')[0]
+        ?.toLowerCase()
+        .replace(/^www\./, '');
       if (host) allowedHosts.add(host);
     }
   }
   const bad: string[] = [];
   const seen = new Set<string>();
   for (const { host, raw } of extractHosts(text)) {
-    const permitted =
-      allowedHosts.has(host) || Array.from(allowedHosts).some((a) => host.endsWith(`.${a}`));
+    const permitted = allowedHosts.has(host) || Array.from(allowedHosts).some((a) => host.endsWith(`.${a}`));
     if (permitted || seen.has(host)) continue;
     seen.add(host);
     bad.push(raw.slice(0, 60));

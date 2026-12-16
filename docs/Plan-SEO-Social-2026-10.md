@@ -33,11 +33,11 @@
 
 Предусловия (владелец):
 1. Разрешить Claude чтение с сервера Magic Master `91.218.244.146` (правило в настройках Claude Code) — или выполнить перенос самому.
-2. **Добавить avaterra.pro в Search Console того же Google-аккаунта**, лучше доменным ресурсом `sc-domain:avaterra.pro` (урок MM: префиксный ресурс терял 63 % кликов). Это и закрывает давний хвост «доступ к GSC».
-3. Проверить, что у Яндекс-аккаунта MM есть доступ к счётчику 108390990 и к avaterra.pro в Вебмастере (иначе выдать гостевой доступ).
+2. **Добавить avaterra-school.ru в Search Console того же Google-аккаунта**, лучше доменным ресурсом `sc-domain:avaterra-school.ru` (урок MM: префиксный ресурс терял 63 % кликов). Это и закрывает давний хвост «доступ к GSC».
+3. Проверить, что у Яндекс-аккаунта MM есть доступ к счётчику 108390990 и к avaterra-school.ru в Вебмастере (иначе выдать гостевой доступ).
 4. Проверить статус OAuth-приложения Google: в режиме Testing refresh-токен истекает через 7 дней.
 
-**Статус 12.10 (вечер):** в MM (`/opt/magic-master/backend/magic_master.db`, таблица `system_settings`) заданы все ключи: `seo_gsc_client_id/secret/refresh_token`, `seo_metrika_client_id/secret/oauth_token`, `seo_crux_api_key` (+ `seo_ga4_property` — это свойство MM, не наше). Владелец: avaterra.pro уже в GSC этого Google-аккаунта; Яндекс-аккаунт имеет доступ к Метрике и Вебмастеру avaterra. Перенос — `scripts/seo-import-mm-keys.sh` (запускает владелец: Claude-классификатор блокирует операции со значениями ключей): MM → `/opt/ALETHEIA/secrets/seo.env` (бэкап, 600), имена `GOOGLE_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN`, `YANDEX_OAUTH_CLIENT_ID/SECRET/TOKEN`, `CRUX_API_KEY`; значения не печатаются. Группы ВКонтакте у школы нет — создаём вместе с владельцем (13.10).
+**Статус 12.10 (вечер):** в MM (`/opt/magic-master/backend/magic_master.db`, таблица `system_settings`) заданы все ключи: `seo_gsc_client_id/secret/refresh_token`, `seo_metrika_client_id/secret/oauth_token`, `seo_crux_api_key` (+ `seo_ga4_property` — это свойство MM, не наше). Владелец: avaterra-school.ru уже в GSC этого Google-аккаунта; Яндекс-аккаунт имеет доступ к Метрике и Вебмастеру avaterra. Перенос — `scripts/seo-import-mm-keys.sh` (запускает владелец: Claude-классификатор блокирует операции со значениями ключей): MM → `/opt/ALETHEIA/secrets/seo.env` (бэкап, 600), имена `GOOGLE_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN`, `YANDEX_OAUTH_CLIENT_ID/SECRET/TOKEN`, `CRUX_API_KEY`; значения не печатаются. Группы ВКонтакте у школы нет — создаём вместе с владельцем (13.10).
 
 **T0.1 (Haiku):** общий загрузчик `lib/seo/secrets.ts` — читает ключи из `SEO_SECRETS_FILE` (`/opt/ALETHEIA/secrets/seo.env`, как уже делает `yandex-webmaster.ts`), env — запасной путь; `yandex-webmaster.ts` переводится на него (YANDEX_OAUTH_TOKEN как запасной к YANDEX_WEBMASTER_TOKEN). Индикаторы «задан/не задан» в Портал → Настройки (`SettingsEnvIndicators.tsx`). Значения никогда не логируются и не отдаются в API.
 

@@ -1,6 +1,6 @@
 /**
  * Вебхук ЮKassa (HTTP-уведомления payment.succeeded, payment.canceled, refund.succeeded).
- * Адрес для кабинета ЮKassa: https://avaterra.pro/api/payments/yookassa/webhook
+ * Адрес для кабинета ЮKassa: https://avaterra-school.ru/api/payments/yookassa/webhook
  *
  * Подписи у уведомлений нет: состояние платежа перечитывается через API (см. lib/yookassa/webhook.ts).
  * Опционально (yookassa_ip_check=1) отсекаем отправителей вне списка ЮKassa.

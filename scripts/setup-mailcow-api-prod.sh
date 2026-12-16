@@ -5,7 +5,7 @@ set -euo pipefail
 
 ENV_FILE="${ENV_FILE:-/opt/ALETHEIA/.env}"
 MAILCOW_DIR="${MAILCOW_DIR:-/opt/mailcow-dockerized}"
-MAILCOW_API_URL="${MAILCOW_API_URL:-https://mail.avaterra.pro}"
+MAILCOW_API_URL="${MAILCOW_API_URL:-https://mail.avaterra-school.ru}"
 
 append_kv() {
   local key="$1"

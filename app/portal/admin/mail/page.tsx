@@ -27,17 +27,17 @@ export default async function MailCenterPage() {
   return (
     <div className="space-y-6 w-full">
       <PageHeader
-        items={[
-          { href: '/portal/admin/dashboard', label: 'Дашборд' },
-          { label: 'Почта' },
-        ]}
+        items={[{ href: '/portal/admin/dashboard', label: 'Дашборд' }, { label: 'Почта' }]}
         title="Почта"
-        description="Один вход к доставке писем, ящикам @avaterra.pro, входящим IMAP, оперативным письмам и рассылкам."
+        description="Один вход к доставке писем, ящикам @avaterra-school.ru, входящим IMAP, оперативным письмам и рассылкам."
       />
       <Suspense
         fallback={
           <div className="portal-card flex flex-col items-center justify-center gap-3 p-10">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--portal-accent)] border-t-transparent" aria-hidden />
+            <div
+              className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--portal-accent)] border-t-transparent"
+              aria-hidden
+            />
             <p className="text-sm text-[var(--portal-text-muted)]">Загрузка центра почты…</p>
           </div>
         }

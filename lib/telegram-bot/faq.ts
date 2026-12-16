@@ -22,13 +22,13 @@ export type FaqCategory = {
   items: { q: string; a: string }[];
 };
 
-const LINK_BODY = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
-const LINK_FREE = 'https://avaterra.pro/services/kod-tela-start';
-const LINK_FAQ = 'https://avaterra.pro/faq';
-const LINK_HOME = 'https://avaterra.pro';
-const LINK_ABOUT = 'https://avaterra.pro/about';
-const LINK_SERVICES = 'https://avaterra.pro/services';
-const LINK_FIRST_TEST = 'https://avaterra.pro/services/kod-tela-start';
+const LINK_BODY = 'https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya';
+const LINK_FREE = 'https://avaterra-school.ru/services/kod-tela-start';
+const LINK_FAQ = 'https://avaterra-school.ru/faq';
+const LINK_HOME = 'https://avaterra-school.ru';
+const LINK_ABOUT = 'https://avaterra-school.ru/about';
+const LINK_SERVICES = 'https://avaterra-school.ru/services';
+const LINK_FIRST_TEST = 'https://avaterra-school.ru/services/kod-tela-start';
 
 /**
  * Ответы курса МТ из lib/content/course-mt-landing.ts (MT_FAQ) пишутся для
@@ -42,7 +42,7 @@ const MT_FAQ_OVERRIDES: Record<string, string> = {
   'Дают ли сертификат?':
     'Практикум «Тело знает всё» проходится без сертификата: это самостоятельные материалы и практика.',
   'Что если я не успею за 3 месяца?':
-    'Доступ к материалам — 3 месяца. По организационным вопросам напишите в поддержку: support@avaterra.pro.',
+    'Доступ к материалам — 3 месяца. По организационным вопросам напишите в поддержку: support@avaterra-school.ru.',
 };
 const COURSE_MT_FAQ: { q: string; a: string }[] = MT_FAQ.map((item) => ({
   q: item.q,
@@ -93,7 +93,7 @@ const PRODUCTS_FAQ: { q: string; a: string }[] = [
     q: 'Безопасно ли заниматься практикумом самостоятельно?',
     a:
       'Практикум не заменяет врача или психотерапевта. Если в практике с воспоминаниями поднимаются сильные чувства — остановитесь, вернитесь к дыханию и опоре, продолжите в другой день. ' +
-      'Трудные воспоминания и острое состояние — сначала к специалисту. Правила: https://avaterra.pro/services/telo-znaet-vse',
+      'Трудные воспоминания и острое состояние — сначала к специалисту. Правила: https://avaterra-school.ru/services/telo-znaet-vse',
   },
   {
     q: 'Практикум «Тело знает всё» — что внутри?',
@@ -124,7 +124,7 @@ const PRODUCTS_FAQ: { q: string; a: string }[] = [
     a:
       'В практикуме «Тело знает всё» нет кураторов, живых сессий и проверки домашних заданий: материалы проходятся самостоятельно. ' +
       'Вопросы по материалам задаёт ИИ-помощник в личном кабинете. ' +
-      'По оплате и доступу — support@avaterra.pro или «Написать в поддержку» в боте.',
+      'По оплате и доступу — support@avaterra-school.ru или «Написать в поддержку» в боте.',
   },
   {
     q: 'Чем практикум отличается от наставничества?',
@@ -205,7 +205,7 @@ const TIPS_FAQ: { q: string; a: string }[] = [
   },
   {
     q: '💡 Организационные вопросы',
-    a: 'По оплате, доступу и расписанию: support@avaterra.pro или «Написать в поддержку» в меню бота.',
+    a: 'По оплате, доступу и расписанию: support@avaterra-school.ru или «Написать в поддержку» в меню бота.',
   },
 ];
 

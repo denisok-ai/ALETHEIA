@@ -44,7 +44,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
     },
   });
 
-  const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://avaterra.pro';
+  const siteUrl = process.env.NEXT_PUBLIC_URL || 'https://avaterra-school.ru';
   const payUrl = `${siteUrl}/pay/${token}`;
   const expiresText = product.expiresAt
     ? `Ссылка действительна до ${new Date(product.expiresAt).toLocaleDateString('ru-RU')}.`

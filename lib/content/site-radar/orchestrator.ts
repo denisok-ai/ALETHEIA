@@ -27,7 +27,7 @@ const PRIORITY_PATHS = ['/', '/course', '/faq', '/blog'];
 async function fetchText(url: string, timeoutMs = 15000): Promise<string | null> {
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'AvaterraSiteRadar/1.0 (+https://avaterra.pro)' },
+      headers: { 'User-Agent': 'AvaterraSiteRadar/1.0 (+https://avaterra-school.ru)' },
       signal: AbortSignal.timeout(timeoutMs),
       cache: 'no-store',
     });

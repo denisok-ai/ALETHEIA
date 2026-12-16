@@ -26,7 +26,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   // Неизвестный адрес: метаданные не отдаём, 404 отдаёт сама страница (как у статей блога).
   if (!hub) return { robots: { index: false, follow: false } };
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   return buildPublicPageMetadata({
     // Бренд добавит шаблон layout — иначе двойной суффикс
     title: hub.title,
@@ -42,7 +42,7 @@ export default async function TopicHubPage(props: Props) {
   if (!hub) notFound();
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/temy/${hub.slug}`;
   // Только опубликованные статьи; снятые slug из хаба пропускаются (см. hubPosts).
   const posts = hubPosts(hub, await getPublishedBlogPosts());

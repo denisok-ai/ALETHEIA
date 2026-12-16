@@ -25,7 +25,7 @@ echo "--- ufw / DOCKER-USER ---"; ufw status verbose 2>&1 | head -35; iptables -
 echo "--- fail2ban ---"; systemctl is-active fail2ban 2>&1; fail2ban-client status 2>&1 | head -15 || true
 echo "--- resources ---"; df -h; free -h
 echo "--- certs ---"; certbot certificates 2>&1 | head -50
-echo "--- health ---"; curl -sS --max-time 10 http://127.0.0.1:3000/api/health; echo; curl -sS --max-time 10 https://avaterra.pro/api/health; echo
+echo "--- health ---"; curl -sS --max-time 10 http://127.0.0.1:3000/api/health; echo; curl -sS --max-time 10 https://avaterra-school.ru/api/health; echo
 echo "--- mailcow ---"; (cd /opt/mailcow-dockerized && docker compose ps 2>&1 | head -25) || true
 echo "--- security-verify ---"; (cd /opt/ALETHEIA && bash scripts/security-verify-prod.sh 2>&1) | tail -40
 echo "--- systemd failed ---"; systemctl --failed --no-pager 2>&1

@@ -21,11 +21,11 @@ import { detectAudience, saveAudienceIfEmpty, AUDIENCE_LABEL } from './audience'
 export type FunnelChoice = 'learn' | 'thinking' | 'ready';
 export type FunnelSegment = 'info' | 'warm' | 'hot';
 
-const LINK_ABOUT = 'https://avaterra.pro/about';
-const LINK_BODY = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
-const LINK_FREE = 'https://avaterra.pro/services/kod-tela-start';
-const LINK_FAQ = 'https://avaterra.pro/faq';
-const LINK_BLOG = 'https://avaterra.pro/blog/pervye-shagi-myshechnogo-testirovaniya';
+const LINK_ABOUT = 'https://avaterra-school.ru/about';
+const LINK_BODY = 'https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya';
+const LINK_FREE = 'https://avaterra-school.ru/services/kod-tela-start';
+const LINK_FAQ = 'https://avaterra-school.ru/faq';
+const LINK_BLOG = 'https://avaterra-school.ru/blog/pervye-shagi-myshechnogo-testirovaniya';
 
 export const FUNNEL_WELCOME_TEXT =
   'Здравствуйте! Я бот <b>AVATERRA</b> — Phygital-школы мышечного тестирования.\n\n' +
@@ -43,11 +43,11 @@ export const FUNNEL_RESPONSES: Record<FunnelChoice, { text: string; notifyAdmin:
   learn: {
     text:
       'Отлично! Короткая подборка для старта:\n\n' +
-      `• Что такое мышечное тестирование: <a href="${LINK_ABOUT}">avaterra.pro/about</a>\n` +
+      `• Что такое мышечное тестирование: <a href="${LINK_ABOUT}">avaterra-school.ru/about</a>\n` +
       `• Первые шаги: <a href="${LINK_BLOG}">читать в блоге</a>\n` +
       `• Практикум «Тело знает всё»: <a href="${LINK_BODY}">страница курса</a>\n` +
       `• Бесплатный «Первый тест»: <a href="${LINK_FREE}">страница</a>\n` +
-      `• Ответы на частые вопросы: <a href="${LINK_FAQ}">avaterra.pro/faq</a>\n\n` +
+      `• Ответы на частые вопросы: <a href="${LINK_FAQ}">avaterra-school.ru/faq</a>\n\n` +
       'Если появятся вопросы — напишите сюда или нажмите «💬 Написать в поддержку» в меню.',
     notifyAdmin: false,
     segment: 'info',
@@ -78,7 +78,7 @@ async function leadCrmLink(leadId: number | null): Promise<string[]> {
   if (!leadId) return [];
   try {
     const { siteUrl } = await getBotSiteSettings();
-    const base = siteUrl || 'https://avaterra.pro';
+    const base = siteUrl || 'https://avaterra-school.ru';
     return [`CRM: ${base}/portal/admin/crm/leads/${leadId}`];
   } catch {
     return [];

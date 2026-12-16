@@ -56,7 +56,7 @@ No default component was found for a parallel route rendered on this page. Falli
 
 ### 6. Унификация контактов (телефон, email)
 
-**Статус:** Телефон — Contact и Footer получают `contactPhone` из `getSystemSettings()`, единый источник. Email в футере — info@avaterra.pro (хардкод; contact_email в настройках не реализован).
+**Статус:** Телефон — Contact и Footer получают `contactPhone` из `getSystemSettings()`, единый источник. Email в футере — info@avaterra-school.ru (хардкод; contact_email в настройках не реализован).
 
 ---
 

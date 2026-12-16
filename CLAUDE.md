@@ -1,6 +1,6 @@
 # AVATERRA / ALETHEIA — путеводитель для Claude
 
-Phygital-школа кинезиологии «Аватэрра» (avaterra.pro): Next.js 16 (App Router, React 19) + Prisma 6/SQLite, лендинг + блог + портал (студент/менеджер/админ) + SCORM-плеер + платежи PayKeeper + почта Mailcow. Владелец: Denis Sosin; бренд-мастер: Татьяна Стрельцова.
+Phygital-школа кинезиологии «Аватэрра» (avaterra-school.ru): Next.js 16 (App Router, React 19) + Prisma 6/SQLite, лендинг + блог + портал (студент/менеджер/админ) + SCORM-плеер + платежи PayKeeper + почта Mailcow. Владелец: Denis Sosin; бренд-мастер: Татьяна Стрельцова.
 
 ## Прежде чем писать код
 
@@ -16,7 +16,7 @@ Phygital-школа кинезиологии «Аватэрра» (avaterra.pro)
 - **С машины владельца (WSL):** `npm run deploy:rsync` (локальная сборка + rsync; серверные `.env` и БД не трогает).
 - Проверки после деплоя (работают откуда угодно, без SSH):
   - `npx tsx scripts/prod-verify.ts` — 16 проверок прода, эталон «Всё в порядке»;
-  - `npx tsx scripts/seo-audit-live.ts https://avaterra.pro` — эталон 0 ошибок;
+  - `npx tsx scripts/seo-audit-live.ts https://avaterra-school.ru` — эталон 0 ошибок;
   - `npx tsx scripts/llm-guard-check.ts` — защита от prompt injection.
 
 ## Грабли (повторяются — проверяй)

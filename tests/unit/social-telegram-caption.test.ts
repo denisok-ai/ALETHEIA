@@ -34,7 +34,7 @@ describe('buildTelegramCaption: структура', () => {
         expectedLink,
         '',
         TELEGRAM_DEFAULT_HASHTAGS,
-      ].join('\n'),
+      ].join('\n')
     );
   });
 
@@ -116,7 +116,13 @@ describe('buildTelegramCaption: текстовый пост без медиа', 
   });
 
   it('MAX без медиа — лимит 4000 как и с медиа', () => {
-    const r = buildTelegramCaption({ networkCode: 'max', title: 'Заголовок', body: 'я'.repeat(4100), refCode: 'mx-10', hasMedia: false });
+    const r = buildTelegramCaption({
+      networkCode: 'max',
+      title: 'Заголовок',
+      body: 'я'.repeat(4100),
+      refCode: 'mx-10',
+      hasMedia: false,
+    });
     expect(r.warnings.some((w) => w.includes('4000'))).toBe(true);
   });
 });
@@ -128,7 +134,7 @@ describe('buildTelegramCaption: ссылка из поля url очереди', 
   });
 
   it('переданный url становится основой ссылки, ?ref= строится от него', () => {
-    const url = 'https://avaterra.pro/glossary/myshechnoe-testirovanie';
+    const url = 'https://avaterra-school.ru/glossary/myshechnoe-testirovanie';
     const { caption, warnings } = buildTelegramCaption({ title: 'Заголовок', refCode: 'tg-21', url });
     expect(warnings).toEqual([]);
     expect(caption).toContain(`<a href="${url}?ref=tg-21">`);
@@ -139,18 +145,18 @@ describe('buildTelegramCaption: ссылка из поля url очереди', 
     const { caption } = buildTelegramCaption({
       title: 'Заголовок',
       refCode: 'tg-22',
-      url: 'https://avaterra.pro/blog/statya?utm=x',
+      url: 'https://avaterra-school.ru/blog/statya?utm=x',
     });
-    expect(caption).toContain('<a href="https://avaterra.pro/blog/statya?utm=x&amp;ref=tg-22">');
+    expect(caption).toContain('<a href="https://avaterra-school.ru/blog/statya?utm=x&amp;ref=tg-22">');
   });
 
   it('якорь в url остаётся последним, ref ставится перед ним', () => {
     const { caption } = buildTelegramCaption({
       title: 'Заголовок',
       refCode: 'tg-23',
-      url: 'https://avaterra.pro/glossary/x#faq',
+      url: 'https://avaterra-school.ru/glossary/x#faq',
     });
-    expect(caption).toContain('<a href="https://avaterra.pro/glossary/x?ref=tg-23#faq">');
+    expect(caption).toContain('<a href="https://avaterra-school.ru/glossary/x?ref=tg-23#faq">');
   });
 
   it('текст поста без url и с url — одинаковая структура, меняется только ссылка', () => {
@@ -159,7 +165,7 @@ describe('buildTelegramCaption: ссылка из поля url очереди', 
       title: 'Заголовок',
       body: 'Текст.',
       refCode: 'tg-24',
-      url: 'https://avaterra.pro/blog/statya',
+      url: 'https://avaterra-school.ru/blog/statya',
     });
     expect(withUrl.caption.replace(/<a href="[^"]*">/, '<a>')).toBe(plain.caption.replace(/<a href="[^"]*">/, '<a>'));
   });

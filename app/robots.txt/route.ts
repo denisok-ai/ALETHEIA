@@ -83,7 +83,7 @@ function block(userAgent: string): string {
 
 export async function GET() {
   const settings = await getSystemSettings();
-  const baseUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const baseUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
 
   const body = [
     `# Карта для ИИ-ассистентов (llmstxt.org): ${baseUrl}/llms.txt`,

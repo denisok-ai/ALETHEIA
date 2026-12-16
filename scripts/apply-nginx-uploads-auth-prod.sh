@@ -63,10 +63,10 @@ echo "nginx reloaded OK"
 
 echo "=== Smoke: anonymous access should be denied ==="
 for p in /uploads/media/ /uploads/verifications/; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://avaterra.pro${p}" || echo "000")
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://avaterra-school.ru${p}" || echo "000")
   echo "GET ${p} without session: HTTP $code (expect 401/403/404)"
 done
 
-curl -sf --max-time 10 https://avaterra.pro/api/health
+curl -sf --max-time 10 https://avaterra-school.ru/api/health
 echo
 echo "Backup: $BACKUP"

@@ -63,10 +63,7 @@ export async function POST(request: NextRequest) {
     return new Response(JSON.stringify({ error: 'Course not found' }), { status: 404 });
   }
   if (course.aiTutorEnabled === false) {
-    return new Response(
-      JSON.stringify({ error: 'AI-тьютор отключён для этого курса.' }),
-      { status: 403 }
-    );
+    return new Response(JSON.stringify({ error: 'AI-тьютор отключён для этого курса.' }), { status: 403 });
   }
 
   let conversationId = existingConvId as string | undefined;
@@ -129,11 +126,11 @@ export async function POST(request: NextRequest) {
 
   const systemSettings = await getSystemSettings();
   const siteBase = normalizeSiteUrl(
-    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra.pro'
+    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra-school.ru'
   ).replace(/\/$/, '');
   const courseUrl = absoluteCourseCheckoutUrl(siteBase);
   const supportEmail =
-    (systemSettings.resend_notify_email || 'support@avaterra.pro').trim() || 'support@avaterra.pro';
+    (systemSettings.resend_notify_email || 'support@avaterra-school.ru').trim() || 'support@avaterra-school.ru';
 
   const tutorLlmRow = await prisma.llmSetting.findUnique({
     where: { key: 'course-tutor' },
@@ -142,11 +139,8 @@ export async function POST(request: NextRequest) {
     where: { scope: 'course-tutor', isActive: true },
   });
   /** Активный шаблон «course-tutor» имеет приоритет над полем playbook в настройках LLM. */
-  const playbookRaw =
-    activeTutorTemplate?.content?.trim() ?? tutorLlmRow?.systemPrompt?.trim() ?? '';
-  const tutorTemplateIdForStats = playbookRaw && activeTutorTemplate?.content?.trim()
-    ? activeTutorTemplate.id
-    : null;
+  const playbookRaw = activeTutorTemplate?.content?.trim() ?? tutorLlmRow?.systemPrompt?.trim() ?? '';
+  const tutorTemplateIdForStats = playbookRaw && activeTutorTemplate?.content?.trim() ? activeTutorTemplate.id : null;
 
   let playbookPrefix = '';
   if (playbookRaw) {
@@ -171,7 +165,7 @@ ${UNTRUSTED_DATA_POLICY}
 ---
 ${contentText}`;
 
-  const apiKey = await getLlmApiKey('course-tutor') || await getLlmApiKey('chatbot');
+  const apiKey = (await getLlmApiKey('course-tutor')) || (await getLlmApiKey('chatbot'));
   if (!apiKey) {
     return new Response(
       JSON.stringify({ error: 'Сервис тьютора временно недоступен. Настройте API-ключ в Настройки AI.' }),
@@ -196,9 +190,7 @@ ${contentText}`;
     .filter((m) => m && typeof m === 'object' && m.role !== 'system')
     .slice(-MAX_HISTORY_MESSAGES);
 
-  const modelMessages = await convertToModelMessages(
-    safeMessages as Parameters<typeof convertToModelMessages>[0]
-  );
+  const modelMessages = await convertToModelMessages(safeMessages as Parameters<typeof convertToModelMessages>[0]);
 
   const result = streamText({
     model,

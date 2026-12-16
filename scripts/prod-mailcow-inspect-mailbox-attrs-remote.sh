@@ -16,9 +16,9 @@ set -a
 set +a
 M=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/{print;exit}')
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT username, quota, active, attributes FROM mailbox WHERE username='admin@avaterra.pro'\\G"
+  "SELECT username, quota, active, attributes FROM mailbox WHERE username='admin@avaterra-school.ru'\\G"
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT domain, active, defquota, maxquota, quota FROM domain WHERE domain='avaterra.pro'\\G"
+  "SELECT domain, active, defquota, maxquota, quota FROM domain WHERE domain='avaterra-school.ru'\\G"
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
   "SELECT template, attributes FROM templates WHERE type='mailbox' ORDER BY id LIMIT 3\\G"
 REMOTE

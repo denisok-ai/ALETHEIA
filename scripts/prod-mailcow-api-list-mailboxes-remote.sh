@@ -20,7 +20,7 @@ function parseEnv(path) {
   return out;
 }
 const env = parseEnv('/opt/ALETHEIA/.env');
-const base = (env.MAILCOW_API_URL || 'https://mail.avaterra.pro').replace(/\/+$/, '');
+const base = (env.MAILCOW_API_URL || 'https://mail.avaterra-school.ru').replace(/\/+$/, '');
 const key = env.MAILCOW_API_KEY;
 (async () => {
   const res = await fetch(`${base}/api/v1/get/mailbox/all`, {
@@ -30,12 +30,12 @@ const key = env.MAILCOW_API_KEY;
   const j = await res.json();
   console.log('HTTP', res.status, 'type', typeof j, 'count', Array.isArray(j) ? j.length : 'n/a');
   if (!Array.isArray(j)) { console.log(JSON.stringify(j).slice(0, 800)); return; }
-  const av = j.filter(m => m.domain === 'avaterra.pro');
-  console.log('avaterra.pro mailboxes from API:', av.length);
+  const av = j.filter(m => m.domain === 'avaterra-school.ru');
+  console.log('avaterra-school.ru mailboxes from API:', av.length);
   for (const m of av) {
     console.log(m.username, 'active=', m.active, 'quota=', m.quota, 'sogo=', m.sogo_access, 'imap=', m.imap_access);
   }
-  for (const e of ['info@avaterra.pro','yarik@avaterra.pro','support@avaterra.pro','admin@avaterra.pro']) {
+  for (const e of ['info@avaterra-school.ru','yarik@avaterra-school.ru','support@avaterra-school.ru','admin@avaterra-school.ru']) {
     const res2 = await fetch(`${base}/api/v1/get/mailbox/${encodeURIComponent(e)}`, {
       method: 'GET',
       headers: { 'X-API-Key': key },

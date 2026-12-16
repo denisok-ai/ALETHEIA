@@ -25,7 +25,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro');
+  const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru');
   const yandexVerification = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || '0dec6f2dc03cbfd9';
   // Из БД (Портал → Настройки → google_site_verification): токен можно
   // вставить с телефона без деплоя. Env остаётся резервным путём.
@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
   try {
     metadataBase = new URL(siteUrl);
   } catch {
-    metadataBase = new URL('https://avaterra.pro');
+    metadataBase = new URL('https://avaterra-school.ru');
   }
   const ogDescription =
     'АВАТЕРРА — онлайн-школа мышечного тестирования Татьяны Стрельцовой. Практикум «Тело знает всё»: учитесь присматриваться к телесному и эмоциональному напряжению через обратную связь мышц. Самостоятельно, в своём темпе.';
@@ -121,7 +121,7 @@ export default async function RootLayout({
   const settings = await getSystemSettings();
   // Метка первого касания для ссылок в бота (футер и чат-бот — клиентские, получают строку пропом).
   const acqRef = await currentAcqRef();
-  const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro');
+  const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru');
   // Бот школы в MAX: ссылка только когда бот включён (клиентскому футеру отдаём готовую строку).
   const maxUsername = await getMaxBotUsername();
   const maxBotHref = maxUsername ? maxBotDeepLink(maxUsername, 'site-footer', { ref: acqRef }) : null;

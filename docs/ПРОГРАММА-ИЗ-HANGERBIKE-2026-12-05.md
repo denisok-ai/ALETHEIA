@@ -1,4 +1,4 @@
-# Программа к действию: АВАТЕРРА (avaterra.pro)
+# Программа к действию: АВАТЕРРА (avaterra-school.ru)
 
 *Из опыта hangerbike.com 05.12.2026. Соблюдать `CLAUDE.md`: прод — VPS, путь из облачной сессии только через push в `main` (GitHub Actions), с машины владельца — `npm run deploy:rsync`; базу `prisma/dev.db` деплоем не трогать; записи — в `docs/Diary.md` и `CHANGELOG.md`.*
 
@@ -8,7 +8,7 @@
    - Боты и ключи ИИ: где включены (один бот — один сервер, раздел 5 методики).
 2. **Проверки прода как эталон:**
    - `npx tsx scripts/prod-verify.ts` — «Всё в порядке»;
-   - `npx tsx scripts/seo-audit-live.ts https://avaterra.pro` — 0 ошибок;
+   - `npx tsx scripts/seo-audit-live.ts https://avaterra-school.ru` — 0 ошибок;
    - `npx tsx scripts/llm-guard-check.ts`.
 3. **Конкуренты: SEO-таблица.** 2–3 школы кинезиологии и телесных практик с онлайн-обучением, по разделу 2 методики: главная, курсы, блог. Таблица — в `docs/`.
 4. **Семантика бесплатно.** По разделу 3 методики:

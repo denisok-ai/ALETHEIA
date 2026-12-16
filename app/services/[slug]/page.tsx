@@ -55,7 +55,7 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
   // notFound() здесь не даёт 404: layout стримит children, статус 200 уходит раньше. Настоящий 404 — в proxy.ts.
   if (!product) notFound();
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const ogImageUrl = product.imageUrl
     ? product.imageUrl.startsWith('http')
       ? product.imageUrl
@@ -78,7 +78,7 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
   const seo = serviceSeoOverride(product.slug);
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/services/${product.slug}`;
 
   // Перелинковка блог↔тариф. Список желаемых статей задан в RELATED_ARTICLES,
@@ -205,8 +205,8 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
               </p>
               {product.installmentEnabled && product.price >= 100 && product.maxInstallments >= 2 && (
                 <p className="mt-1 text-sm text-[var(--text-muted)]">
-                  Доступна рассрочка от{' '}
-                  {Math.ceil(product.price / product.maxInstallments).toLocaleString('ru-RU')} ₽/мес
+                  Доступна рассрочка от {Math.ceil(product.price / product.maxInstallments).toLocaleString('ru-RU')}{' '}
+                  ₽/мес
                 </p>
               )}
 
@@ -215,8 +215,7 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
               </div>
 
               <p className="mt-8 text-sm leading-relaxed text-[var(--text-muted)]">
-                Тариф относится к практикуму «{product.courseTitle}» онлайн-школы АВАТЕРРА. Программа и
-                формат — на{' '}
+                Тариф относится к практикуму «{product.courseTitle}» онлайн-школы АВАТЕРРА. Программа и формат — на{' '}
                 <Link
                   href="/course/navyki-myshechnogo-testirovaniya"
                   className="text-plum underline underline-offset-4"
@@ -238,9 +237,7 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
               страницы свой текст. Общее описание подхода живёт на странице курса
               и в /faq — дублировать его на пяти страницах вредно для индексации. */}
           <section className="mt-14 border-t border-[var(--border)] pt-10">
-            <h2 className="font-heading text-2xl font-semibold">
-              Чем «{product.name}» отличается от других тарифов
-            </h2>
+            <h2 className="font-heading text-2xl font-semibold">Чем «{product.name}» отличается от других тарифов</h2>
 
             {exclusiveFeatures.length > 0 ? (
               <>
@@ -260,8 +257,8 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
               </>
             ) : (
               <p className="mt-3 max-w-3xl leading-relaxed text-[var(--text-muted)]">
-                Состав тарифа целиком входит и в более полные пакеты — это базовая ступень,
-                с которой удобно начать и при желании перейти выше без потери оплаченного.
+                Состав тарифа целиком входит и в более полные пакеты — это базовая ступень, с которой удобно начать и
+                при желании перейти выше без потери оплаченного.
               </p>
             )}
 
@@ -294,10 +291,12 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
           <section className="mt-12">
             <h2 className="font-heading text-2xl font-semibold">О подходе и ответы на вопросы</h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-[var(--text-muted)]">
-              Мышечное тестирование — прикладная техника кинезиологии: тело отвечает «да/нет»
-              изменением тонуса мышцы. Как это устроено, кому подходит и что получится в результате —
-              подробно на{' '}
-              <Link href="/course/navyki-myshechnogo-testirovaniya" className="text-plum underline-offset-4 hover:underline">
+              Мышечное тестирование — прикладная техника кинезиологии: тело отвечает «да/нет» изменением тонуса мышцы.
+              Как это устроено, кому подходит и что получится в результате — подробно на{' '}
+              <Link
+                href="/course/navyki-myshechnogo-testirovaniya"
+                className="text-plum underline-offset-4 hover:underline"
+              >
                 странице курса
               </Link>
               , а разбор частых вопросов — в{' '}
@@ -311,18 +310,14 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
           <section className="mt-12">
             <h2 className="font-heading text-2xl font-semibold">Статьи по теме</h2>
             <ul className="mt-4 space-y-3">
-              {relatedArticles
-                .map((p) => (
-                  <li key={p.slug}>
-                    <Link
-                      href={`/blog/${p.slug}`}
-                      className="font-semibold text-plum underline-offset-4 hover:underline"
-                    >
-                      {p.title}
-                    </Link>
-                    <p className="mt-1 text-sm text-[var(--text-muted)]">{p.description}</p>
-                  </li>
-                ))}
+              {relatedArticles.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="font-semibold text-plum underline-offset-4 hover:underline">
+                    {p.title}
+                  </Link>
+                  <p className="mt-1 text-sm text-[var(--text-muted)]">{p.description}</p>
+                </li>
+              ))}
             </ul>
           </section>
 
@@ -332,10 +327,7 @@ export default async function ServicePage(props: { params: Promise<Params> }) {
               <ul className="mt-3 space-y-2">
                 {others.map((p) => (
                   <li key={p.slug}>
-                    <Link
-                      href={`/services/${p.slug}`}
-                      className="text-plum underline-offset-4 hover:underline"
-                    >
+                    <Link href={`/services/${p.slug}`} className="text-plum underline-offset-4 hover:underline">
                       {p.name}
                     </Link>{' '}
                     <span className="text-sm text-[var(--text-muted)]">

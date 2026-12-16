@@ -25,18 +25,14 @@ async function getPublicationForRequest(id: string) {
   });
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const pub = await getPublicationForRequest(id);
   // notFound() в generateMetadata → реальный 404-статус (иначе стриминг успевает отдать 200)
   if (!pub) notFound();
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/news/${id}`;
   const description = publicationMetaDescription(pub.teaser, pub.content ?? '');
   const ogPath = BLOG_DEFAULT_OG_IMAGE;
@@ -80,7 +76,7 @@ export default async function NewsPage({ params }: { params: Promise<{ id: strin
   if (!pub) notFound();
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/news/${id}`;
   const ogPath = BLOG_DEFAULT_OG_IMAGE;
   const imageUrlAbs = `${base}${ogPath}`;
@@ -104,10 +100,7 @@ export default async function NewsPage({ params }: { params: Promise<{ id: strin
         useNewsArticle={pub.type === 'news'}
       />
       <div className="mx-auto max-w-3xl px-4 py-8">
-        <Link
-          href="/"
-          className="text-sm text-[var(--portal-accent)] hover:underline mb-6 inline-block"
-        >
+        <Link href="/" className="text-sm text-[var(--portal-accent)] hover:underline mb-6 inline-block">
           ← На главную
         </Link>
         <article className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-sm">

@@ -529,7 +529,7 @@ async function main() {
         createdById: admin.id,
         recipientConfig: JSON.stringify({ type: 'all' }),
         senderName: i % 2 === 0 ? 'AVATERRA' : null,
-        senderEmail: i % 2 === 0 ? 'noreply@avaterra.pro' : null,
+        senderEmail: i % 2 === 0 ? 'noreply@avaterra-school.ru' : null,
         scheduledAt: i % 4 === 0 ? new Date(Date.now() + (i + 1) * 86400000) : null,
         attachments:
           i % 5 === 0
@@ -1057,7 +1057,7 @@ async function main() {
     // в schema.org как настоящий телефон школы.
     { key: 'contact_phone', value: '', category: 'general' },
     { key: 'scorm_max_size_mb', value: '200', category: 'general' },
-    { key: 'resend_from', value: 'notifications@avaterra.pro', category: 'email' },
+    { key: 'resend_from', value: 'notifications@avaterra-school.ru', category: 'email' },
     { key: 'resend_notify_email', value: 'admin@test.local', category: 'email' },
   ];
   for (const s of systemSettings) {

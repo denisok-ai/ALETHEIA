@@ -72,10 +72,10 @@ export function Footer({ contactPhone, acqRef = null, maxBotHref = null }: Foote
               ) : null}
               <li>
                 <a
-                  href="mailto:support@avaterra.pro"
+                  href="mailto:support@avaterra-school.ru"
                   className="flex items-center justify-center gap-2 md:justify-start hover:text-plum transition-colors"
                 >
-                  <Mail className="h-4 w-4" /> support@avaterra.pro
+                  <Mail className="h-4 w-4" /> support@avaterra-school.ru
                 </a>
               </li>
               <li>

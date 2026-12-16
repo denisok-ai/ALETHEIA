@@ -20,7 +20,7 @@ async function resetDb() {
 }
 
 const row = (over: Partial<SeoMetricRow> = {}): SeoMetricRow => ({
-  host: 'avaterra.pro',
+  host: 'avaterra-school.ru',
   source: 'gsc',
   date: '2026-10-10',
   dimension: 'total',
@@ -39,7 +39,9 @@ afterAll(async () => {
 
 describe('upsertSeoMetrics', () => {
   it('обновляет строку с тем же ключом, а не дублирует её', async () => {
-    expect(await upsertSeoMetrics([row({ measure: 'clicks', value: 5 }), row({ measure: 'impressions', value: 100 })])).toBe(2);
+    expect(
+      await upsertSeoMetrics([row({ measure: 'clicks', value: 5 }), row({ measure: 'impressions', value: 100 })])
+    ).toBe(2);
     expect(await upsertSeoMetrics([row({ measure: 'clicks', value: 7 })])).toBe(1);
 
     const all = await prisma.seoMetric.findMany({ orderBy: { measure: 'asc' } });
@@ -77,7 +79,12 @@ describe('getSeoMetrics', () => {
   });
 
   it('фильтрует по диапазону дат и source', async () => {
-    const rows = await getSeoMetrics({ source: 'gsc', dimension: 'total', dateFrom: '2026-10-02', dateTo: '2026-10-05' });
+    const rows = await getSeoMetrics({
+      source: 'gsc',
+      dimension: 'total',
+      dateFrom: '2026-10-02',
+      dateTo: '2026-10-05',
+    });
     expect(rows.map((r) => `${r.date}:${r.measure}`)).toEqual([
       '2026-10-02:clicks',
       '2026-10-02:impressions',
@@ -101,7 +108,11 @@ describe('getSeoMetrics', () => {
 describe('latestSeoDate', () => {
   it('возвращает последнюю дату по source или null', async () => {
     expect(await latestSeoDate('gsc')).toBeNull();
-    await upsertSeoMetrics([row({ date: '2026-10-03' }), row({ date: '2026-10-09' }), row({ date: '2026-10-20', source: 'metrika' })]);
+    await upsertSeoMetrics([
+      row({ date: '2026-10-03' }),
+      row({ date: '2026-10-09' }),
+      row({ date: '2026-10-20', source: 'metrika' }),
+    ]);
     expect(await latestSeoDate('gsc')).toBe('2026-10-09');
     expect(await latestSeoDate('metrika')).toBe('2026-10-20');
   });
@@ -113,10 +124,21 @@ describe('журнал прогонов', () => {
     await finishSeoSyncRun(first, { state: 'error', rows: 0, message: 'таймаут' });
     const second = await startSeoSyncRun('gsc', { dateFrom: '2026-10-06', dateTo: '2026-10-10' });
     await finishSeoSyncRun(second, { state: 'ok', rows: 42 });
-    await finishSeoSyncRun(await startSeoSyncRun('webmaster'), { state: 'not_configured', rows: 0, message: 'нет токена' });
+    await finishSeoSyncRun(await startSeoSyncRun('webmaster'), {
+      state: 'not_configured',
+      rows: 0,
+      message: 'нет токена',
+    });
 
     const runs = await lastSeoSyncRuns();
-    expect(runs.gsc).toMatchObject({ id: second, state: 'ok', rows: 42, dateFrom: '2026-10-06', dateTo: '2026-10-10', message: null });
+    expect(runs.gsc).toMatchObject({
+      id: second,
+      state: 'ok',
+      rows: 42,
+      dateFrom: '2026-10-06',
+      dateTo: '2026-10-10',
+      message: null,
+    });
     expect(runs.gsc.finishedAt).toBeInstanceOf(Date);
     expect(runs.webmaster).toMatchObject({ state: 'not_configured', message: 'нет токена' });
     expect(runs.metrika).toBeUndefined();

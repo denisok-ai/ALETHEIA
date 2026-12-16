@@ -18,7 +18,11 @@ function normalizePayKeeperServerInput(value: string): string {
   try {
     return new URL(trimmed.includes('://') ? trimmed : `https://${trimmed}`).host.toLowerCase();
   } catch {
-    return trimmed.replace(/^https?:\/\//i, '').split('/')[0].trim().toLowerCase();
+    return trimmed
+      .replace(/^https?:\/\//i, '')
+      .split('/')[0]
+      .trim()
+      .toLowerCase();
   }
 }
 
@@ -32,15 +36,7 @@ interface SecretInputProps {
   savedMessage: string;
 }
 
-function SecretInput({
-  id,
-  label,
-  value,
-  onChange,
-  saved,
-  emptyPlaceholder,
-  savedMessage,
-}: SecretInputProps) {
+function SecretInput({ id, label, value, onChange, saved, emptyPlaceholder, savedMessage }: SecretInputProps) {
   return (
     <div>
       <Label htmlFor={id}>{label}</Label>
@@ -177,21 +173,23 @@ export function SettingsForms() {
           resend_notify_email: k.resend_notify_email ?? '',
           contact_phone: k.contact_phone ?? '',
           company_legal_address: typeof k.company_legal_address === 'string' ? k.company_legal_address : '',
-          google_site_verification:
-            typeof k.google_site_verification === 'string' ? k.google_site_verification : '',
-          bing_site_verification:
-            typeof k.bing_site_verification === 'string' ? k.bing_site_verification : '',
+          google_site_verification: typeof k.google_site_verification === 'string' ? k.google_site_verification : '',
+          bing_site_verification: typeof k.bing_site_verification === 'string' ? k.bing_site_verification : '',
           payments_mode: typeof k.payments_mode === 'string' && k.payments_mode ? k.payments_mode : 'online',
           scorm_max_size_mb: k.scorm_max_size_mb ?? '200',
-          email_payment_course_subject: typeof k.email_payment_course_subject === 'string' ? k.email_payment_course_subject : '',
+          email_payment_course_subject:
+            typeof k.email_payment_course_subject === 'string' ? k.email_payment_course_subject : '',
           email_payment_course_body: typeof k.email_payment_course_body === 'string' ? k.email_payment_course_body : '',
-          email_payment_generic_subject: typeof k.email_payment_generic_subject === 'string' ? k.email_payment_generic_subject : '',
-          email_payment_generic_body: typeof k.email_payment_generic_body === 'string' ? k.email_payment_generic_body : '',
+          email_payment_generic_subject:
+            typeof k.email_payment_generic_subject === 'string' ? k.email_payment_generic_subject : '',
+          email_payment_generic_body:
+            typeof k.email_payment_generic_body === 'string' ? k.email_payment_generic_body : '',
           paykeeper_server: typeof k.paykeeper_server === 'string' ? k.paykeeper_server : '',
           paykeeper_login: typeof k.paykeeper_login === 'string' ? k.paykeeper_login : '',
           paykeeper_password: typeof k.paykeeper_password === 'string' ? k.paykeeper_password : '',
           paykeeper_secret: typeof k.paykeeper_secret === 'string' ? k.paykeeper_secret : '',
-          paykeeper_use_test: k.paykeeper_use_test === true || k.paykeeper_use_test === '1' || k.paykeeper_use_test === 'true',
+          paykeeper_use_test:
+            k.paykeeper_use_test === true || k.paykeeper_use_test === '1' || k.paykeeper_use_test === 'true',
           paykeeper_test_server: typeof k.paykeeper_test_server === 'string' ? k.paykeeper_test_server : '',
           paykeeper_test_login: typeof k.paykeeper_test_login === 'string' ? k.paykeeper_test_login : '',
           paykeeper_test_password: typeof k.paykeeper_test_password === 'string' ? k.paykeeper_test_password : '',
@@ -225,10 +223,8 @@ export function SettingsForms() {
           portal_title: k.portal_title ?? '',
           contact_phone: k.contact_phone ?? '',
           company_legal_address: typeof k.company_legal_address === 'string' ? k.company_legal_address : '',
-          google_site_verification:
-            typeof k.google_site_verification === 'string' ? k.google_site_verification : '',
-          bing_site_verification:
-            typeof k.bing_site_verification === 'string' ? k.bing_site_verification : '',
+          google_site_verification: typeof k.google_site_verification === 'string' ? k.google_site_verification : '',
+          bing_site_verification: typeof k.bing_site_verification === 'string' ? k.bing_site_verification : '',
           payments_mode: typeof k.payments_mode === 'string' && k.payments_mode ? k.payments_mode : 'online',
           scorm_max_size_mb: k.scorm_max_size_mb ?? '200',
         });
@@ -317,7 +313,7 @@ export function SettingsForms() {
     })
       .then((res) => {
         if (!res.ok) throw new Error(res.statusText);
-        setKeys((prev) => prev ? { ...prev, ...general } : null);
+        setKeys((prev) => (prev ? { ...prev, ...general } : null));
         toast.success('Общие настройки сохранены');
       })
       .catch(() => toast.error('Ошибка сохранения'))
@@ -407,7 +403,10 @@ export function SettingsForms() {
   if (loading) {
     return (
       <div className="mt-4 portal-card p-10 flex flex-col items-center justify-center gap-3">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--portal-accent)] border-t-transparent" aria-hidden />
+        <div
+          className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--portal-accent)] border-t-transparent"
+          aria-hidden
+        />
         <p className="text-sm text-[var(--portal-text-muted)]">Загрузка настроек…</p>
       </div>
     );
@@ -417,7 +416,9 @@ export function SettingsForms() {
     <div className="mt-4 space-y-4">
       <div className="portal-card p-6">
         <h2 className="text-base font-semibold text-[var(--portal-text)]">Общие</h2>
-        <p className="mt-1 text-sm text-[var(--portal-text-muted)]">URL сайта и название портала. Изменение URL повлияет на ссылки в письмах и сертификатах.</p>
+        <p className="mt-1 text-sm text-[var(--portal-text-muted)]">
+          URL сайта и название портала. Изменение URL повлияет на ссылки в письмах и сертификатах.
+        </p>
         <form onSubmit={saveGeneral} className="mt-4 max-w-3xl space-y-4">
           <div>
             <Label htmlFor="site_url">URL сайта</Label>
@@ -426,7 +427,7 @@ export function SettingsForms() {
               type="url"
               value={general.site_url}
               onChange={(e) => setGeneral((p) => ({ ...p, site_url: e.target.value }))}
-              placeholder="https://avaterra.pro"
+              placeholder="https://avaterra-school.ru"
               className="mt-1"
             />
           </div>
@@ -471,8 +472,8 @@ export function SettingsForms() {
               className="mt-1"
             />
             <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
-              В Search Console выберите способ «HTML-тег» и вставьте сюда только значение content.
-              Тег появится на сайте в течение минуты — затем нажмите «Подтвердить» в Search Console.
+              В Search Console выберите способ «HTML-тег» и вставьте сюда только значение content. Тег появится на сайте
+              в течение минуты — затем нажмите «Подтвердить» в Search Console.
             </p>
           </div>
           <div>
@@ -485,8 +486,8 @@ export function SettingsForms() {
               className="mt-1"
             />
             <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
-              В Bing Webmaster Tools выберите способ «Метатег HTML» и вставьте сюда только значение content.
-              Индекс Bing использует поиск ChatGPT — это отдельный канал трафика от ИИ-агентов.
+              В Bing Webmaster Tools выберите способ «Метатег HTML» и вставьте сюда только значение content. Индекс Bing
+              использует поиск ChatGPT — это отдельный канал трафика от ИИ-агентов.
             </p>
           </div>
           <div>
@@ -501,9 +502,9 @@ export function SettingsForms() {
               <option value="request">Оплата по заявке (касса выключена)</option>
             </select>
             <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
-              «По заявке»: кнопка оплаты не вызывает кассу — заказ сохраняется, в CRM появляется горячий лид
-              «Заявка на оплату», вам приходит сообщение в Telegram; клиент видит «заявка принята, пришлём способ
-              оплаты». Бесплатные тарифы работают как обычно.
+              «По заявке»: кнопка оплаты не вызывает кассу — заказ сохраняется, в CRM появляется горячий лид «Заявка на
+              оплату», вам приходит сообщение в Telegram; клиент видит «заявка принята, пришлём способ оплаты».
+              Бесплатные тарифы работают как обычно.
             </p>
           </div>
           <div>
@@ -518,7 +519,9 @@ export function SettingsForms() {
               placeholder="200"
               className="mt-1 w-32"
             />
-            <p className="mt-1 text-xs text-[var(--portal-text-muted)]">Ограничение размера ZIP при загрузке курса. По умолчанию 200 МБ.</p>
+            <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
+              Ограничение размера ZIP при загрузке курса. По умолчанию 200 МБ.
+            </p>
           </div>
           <Button type="submit" disabled={savingGeneral}>
             {savingGeneral ? 'Сохранение…' : 'Сохранить'}
@@ -551,7 +554,11 @@ export function SettingsForms() {
       <div className="portal-card p-6">
         <h2 className="text-base font-semibold text-[var(--portal-text)]">Шаблоны писем об оплате</h2>
         <p className="mt-1 text-sm text-[var(--portal-text-muted)]">
-          Тема и тело писем после оплаты. Если сохранить пустые поля, будут использоваться типовые тексты из кода (совпадают с тем, что подставляется автоматически при отправке). Плейсхолдеры: {'{{orderid}}'}, {'{{courseTitle}}'}, {'{{userName}}'}, {'{{orderAmount}}'}, {'{{loginUrl}}'}, {'{{successUrl}}'}, {'{{portalUrl}}'}, {'{{ofertaUrl}}'} (к ссылке можно добавить якорь: #oplata, #dostup, #vozvrat), {'{{supportEmail}}'}, {'{{company_address}}'}, {'{{portal_title}}'}.
+          Тема и тело писем после оплаты. Если сохранить пустые поля, будут использоваться типовые тексты из кода
+          (совпадают с тем, что подставляется автоматически при отправке). Плейсхолдеры: {'{{orderid}}'},{' '}
+          {'{{courseTitle}}'}, {'{{userName}}'}, {'{{orderAmount}}'}, {'{{loginUrl}}'}, {'{{successUrl}}'},{' '}
+          {'{{portalUrl}}'}, {'{{ofertaUrl}}'} (к ссылке можно добавить якорь: #oplata, #dostup, #vozvrat),{' '}
+          {'{{supportEmail}}'}, {'{{company_address}}'}, {'{{portal_title}}'}.
         </p>
         <form onSubmit={savePaymentEmail} className="mt-4 space-y-4 max-w-2xl">
           <div>
@@ -721,7 +728,8 @@ export function SettingsForms() {
             </Button>
           </div>
           <p className="text-xs text-[var(--portal-text-muted)]">
-            Тест уходит на «Email получателя уведомлений» из блока «Доставка писем» выше (или из раздела «Почта» в админке). Нужен выбранный транспорт (Resend или SMTP) и сохранённые ключи.
+            Тест уходит на «Email получателя уведомлений» из блока «Доставка писем» выше (или из раздела «Почта» в
+            админке). Нужен выбранный транспорт (Resend или SMTP) и сохранённые ключи.
           </p>
           {paymentPreview && (
             <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4">
@@ -741,7 +749,9 @@ export function SettingsForms() {
       <div className="portal-card p-6">
         <h2 className="text-base font-semibold text-[var(--portal-text)]">Платежи (PayKeeper)</h2>
         <p className="mt-1 text-sm text-[var(--portal-text-muted)]">
-          Параметры для создания счетов и приёма уведомлений хранятся в БД. Сервер можно указать с https:// или без него — при сохранении останется только домен. Секретные поля хранятся в зашифрованном виде; глаз показывает сохранённое значение для администратора.
+          Параметры для создания счетов и приёма уведомлений хранятся в БД. Сервер можно указать с https:// или без него
+          — при сохранении останется только домен. Секретные поля хранятся в зашифрованном виде; глаз показывает
+          сохранённое значение для администратора.
         </p>
         <form
           onSubmit={async (e) => {
@@ -758,8 +768,10 @@ export function SettingsForms() {
               if (paykeeperTest.use_test) {
                 body.paykeeper_test_server = normalizePayKeeperServerInput(paykeeperTest.paykeeper_test_server);
                 body.paykeeper_test_login = paykeeperTest.paykeeper_test_login.trim();
-                if (paykeeperTest.paykeeper_test_password.trim()) body.paykeeper_test_password = paykeeperTest.paykeeper_test_password;
-                if (paykeeperTest.paykeeper_test_secret.trim()) body.paykeeper_test_secret = paykeeperTest.paykeeper_test_secret;
+                if (paykeeperTest.paykeeper_test_password.trim())
+                  body.paykeeper_test_password = paykeeperTest.paykeeper_test_password;
+                if (paykeeperTest.paykeeper_test_secret.trim())
+                  body.paykeeper_test_secret = paykeeperTest.paykeeper_test_secret;
               }
               const res = await fetch('/api/portal/admin/settings', {
                 method: 'PATCH',
@@ -769,14 +781,28 @@ export function SettingsForms() {
               const data = await res.json().catch(() => ({}));
               if (!res.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Ошибка сохранения');
               const saved = (data.values ?? body) as Record<string, string | boolean>;
-              const savedServer = typeof saved.paykeeper_server === 'string' ? saved.paykeeper_server : body.paykeeper_server;
-              const savedLogin = typeof saved.paykeeper_login === 'string' ? saved.paykeeper_login : body.paykeeper_login;
-              const savedPassword = typeof saved.paykeeper_password === 'string' ? saved.paykeeper_password : paykeeper.paykeeper_password;
-              const savedSecret = typeof saved.paykeeper_secret === 'string' ? saved.paykeeper_secret : paykeeper.paykeeper_secret;
-              const savedTestServer = typeof saved.paykeeper_test_server === 'string' ? saved.paykeeper_test_server : body.paykeeper_test_server;
-              const savedTestLogin = typeof saved.paykeeper_test_login === 'string' ? saved.paykeeper_test_login : body.paykeeper_test_login;
-              const savedTestPassword = typeof saved.paykeeper_test_password === 'string' ? saved.paykeeper_test_password : paykeeperTest.paykeeper_test_password;
-              const savedTestSecret = typeof saved.paykeeper_test_secret === 'string' ? saved.paykeeper_test_secret : paykeeperTest.paykeeper_test_secret;
+              const savedServer =
+                typeof saved.paykeeper_server === 'string' ? saved.paykeeper_server : body.paykeeper_server;
+              const savedLogin =
+                typeof saved.paykeeper_login === 'string' ? saved.paykeeper_login : body.paykeeper_login;
+              const savedPassword =
+                typeof saved.paykeeper_password === 'string' ? saved.paykeeper_password : paykeeper.paykeeper_password;
+              const savedSecret =
+                typeof saved.paykeeper_secret === 'string' ? saved.paykeeper_secret : paykeeper.paykeeper_secret;
+              const savedTestServer =
+                typeof saved.paykeeper_test_server === 'string'
+                  ? saved.paykeeper_test_server
+                  : body.paykeeper_test_server;
+              const savedTestLogin =
+                typeof saved.paykeeper_test_login === 'string' ? saved.paykeeper_test_login : body.paykeeper_test_login;
+              const savedTestPassword =
+                typeof saved.paykeeper_test_password === 'string'
+                  ? saved.paykeeper_test_password
+                  : paykeeperTest.paykeeper_test_password;
+              const savedTestSecret =
+                typeof saved.paykeeper_test_secret === 'string'
+                  ? saved.paykeeper_test_secret
+                  : paykeeperTest.paykeeper_test_secret;
               setKeys((prev) =>
                 prev
                   ? {
@@ -829,101 +855,106 @@ export function SettingsForms() {
           </div>
           {!paykeeperTest.use_test && (
             <>
-          <div>
-            <Label htmlFor="paykeeper_server">Сервер PayKeeper</Label>
-            <Input
-              id="paykeeper_server"
-              type="text"
-              value={paykeeper.paykeeper_server}
-              onChange={(e) => setPaykeeper((p) => ({ ...p, paykeeper_server: e.target.value }))}
-              placeholder="demo.server.paykeeper.ru"
-              className="mt-1"
-            />
-          </div>
-          <div>
-            <Label htmlFor="paykeeper_login">Логин</Label>
-            <Input
-              id="paykeeper_login"
-              type="text"
-              value={paykeeper.paykeeper_login}
-              onChange={(e) => setPaykeeper((p) => ({ ...p, paykeeper_login: e.target.value }))}
-              placeholder="Идентификатор пользователя API"
-              className="mt-1"
-            />
-          </div>
-          <SecretInput
-            id="paykeeper_password"
-            label="Пароль"
-            value={paykeeper.paykeeper_password}
-            onChange={(value) => setPaykeeper((p) => ({ ...p, paykeeper_password: value }))}
-            saved={!!keys?.paykeeper_password}
-            emptyPlaceholder="Пароль для доступа к API"
-            savedMessage="Пароль уже сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
-          />
-          <SecretInput
-            id="paykeeper_secret"
-            label="Секретное слово для webhook"
-            value={paykeeper.paykeeper_secret}
-            onChange={(value) => setPaykeeper((p) => ({ ...p, paykeeper_secret: value }))}
-            saved={!!keys?.paykeeper_secret}
-            emptyPlaceholder="informer_seed из ЛК PayKeeper"
-            savedMessage="Секрет уже сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
-          />
-          </>)}
+              <div>
+                <Label htmlFor="paykeeper_server">Сервер PayKeeper</Label>
+                <Input
+                  id="paykeeper_server"
+                  type="text"
+                  value={paykeeper.paykeeper_server}
+                  onChange={(e) => setPaykeeper((p) => ({ ...p, paykeeper_server: e.target.value }))}
+                  placeholder="demo.server.paykeeper.ru"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="paykeeper_login">Логин</Label>
+                <Input
+                  id="paykeeper_login"
+                  type="text"
+                  value={paykeeper.paykeeper_login}
+                  onChange={(e) => setPaykeeper((p) => ({ ...p, paykeeper_login: e.target.value }))}
+                  placeholder="Идентификатор пользователя API"
+                  className="mt-1"
+                />
+              </div>
+              <SecretInput
+                id="paykeeper_password"
+                label="Пароль"
+                value={paykeeper.paykeeper_password}
+                onChange={(value) => setPaykeeper((p) => ({ ...p, paykeeper_password: value }))}
+                saved={!!keys?.paykeeper_password}
+                emptyPlaceholder="Пароль для доступа к API"
+                savedMessage="Пароль уже сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
+              />
+              <SecretInput
+                id="paykeeper_secret"
+                label="Секретное слово для webhook"
+                value={paykeeper.paykeeper_secret}
+                onChange={(value) => setPaykeeper((p) => ({ ...p, paykeeper_secret: value }))}
+                saved={!!keys?.paykeeper_secret}
+                emptyPlaceholder="informer_seed из ЛК PayKeeper"
+                savedMessage="Секрет уже сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
+              />
+            </>
+          )}
           {paykeeperTest.use_test && (
             <>
-          <div>
-            <Label htmlFor="paykeeper_test_server">Тестовый сервер PayKeeper</Label>
-            <Input
-              id="paykeeper_test_server"
-              type="text"
-              value={paykeeperTest.paykeeper_test_server}
-              onChange={(e) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_server: e.target.value }))}
-              placeholder="demo.server.paykeeper.ru"
-              className="mt-1"
-            />
-          </div>
-          <div>
-            <Label htmlFor="paykeeper_test_login">Тестовый логин</Label>
-            <Input
-              id="paykeeper_test_login"
-              type="text"
-              value={paykeeperTest.paykeeper_test_login}
-              onChange={(e) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_login: e.target.value }))}
-              placeholder="Идентификатор пользователя API (тест)"
-              className="mt-1"
-            />
-          </div>
-          <SecretInput
-            id="paykeeper_test_password"
-            label="Тестовый пароль"
-            value={paykeeperTest.paykeeper_test_password}
-            onChange={(value) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_password: value }))}
-            saved={!!keys?.paykeeper_test_password}
-            emptyPlaceholder="Пароль для тестового API"
-            savedMessage="Тестовый пароль сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
-          />
-          <SecretInput
-            id="paykeeper_test_secret"
-            label="Тестовое секретное слово для webhook"
-            value={paykeeperTest.paykeeper_test_secret}
-            onChange={(value) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_secret: value }))}
-            saved={!!keys?.paykeeper_test_secret}
-            emptyPlaceholder="informer_seed для теста"
-            savedMessage="Тестовый секрет сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
-          />
-          </>
+              <div>
+                <Label htmlFor="paykeeper_test_server">Тестовый сервер PayKeeper</Label>
+                <Input
+                  id="paykeeper_test_server"
+                  type="text"
+                  value={paykeeperTest.paykeeper_test_server}
+                  onChange={(e) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_server: e.target.value }))}
+                  placeholder="demo.server.paykeeper.ru"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="paykeeper_test_login">Тестовый логин</Label>
+                <Input
+                  id="paykeeper_test_login"
+                  type="text"
+                  value={paykeeperTest.paykeeper_test_login}
+                  onChange={(e) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_login: e.target.value }))}
+                  placeholder="Идентификатор пользователя API (тест)"
+                  className="mt-1"
+                />
+              </div>
+              <SecretInput
+                id="paykeeper_test_password"
+                label="Тестовый пароль"
+                value={paykeeperTest.paykeeper_test_password}
+                onChange={(value) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_password: value }))}
+                saved={!!keys?.paykeeper_test_password}
+                emptyPlaceholder="Пароль для тестового API"
+                savedMessage="Тестовый пароль сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
+              />
+              <SecretInput
+                id="paykeeper_test_secret"
+                label="Тестовое секретное слово для webhook"
+                value={paykeeperTest.paykeeper_test_secret}
+                onChange={(value) => setPaykeeperTest((p) => ({ ...p, paykeeper_test_secret: value }))}
+                saved={!!keys?.paykeeper_test_secret}
+                emptyPlaceholder="informer_seed для теста"
+                savedMessage="Тестовый секрет сохранён в базе. Чтобы изменить — введите новый; поле можно показать кнопкой с глазом."
+              />
+            </>
           )}
           <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm text-[var(--portal-text-muted)] space-y-2">
             <p className="font-medium text-[var(--portal-text)]">URL для уведомлений в ЛК PayKeeper</p>
             <p className="mt-1 break-all">
-              {(keys?.site_url || general.site_url || '').replace(/\/$/, '') || 'https://ваш-домен'}/api/webhook/paykeeper
+              {(keys?.site_url || general.site_url || '').replace(/\/$/, '') || 'https://ваш-домен'}
+              /api/webhook/paykeeper
             </p>
             <p className="font-medium text-[var(--portal-text)] pt-1">URL успешной оплаты (результат)</p>
             <p className="break-all">
               {(keys?.site_url || general.site_url || '').replace(/\/$/, '') || 'https://ваш-домен'}/success
             </p>
-            <p className="text-xs">Укажите этот адрес в настройках результата оплаты в личном кабинете PayKeeper, чтобы после оплаты покупатель переходил на страницу с инструкциями.</p>
+            <p className="text-xs">
+              Укажите этот адрес в настройках результата оплаты в личном кабинете PayKeeper, чтобы после оплаты
+              покупатель переходил на страницу с инструкциями.
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button type="submit" disabled={savingPaykeeper}>
@@ -969,9 +1000,9 @@ export function SettingsForms() {
       <div className="mt-6 portal-card p-6">
         <h2 className="text-base font-semibold text-[var(--portal-text)]">Интеграции</h2>
         <p className="mt-1 text-sm text-[var(--portal-text-muted)] max-w-2xl">
-          Telegram-бот, секрет cron-задач, операционный URL NextAuth и запасные ключи OpenAI / DeepSeek. Сохраняются в БД с приоритетом над{' '}
-          <code className="rounded bg-[#F1F5F9] px-1.5">.env</code>. Пустые поля секретов не меняют уже сохранённые значения.{' '}
-          <code className="rounded bg-[#F1F5F9] px-1">DATABASE_URL</code> и{' '}
+          Telegram-бот, секрет cron-задач, операционный URL NextAuth и запасные ключи OpenAI / DeepSeek. Сохраняются в
+          БД с приоритетом над <code className="rounded bg-[#F1F5F9] px-1.5">.env</code>. Пустые поля секретов не меняют
+          уже сохранённые значения. <code className="rounded bg-[#F1F5F9] px-1">DATABASE_URL</code> и{' '}
           <code className="rounded bg-[#F1F5F9] px-1">NEXTAUTH_SECRET</code> задаются только при запуске процесса.
         </p>
         <form onSubmit={saveIntegrations} className="mt-4 space-y-4 max-w-xl">
@@ -1009,11 +1040,15 @@ export function SettingsForms() {
               ariaLabelHide="Скрыть секрет"
               value={envVars.telegram_webhook_secret}
               onChange={(e) => setEnvVars((p) => ({ ...p, telegram_webhook_secret: e.target.value }))}
-              placeholder={keys?.telegram_webhook_secret ? 'Оставьте пустым, чтобы не менять' : 'X-Telegram-Bot-Api-Secret-Token'}
+              placeholder={
+                keys?.telegram_webhook_secret ? 'Оставьте пустым, чтобы не менять' : 'X-Telegram-Bot-Api-Secret-Token'
+              }
               className="mt-1"
               autoComplete="new-password"
             />
-            <p className="mt-1 text-xs text-[var(--portal-text-muted)]">Секрет для проверки webhook Telegram (заголовок X-Telegram-Bot-Api-Secret-Token).</p>
+            <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
+              Секрет для проверки webhook Telegram (заголовок X-Telegram-Bot-Api-Secret-Token).
+            </p>
           </div>
           <div>
             <Label htmlFor="env_cron_secret">Cron secret (запланированные рассылки)</Label>
@@ -1049,11 +1084,15 @@ export function SettingsForms() {
               ariaLabelHide="Скрыть ключ"
               value={envVars.deepseek_api_key}
               onChange={(e) => setEnvVars((p) => ({ ...p, deepseek_api_key: e.target.value }))}
-              placeholder={keys?.deepseek_api_key ? 'Оставьте пустым, чтобы не менять' : 'Основные ключи — в Настройки AI'}
+              placeholder={
+                keys?.deepseek_api_key ? 'Оставьте пустым, чтобы не менять' : 'Основные ключи — в Настройки AI'
+              }
               className="mt-1"
               autoComplete="new-password"
             />
-            <p className="mt-1 text-xs text-[var(--portal-text-muted)]">Используется, если в «Настройки AI» не заданы сохранённые ключи.</p>
+            <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
+              Используется, если в «Настройки AI» не заданы сохранённые ключи.
+            </p>
           </div>
           <div>
             <Label htmlFor="env_nextauth_url">NEXTAUTH_URL (URL для NextAuth)</Label>
@@ -1066,7 +1105,8 @@ export function SettingsForms() {
               className="mt-1"
             />
             <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
-              Хранится в БД; имеет приоритет над «URL сайта». Для локальной разработки при продакшен-URL сайта укажите здесь origin с localhost (порт как у dev-сервера), иначе возможны ошибки сессии NextAuth.
+              Хранится в БД; имеет приоритет над «URL сайта». Для локальной разработки при продакшен-URL сайта укажите
+              здесь origin с localhost (порт как у dev-сервера), иначе возможны ошибки сессии NextAuth.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -1076,10 +1116,7 @@ export function SettingsForms() {
             <Button
               type="button"
               variant="secondary"
-              disabled={
-                testingTelegram ||
-                !(keys?.telegram_bot_token || envVars.telegram_bot_token.trim())
-              }
+              disabled={testingTelegram || !(keys?.telegram_bot_token || envVars.telegram_bot_token.trim())}
               onClick={async () => {
                 setTestingTelegram(true);
                 try {
@@ -1125,10 +1162,7 @@ export function SettingsForms() {
             <Button
               type="button"
               variant="secondary"
-              disabled={
-                registeringTelegramCommands ||
-                !(keys?.telegram_bot_token || envVars.telegram_bot_token.trim())
-              }
+              disabled={registeringTelegramCommands || !(keys?.telegram_bot_token || envVars.telegram_bot_token.trim())}
               onClick={async () => {
                 setRegisteringTelegramCommands(true);
                 try {
@@ -1177,7 +1211,8 @@ export function SettingsForms() {
             </Button>
           </div>
           <p className="text-xs text-[var(--portal-text-muted)]">
-            После смены токена: сохраните форму → «Проверить Telegram» → «Зарегистрировать webhook». Оповещения: заявки, регистрации, оплаты, тикеты.
+            После смены токена: сохраните форму → «Проверить Telegram» → «Зарегистрировать webhook». Оповещения: заявки,
+            регистрации, оплаты, тикеты.
           </p>
         </form>
       </div>
@@ -1185,10 +1220,11 @@ export function SettingsForms() {
       <div className="portal-card p-6">
         <h2 className="text-base font-semibold text-[var(--portal-text)]">Импорт из переменных окружения процесса</h2>
         <p className="mt-1 text-sm text-[var(--portal-text-muted)] max-w-2xl">
-          После первого деплоя можно перенести значения из <code className="rounded bg-[#F1F5F9] px-1">.env</code> на сервере в БД одной операцией.
-          Перезаписываются только те ключи, для которых в окружении процесса задано непустое значение.{' '}
-          <code className="rounded bg-[#F1F5F9] px-1">DATABASE_URL</code> и{' '}
-          <code className="rounded bg-[#F1F5F9] px-1">NEXTAUTH_SECRET</code> сюда не входят — их задают только в панели хостинга / bootstrap-<code className="rounded bg-[#F1F5F9] px-1">.env</code>.
+          После первого деплоя можно перенести значения из <code className="rounded bg-[#F1F5F9] px-1">.env</code> на
+          сервере в БД одной операцией. Перезаписываются только те ключи, для которых в окружении процесса задано
+          непустое значение. <code className="rounded bg-[#F1F5F9] px-1">DATABASE_URL</code> и{' '}
+          <code className="rounded bg-[#F1F5F9] px-1">NEXTAUTH_SECRET</code> сюда не входят — их задают только в панели
+          хостинга / bootstrap-<code className="rounded bg-[#F1F5F9] px-1">.env</code>.
         </p>
         <details className="mt-4 max-w-3xl rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4">
           <summary className="cursor-pointer text-sm font-medium text-[var(--portal-text)]">
@@ -1200,14 +1236,13 @@ export function SettingsForms() {
                 <span className="text-[var(--portal-text)]">{e.key}</span>
                 {' ← '}
                 {e.env}
-                {e.sensitive ? (
-                  <span className="text-amber-700"> (секрет)</span>
-                ) : null}
+                {e.sensitive ? <span className="text-amber-700"> (секрет)</span> : null}
               </li>
             ))}
           </ul>
           <p className="mt-3 text-xs text-[var(--portal-text-muted)]">
-            Полное соответствие ключей и переменных см. в <code className="rounded bg-[#F1F5F9] px-1">lib/settings-import-env.ts</code> и{' '}
+            Полное соответствие ключей и переменных см. в{' '}
+            <code className="rounded bg-[#F1F5F9] px-1">lib/settings-import-env.ts</code> и{' '}
             <code className="rounded bg-[#F1F5F9] px-1">docs/Env-Config.md</code>.
           </p>
         </details>

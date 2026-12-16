@@ -19,9 +19,9 @@ fi
 ssh -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes "${USER}@${HOST}" bash -se <<'REMOTE'
 set -euo pipefail
 DB=/opt/ALETHEIA/prisma/dev.db
-sqlite3 "$DB" "UPDATE SystemSetting SET value='admin@avaterra.pro' WHERE key='resend_from';"
+sqlite3 "$DB" "UPDATE SystemSetting SET value='admin@avaterra-school.ru' WHERE key='resend_from';"
 if command -v pm2 >/dev/null 2>&1; then
   pm2 restart aletheia >/dev/null
 fi
-echo "resend_from set to admin@avaterra.pro and app restarted"
+echo "resend_from set to admin@avaterra-school.ru and app restarted"
 REMOTE

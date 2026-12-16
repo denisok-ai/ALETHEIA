@@ -48,7 +48,7 @@ notify() {
 if [ "$code" = "200" ]; then
   if [ "$fails" -ge "$THRESHOLD" ]; then
     echo "$(date -Iseconds) ВОССТАНОВЛЕН после $fails неудач" >> "$LOG"
-    notify "✅ avaterra.pro снова доступен (был недоступен ~$((fails * 5)) мин)"
+    notify "✅ avaterra-school.ru снова доступен (был недоступен ~$((fails * 5)) мин)"
   fi
   echo 0 > "$STATE"
   exit 0
@@ -60,6 +60,6 @@ echo "$(date -Iseconds) НЕДОСТУПЕН (HTTP=$code), подряд: $fails"
 
 # Тревога ровно на пороге — дальше молчим, чтобы не спамить каждые 5 минут
 if [ "$fails" -eq "$THRESHOLD" ]; then
-  notify "🔴 avaterra.pro не отвечает уже ~$((fails * 5)) мин (health HTTP=$code). Сервис: $(systemctl is-active aletheia 2>/dev/null)"
+  notify "🔴 avaterra-school.ru не отвечает уже ~$((fails * 5)) мин (health HTTP=$code). Сервис: $(systemctl is-active aletheia 2>/dev/null)"
 fi
 exit 1

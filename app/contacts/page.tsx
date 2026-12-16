@@ -12,7 +12,7 @@ import { getMaxBotUsername, maxBotDeepLink } from '@/lib/max-bot/links';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/contacts`;
   return {
     ...buildPublicPageMetadata({
@@ -26,13 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactsPage() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/contacts`;
   // Только реальные данные из настроек: заглушки уходили в schema.org и
   // выдавали поисковикам несуществующие телефон и адрес. См. Footer.tsx.
   const phone = settings.contact_phone?.trim() || null;
   const phoneHref = phone && phone.replace(/\D/g, '').length >= 10 ? `tel:${phone.replace(/\D/g, '')}` : null;
-  const notifyEmail = settings.resend_notify_email?.trim() || 'support@avaterra.pro';
+  const notifyEmail = settings.resend_notify_email?.trim() || 'support@avaterra-school.ru';
   const streetAddress = settings.company_legal_address?.trim() || null;
   // Город указываем только вместе с адресом — иначе в разметке остаётся
   // «Москва» без улицы, что для ContactPoint бесполезно.

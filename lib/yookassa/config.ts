@@ -4,12 +4,7 @@
  */
 import { prisma } from '@/lib/db';
 import { decrypt } from '@/lib/encrypt';
-import {
-  PAYMENT_MODES,
-  PAYMENT_SUBJECTS,
-  TAX_SYSTEM_CODES,
-  VAT_CODES,
-} from '@/lib/yookassa/payloads';
+import { PAYMENT_MODES, PAYMENT_SUBJECTS, TAX_SYSTEM_CODES, VAT_CODES } from '@/lib/yookassa/payloads';
 import type { YooKassaReceiptSettings } from '@/lib/yookassa/types';
 
 export const YOOKASSA_SETTING_KEYS = [
@@ -33,7 +28,7 @@ export type YooKassaConfig = {
   /** Тестовый магазин ЮKassa (отдельные shopId и secretKey). */
   test: boolean;
   receipts: YooKassaReceiptSettings;
-  /** Базовый URL для return_url (например https://avaterra.pro); null — берём site_url. */
+  /** Базовый URL для return_url (например https://avaterra-school.ru); null — берём site_url. */
   returnUrlBase: string | null;
   /** Проверять IP отправителя уведомления по списку ЮKassa. */
   ipCheck: boolean;

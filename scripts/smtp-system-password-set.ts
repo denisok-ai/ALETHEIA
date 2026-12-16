@@ -7,7 +7,7 @@
  *
  * Опционально обновить открытые поля SMTP в БД (если нужно без админки):
  *   SMTP_NEW_PASSWORD='...' npx tsx scripts/smtp-system-password-set.ts \
- *     --smtp-host mail.avaterra.pro --smtp-user admin@avaterra.pro --smtp-port 587
+ *     --smtp-host mail.avaterra-school.ru --smtp-user admin@avaterra-school.ru --smtp-port 587
  *
  * После записи перезапустите приложение (PM2/systemd), чтобы сбросить кэш getEnvOverrides в памяти.
  */

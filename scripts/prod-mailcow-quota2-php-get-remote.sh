@@ -12,15 +12,15 @@ set -a; . ./mailcow.conf; set +a
 M=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/{print;exit}')
 echo "=== quota2 ==="
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT * FROM quota2 WHERE username LIKE '%@avaterra.pro';"
+  "SELECT * FROM quota2 WHERE username LIKE '%@avaterra-school.ru';"
 echo ""
 echo "=== tags_mailbox ==="
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT * FROM tags_mailbox WHERE username LIKE '%@avaterra.pro';" 2>/dev/null || echo "(empty/missing)"
+  "SELECT * FROM tags_mailbox WHERE username LIKE '%@avaterra-school.ru';" 2>/dev/null || echo "(empty/missing)"
 echo ""
 echo "=== grouped_sender_acl ==="
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT * FROM grouped_sender_acl WHERE username LIKE '%@avaterra.pro';" 2>/dev/null || true
+  "SELECT * FROM grouped_sender_acl WHERE username LIKE '%@avaterra-school.ru';" 2>/dev/null || true
 echo ""
 echo "=== PHP mailbox get via CLI ==="
 PHP=$(docker ps --format '{{.Names}}' | awk '/php-fpm-mailcow/{print;exit}')
@@ -32,7 +32,7 @@ require_once "/web/inc/functions.docker.inc.php";
 $dsn = $database_type . ":unix_socket=" . $database_sock . ";dbname=" . $database_name;
 $pdo = new PDO($dsn, $database_user, $database_pass, [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
 $GLOBALS["pdo"] = $pdo;
-foreach (["info@avaterra.pro","admin@avaterra.pro"] as $u) {
+foreach (["info@avaterra-school.ru","admin@avaterra-school.ru"] as $u) {
   $r = mailbox("get", "mailbox", $u);
   echo $u . " => " . json_encode($r, JSON_UNESCAPED_UNICODE) . "\n";
 }

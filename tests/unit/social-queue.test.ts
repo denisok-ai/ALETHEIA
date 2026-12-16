@@ -115,7 +115,7 @@ describe('parseQueueInput', () => {
         { ...ok, title: '' },
         { ...ok, ref: 'tg-02', scheduledAt: 'когда-нибудь' },
       ],
-      { mediaDir: DIR },
+      { mediaDir: DIR }
     );
     expect(r.entries).toEqual([]);
     expect(r.errors.some((e) => e.startsWith('запись 1') && e.includes('..'))).toBe(true);
@@ -187,8 +187,8 @@ describe('parseQueueInput: необязательное поле url', () => {
     expect(r.entries[0]).not.toHaveProperty('url');
   });
 
-  it('валидный https-адрес на avaterra.pro проходит и попадает в entry', () => {
-    const url = 'https://avaterra.pro/glossary/myshechnoe-testirovanie';
+  it('валидный https-адрес на avaterra-school.ru проходит и попадает в entry', () => {
+    const url = 'https://avaterra-school.ru/glossary/myshechnoe-testirovanie';
     const r = parseQueueInput([{ ...base, url }], { mediaDir: DIR });
     expect(r.errors).toEqual([]);
     expect(r.entries[0].url).toBe(url);
@@ -198,17 +198,17 @@ describe('parseQueueInput: необязательное поле url', () => {
     const r = parseQueueInput([{ ...base, url: 'https://example.com/page' }], { mediaDir: DIR });
     expect(r.entries).toEqual([]);
     expect(r.errors[0]).toContain('example.com');
-    expect(r.errors[0]).toContain('avaterra.pro');
+    expect(r.errors[0]).toContain('avaterra-school.ru');
   });
 
-  it('домен-подделка (avaterra.pro.evil.ru) — ошибка', () => {
-    const r = parseQueueInput([{ ...base, url: 'https://avaterra.pro.evil.ru/x' }], { mediaDir: DIR });
+  it('домен-подделка (avaterra-school.ru.evil.ru) — ошибка', () => {
+    const r = parseQueueInput([{ ...base, url: 'https://avaterra-school.ru.evil.ru/x' }], { mediaDir: DIR });
     expect(r.entries).toEqual([]);
     expect(r.errors[0]).toContain('не разрешён');
   });
 
   it('http вместо https — ошибка', () => {
-    const r = parseQueueInput([{ ...base, url: 'http://avaterra.pro/glossary/x' }], { mediaDir: DIR });
+    const r = parseQueueInput([{ ...base, url: 'http://avaterra-school.ru/glossary/x' }], { mediaDir: DIR });
     expect(r.entries).toEqual([]);
     expect(r.errors[0]).toContain('https');
   });
@@ -226,8 +226,8 @@ describe('parseQueueInput: необязательное поле url', () => {
 
   it('текстовый пост тоже принимает url', () => {
     const text = { title: 'Вопрос', body: 'Текст', ref: 'tg-02', scheduledAt: '2026-10-14 10:00' };
-    const r = parseQueueInput([{ ...text, url: 'https://avaterra.pro/blog/some-article' }], { mediaDir: DIR });
+    const r = parseQueueInput([{ ...text, url: 'https://avaterra-school.ru/blog/some-article' }], { mediaDir: DIR });
     expect(r.errors).toEqual([]);
-    expect(r.entries[0].url).toBe('https://avaterra.pro/blog/some-article');
+    expect(r.entries[0].url).toBe('https://avaterra-school.ru/blog/some-article');
   });
 });

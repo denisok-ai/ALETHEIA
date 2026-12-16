@@ -46,7 +46,7 @@ else
 fi
 
 echo ""
-echo "=== Тест TCP до submission (587) на mail.avaterra.pro ==="
-timeout 4 bash -c 'echo QUIT | openssl s_client -connect mail.avaterra.pro:587 -starttls smtp 2>/dev/null' | head -20 || echo "(openssl недоступен или таймаут)"
+echo "=== Тест TCP до submission (587) на mail.avaterra-school.ru ==="
+timeout 4 bash -c 'echo QUIT | openssl s_client -connect mail.avaterra-school.ru:587 -starttls smtp 2>/dev/null' | head -20 || echo "(openssl недоступен или таймаут)"
 
 REMOTE

@@ -89,7 +89,7 @@ describe('итоги по дням (total)', () => {
     expect(r.status.state).toBe('ok');
     const total = r.rows.filter((x) => x.dimension === 'total');
     expect(total).toHaveLength(8);
-    expect(total.every((x) => x.source === 'metrika' && x.host === 'avaterra.pro' && x.key === '')).toBe(true);
+    expect(total.every((x) => x.source === 'metrika' && x.host === 'avaterra-school.ru' && x.key === '')).toBe(true);
     expect(total.filter((x) => x.date === '2026-10-01')).toEqual([
       expect.objectContaining({ measure: 'visits', value: 12 }),
       expect.objectContaining({ measure: 'users', value: 9 }),
@@ -130,16 +130,12 @@ describe('цели', () => {
           { id: 202, name: 'Оплата', type: 'url' },
         ],
       }),
-      goalsStat: [
-        json(200, { data: [{ dimensions: [{ name: '2026-10-01' }], metrics: [4, 1] }] }),
-      ],
+      goalsStat: [json(200, { data: [{ dimensions: [{ name: '2026-10-01' }], metrics: [4, 1] }] })],
     });
     const r = await fetchMetrikaDaily(PERIOD);
     expect(r.status.state).toBe('ok');
     // порядок запросов: сначала список, потом отчёт по целям
-    const goalsListIdx = reqUrls().findIndex((u) =>
-      u.includes(`/management/v1/counter/${METRIKA_COUNTER_ID}/goals`)
-    );
+    const goalsListIdx = reqUrls().findIndex((u) => u.includes(`/management/v1/counter/${METRIKA_COUNTER_ID}/goals`));
     const goalsStatIdx = reqUrls().findIndex((u) => u.includes('ym%3As%3Agoal101reaches'));
     expect(goalsListIdx).toBeGreaterThanOrEqual(0);
     expect(goalsStatIdx).toBeGreaterThan(goalsListIdx);

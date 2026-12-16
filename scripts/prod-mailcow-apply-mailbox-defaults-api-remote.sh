@@ -2,8 +2,8 @@
 # Применить протоколы/SOGo/квоту через Mailcow API edit/mailbox (не raw SQL).
 # Raw SQL оставляет attribute_hash="" — UI показывает красные крестики и quota 0/∞.
 #
-#   MAILBOX_USER=info@avaterra.pro bash scripts/prod-mailcow-apply-mailbox-defaults-api-remote.sh
-#   bash scripts/prod-mailcow-apply-mailbox-defaults-api-remote.sh info@avaterra.pro yarik@avaterra.pro
+#   MAILBOX_USER=info@avaterra-school.ru bash scripts/prod-mailcow-apply-mailbox-defaults-api-remote.sh
+#   bash scripts/prod-mailcow-apply-mailbox-defaults-api-remote.sh info@avaterra-school.ru yarik@avaterra-school.ru
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,7 +21,7 @@ if [[ $# -gt 0 ]]; then
 elif [[ -n "${MAILBOX_USER:-}" ]]; then
   MAILBOXES=("$MAILBOX_USER")
 else
-  MAILBOXES=(info@avaterra.pro yarik@avaterra.pro support@avaterra.pro)
+  MAILBOXES=(info@avaterra-school.ru yarik@avaterra-school.ru support@avaterra-school.ru)
 fi
 
 MAILBOXES_JSON=$(printf '%s\n' "${MAILBOXES[@]}" | jq -R . | jq -s -c .)
@@ -56,7 +56,7 @@ for (const [k, v] of Object.entries(envFile)) {
   if (process.env[k] === undefined) process.env[k] = v;
 }
 
-const base = String(process.env.MAILCOW_API_URL || 'https://mail.avaterra.pro').replace(/\/+$/, '');
+const base = String(process.env.MAILCOW_API_URL || 'https://mail.avaterra-school.ru').replace(/\/+$/, '');
 const apiKey = process.env.MAILCOW_API_KEY;
 if (!apiKey) throw new Error('MAILCOW_API_KEY missing in /opt/ALETHEIA/.env');
 
@@ -177,7 +177,7 @@ M=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/{print;exit}')
 echo ""
 echo "=== _sogo_static_view ==="
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT c_uid, mail, domain FROM _sogo_static_view WHERE mail LIKE '%@avaterra.pro' ORDER BY mail;"
+  "SELECT c_uid, mail, domain FROM _sogo_static_view WHERE mail LIKE '%@avaterra-school.ru' ORDER BY mail;"
 
 echo ""
 echo "=== DB attributes ==="

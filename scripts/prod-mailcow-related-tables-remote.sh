@@ -17,13 +17,13 @@ echo ""
 for tbl in user_acl app_password relayed rcpt_maps quarantine quarantine_notification filterconf sogo_cache_folder sogo_admin sogo_user_profile; do
   echo "=== $tbl info@ vs admin@ ==="
   docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-    "SELECT * FROM $tbl WHERE username IN ('info@avaterra.pro','admin@avaterra.pro') LIMIT 5;" 2>/dev/null \
+    "SELECT * FROM $tbl WHERE username IN ('info@avaterra-school.ru','admin@avaterra-school.ru') LIMIT 5;" 2>/dev/null \
     || echo "(table missing or no username col)"
 done
 echo ""
 echo "=== mailbox count per domain ==="
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT domain, COUNT(*) c FROM mailbox WHERE domain='avaterra.pro' GROUP BY domain;"
+  "SELECT domain, COUNT(*) c FROM mailbox WHERE domain='avaterra-school.ru' GROUP BY domain;"
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT domain, mailboxes FROM domain WHERE domain='avaterra.pro';"
+  "SELECT domain, mailboxes FROM domain WHERE domain='avaterra-school.ru';"
 REMOTE

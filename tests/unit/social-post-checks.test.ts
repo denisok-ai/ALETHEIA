@@ -102,12 +102,12 @@ describe('checkQueuedPost: окно длины и CTA по postType', () => {
   });
 
   it('тот же тип со ссылкой на сайт — CTA есть', () => {
-    const r = check({ postType: 'pain', body: CLEAN_BODY + ' Программа: https://avaterra.pro/course/navyki' });
+    const r = check({ postType: 'pain', body: CLEAN_BODY + ' Программа: https://avaterra-school.ru/course/navyki' });
     expect(r.warnings.some((w) => w.includes('ждёт CTA'))).toBe(false);
   });
 
   // Известный дефект quality-gates.ts: CTA_HINT_PATTERNS с \b не срабатывают на кириллических словах
-  // («Подробнее», «курс», «сохраните»). Только ссылка или avaterra.pro снимают предупреждение.
+  // («Подробнее», «курс», «сохраните»). Только ссылка или avaterra-school.ru снимают предупреждение.
   it('призыв словом «Подробнее» снимает CTA-предупреждение', () => {
     const r = check({ postType: 'pain', body: CLEAN_BODY + ' Подробнее в описании курса.' });
     expect(r.warnings.some((w) => w.includes('ждёт CTA'))).toBe(false);
@@ -122,7 +122,7 @@ describe('checkQueuedPost: прочее', () => {
   });
 
   it('ссылка на сайт не даёт латиницу в предупреждениях', () => {
-    const r = check({ body: CLEAN_BODY + ' Глоссарий: https://avaterra.pro/glossary/telesnaya-pamyat' });
+    const r = check({ body: CLEAN_BODY + ' Глоссарий: https://avaterra-school.ru/glossary/telesnaya-pamyat' });
     expect(r.warnings.some((w) => w.includes('латинские'))).toBe(false);
     expect(r.problems).toEqual([]);
   });
@@ -161,10 +161,7 @@ describe('postType в формате очереди', () => {
 });
 
 describe('черновик контент-плана 19.10 (docs/marketing)', () => {
-  const files = [
-    'docs/marketing/queue-text-2026-10-19.telegram.json',
-    'docs/marketing/queue-text-2026-10-19.max.json',
-  ];
+  const files = ['docs/marketing/queue-text-2026-10-19.telegram.json', 'docs/marketing/queue-text-2026-10-19.max.json'];
   for (const rel of files) {
     it(`${path.basename(rel)} проходит проверку без исключений`, () => {
       const items = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')) as Array<{

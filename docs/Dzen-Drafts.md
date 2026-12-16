@@ -42,7 +42,7 @@
 
 С найденным напряжением можно работать: определить, какая ситуация или эмоция его держит, и завершить эту реакцию. В школе Аватэрра этому учатся через телесную обратную связь — тело само показывает, на какую тему оно реагирует зажимом, быстрее, чем перебор мыслей в голове.
 
-Подробный разбор, куда девается непрожитая эмоция и как её отпустить, — в статье на сайте школы: **[почему стресс живёт в теле годами](https://avaterra.pro/blog/stress-nakaplivaetsya-v-tele?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**. А если хочется не разовой разгрузки, а вернуть себе ресурс в принципе — посмотрите **[курс «Пробуждение»](https://avaterra.pro/course/probuzhdenie?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**: 21 день коротких практик по 15 минут.
+Подробный разбор, куда девается непрожитая эмоция и как её отпустить, — в статье на сайте школы: **[почему стресс живёт в теле годами](https://avaterra-school.ru/blog/stress-nakaplivaetsya-v-tele?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**. А если хочется не разовой разгрузки, а вернуть себе ресурс в принципе — посмотрите **[курс «Пробуждение»](https://avaterra-school.ru/course/probuzhdenie?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**: 21 день коротких практик по 15 минут.
 
 _Это не медицинская рекомендация и не замена врачу или психотерапевту. При стойкой усталости, боли или тревоге обратитесь к специалисту._
 
@@ -77,7 +77,7 @@ _Это не медицинская рекомендация и не замен�
 
 Работать нужно там, где хранится реакция, — в самом теле. Коротко порядок такой: заметить отклик (где сжимается, что с дыханием), найти, на что именно он отвечает, и завершить прерванную реакцию. Когда это сделано, меняется не «мышление» — меняется сам автоматический отклик. А за ним и поведение: та же ситуация перестаёт выбивать из колеи.
 
-Именно с этим — с телесной реакцией, а не с уговорами себя — работает подход школы Аватэрра. Полный разбор, почему знания не меняют жизнь и что работает вместо силы воли, — в статье: **[«я всё понимаю», но ничего не меняется](https://avaterra.pro/blog/ponimayu-no-nichego-ne-menyaetsya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**. Осваивают этот навык на курсе **[«Тело не врёт»](https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**.
+Именно с этим — с телесной реакцией, а не с уговорами себя — работает подход школы Аватэрра. Полный разбор, почему знания не меняют жизнь и что работает вместо силы воли, — в статье: **[«я всё понимаю», но ничего не меняется](https://avaterra-school.ru/blog/ponimayu-no-nichego-ne-menyaetsya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**. Осваивают этот навык на курсе **[«Тело не врёт»](https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**.
 
 _Это не медицинская рекомендация и не замена врачу или психотерапевту. При острых состояниях обратитесь к специалисту._
 
@@ -112,7 +112,7 @@ _Это не медицинская рекомендация и не замен�
 
 Работа идёт в обратном порядке: по сегодняшней реакции найти её настоящий источник, а потом завершить старую реакцию — чтобы та же фраза партнёра перестала быть спусковым крючком. Не потому что вы «держите себя в руках», а потому что держать больше нечего.
 
-Как это устроено и с чего начать — в статье школы Аватэрра: **[почему старые обиды мешают новым отношениям](https://avaterra.pro/blog/starye-obidy-i-otnosheniya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**. А сам навык — находить причину реакции и отпускать её — осваивают на курсе **[«Тело не врёт»](https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**.
+Как это устроено и с чего начать — в статье школы Аватэрра: **[почему старые обиды мешают новым отношениям](https://avaterra-school.ru/blog/starye-obidy-i-otnosheniya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**. А сам навык — находить причину реакции и отпускать её — осваивают на курсе **[«Тело не врёт»](https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?utm_source=dzen&utm_medium=article&utm_campaign=blog_repost)**.
 
 _Это не медицинская рекомендация и не замена врачу или психотерапевту. При острых состояниях обратитесь к специалисту._
 

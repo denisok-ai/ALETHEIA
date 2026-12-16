@@ -29,15 +29,18 @@ export function VitalityBackgroundArt() {
           strokeWidth={0.95}
           opacity={0.5}
         />
-        <Path
-          d="M 360 720 Q 420 660 520 700"
+        <Path d="M 360 720 Q 420 660 520 700" fill="none" stroke="#2d5aa1" strokeWidth={0.9} opacity={0.28} />
+        <Circle cx={478} cy={198} r={74} fill="none" stroke="#c4a060" strokeWidth={0.45} opacity={0.22} />
+        <Circle
+          cx={478}
+          cy={198}
+          r={108}
           fill="none"
           stroke="#2d5aa1"
-          strokeWidth={0.9}
-          opacity={0.28}
+          strokeWidth={0.35}
+          opacity={0.14}
+          strokeDasharray="5 11"
         />
-        <Circle cx={478} cy={198} r={74} fill="none" stroke="#c4a060" strokeWidth={0.45} opacity={0.22} />
-        <Circle cx={478} cy={198} r={108} fill="none" stroke="#2d5aa1" strokeWidth={0.35} opacity={0.14} strokeDasharray="5 11" />
       </Svg>
     </View>
   );
@@ -84,7 +87,9 @@ export function CertificateVitality({ data }: { data: CertificateData }) {
         <Text style={{ fontSize: 11, letterSpacing: 2.2, color: COLORS.blogGold, marginTop: 22, fontWeight: 600 }}>
           СЕРТИФИКАТ
         </Text>
-        <Text style={{ fontSize: 20, color: COLORS.primaryDark, marginTop: 10, fontWeight: 600 }}>Тело знает ответ</Text>
+        <Text style={{ fontSize: 20, color: COLORS.primaryDark, marginTop: 10, fontWeight: 600 }}>
+          Тело знает ответ
+        </Text>
         <Text style={{ fontSize: 9.5, color: COLORS.muted, marginTop: 8, lineHeight: 1.45, maxWidth: 380 }}>
           Материалы для тех, кто хочет слышать тело глубже и работать с причиной, а не только со следствием.
         </Text>
@@ -113,7 +118,7 @@ export function CertificateVitality({ data }: { data: CertificateData }) {
         </View>
         <View style={{ flex: 1 }} />
         <Text style={{ fontSize: 8.5, color: COLORS.muted, lineHeight: 1.4, maxWidth: 400 }}>
-          Поделитесь достижением — отметьте @avaterra.pro · #мышечноетестирование · #Аватерра
+          Поделитесь достижением — отметьте @avaterra-school.ru · #мышечноетестирование · #Аватерра
         </Text>
         <View
           style={{
@@ -129,7 +134,9 @@ export function CertificateVitality({ data }: { data: CertificateData }) {
           <Text style={{ fontSize: 9, color: COLORS.dark }}>{data.date}</Text>
         </View>
         {exp ? <Text style={{ fontSize: 8, color: COLORS.muted, marginTop: 6 }}>Действителен до {exp}</Text> : null}
-        <Text style={{ fontSize: 9, color: COLORS.linkAccent, marginTop: 10, fontWeight: 600 }}>avaterra.pro</Text>
+        <Text style={{ fontSize: 9, color: COLORS.linkAccent, marginTop: 10, fontWeight: 600 }}>
+          avaterra-school.ru
+        </Text>
       </View>
     </Page>
   );
@@ -146,13 +153,7 @@ export function AwakenBackgroundArt() {
         <Ellipse cx={297} cy={138} rx={220} ry={118} fill="#fdecef" opacity={0.95} />
         <Ellipse cx={297} cy={128} rx={140} ry={72} fill="#fce4d6" opacity={0.55} />
         <Circle cx={297} cy={118} r={48} fill="#f6c4a8" opacity={0.35} />
-        <Path
-          d="M 0 280 Q 180 220 297 300 T 595 260"
-          fill="none"
-          stroke="#ce8fb0"
-          strokeWidth={1.4}
-          opacity={0.45}
-        />
+        <Path d="M 0 280 Q 180 220 297 300 T 595 260" fill="none" stroke="#ce8fb0" strokeWidth={1.4} opacity={0.45} />
         <Path
           d="M 40 520 Q 200 420 297 520 Q 400 620 555 500"
           fill="none"
@@ -167,22 +168,28 @@ export function AwakenBackgroundArt() {
           strokeWidth={1.6}
           opacity={0.5}
         />
-        <Path
-          d="M 120 680 Q 297 600 475 680"
+        <Path d="M 120 680 Q 297 600 475 680" fill="none" stroke="#a67c52" strokeWidth={0.9} opacity={0.4} />
+        <Path d="M 48 88 Q 297 48 548 92" fill="none" stroke="#2d5aa1" strokeWidth={0.55} opacity={0.35} />
+        <Rect
+          x={32}
+          y={32}
+          width={W - 64}
+          height={H - 64}
           fill="none"
           stroke="#a67c52"
-          strokeWidth={0.9}
-          opacity={0.4}
+          strokeWidth={1.5}
+          opacity={0.55}
         />
-        <Path
-          d="M 48 88 Q 297 48 548 92"
+        <Rect
+          x={44}
+          y={44}
+          width={W - 88}
+          height={H - 88}
           fill="none"
           stroke="#2d5aa1"
-          strokeWidth={0.55}
-          opacity={0.35}
+          strokeWidth={0.5}
+          opacity={0.28}
         />
-        <Rect x={32} y={32} width={W - 64} height={H - 64} fill="none" stroke="#a67c52" strokeWidth={1.5} opacity={0.55} />
-        <Rect x={44} y={44} width={W - 88} height={H - 88} fill="none" stroke="#2d5aa1" strokeWidth={0.5} opacity={0.28} />
       </Svg>
     </View>
   );
@@ -213,30 +220,57 @@ export function CertificateAwaken({ data }: { data: CertificateData }) {
               : {}),
           }}
         >
-        <CertificateSiteBrandMark marginBottom={8} width={168} height={52} />
-        <Text style={{ fontSize: 12, letterSpacing: 2, color: COLORS.blogGold, marginTop: 28, fontWeight: 600 }}>СЕРТИФИКАТ</Text>
-        <Text style={{ fontSize: 22, color: COLORS.primaryDark, marginTop: 10, fontWeight: 600, textAlign: 'center' }}>
-          Пробуждение через тело
-        </Text>
-        <Text style={{ fontSize: 10, color: COLORS.muted, marginTop: 12, textAlign: 'center', maxWidth: 420, lineHeight: 1.5 }}>
-          «Когда тело просыпается, меняется и жизнь. Этот сертификат — память о живом опыте, который остаётся с
-          вами.»
-        </Text>
-        <View style={{ height: 2, width: 168, backgroundColor: COLORS.linkAccent, marginTop: 22, opacity: 0.45 }} />
-        <Text style={{ fontSize: 11, color: COLORS.muted, marginTop: 26 }}>Настоящим удостоверяется, что</Text>
-        <Text style={{ fontSize: 21, color: COLORS.dark, marginTop: 8, fontWeight: 600, textAlign: 'center' }}>{data.userName}</Text>
-        <Text style={{ fontSize: 11, color: COLORS.muted, marginTop: 14 }}>прошёл(ла) программу</Text>
-        <Text style={{ fontSize: 15, color: COLORS.primary, marginTop: 6, fontWeight: 600, textAlign: 'center' }}>{data.courseName}</Text>
-        <View style={{ flex: 1 }} />
-        <Text style={{ fontSize: 8.5, color: COLORS.muted, textAlign: 'center', lineHeight: 1.45, maxWidth: 440 }}>
-          Сохраните PDF — он отлично смотрится в сторис и на печати. Отметьте школу: @avaterra.pro · #Пробуждение
-        </Text>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginTop: 16, paddingHorizontal: 8 }}>
-          <Text style={{ fontSize: 9, color: COLORS.dark }}>№ {data.certNumber}</Text>
-          <Text style={{ fontSize: 9, color: COLORS.dark }}>{data.date}</Text>
-        </View>
-        {exp ? <Text style={{ fontSize: 8, color: COLORS.muted, marginTop: 8 }}>Действителен до {exp}</Text> : null}
-        <Text style={{ fontSize: 9, color: COLORS.linkAccent, marginTop: 12, fontWeight: 600 }}>avaterra.pro</Text>
+          <CertificateSiteBrandMark marginBottom={8} width={168} height={52} />
+          <Text style={{ fontSize: 12, letterSpacing: 2, color: COLORS.blogGold, marginTop: 28, fontWeight: 600 }}>
+            СЕРТИФИКАТ
+          </Text>
+          <Text
+            style={{ fontSize: 22, color: COLORS.primaryDark, marginTop: 10, fontWeight: 600, textAlign: 'center' }}
+          >
+            Пробуждение через тело
+          </Text>
+          <Text
+            style={{
+              fontSize: 10,
+              color: COLORS.muted,
+              marginTop: 12,
+              textAlign: 'center',
+              maxWidth: 420,
+              lineHeight: 1.5,
+            }}
+          >
+            «Когда тело просыпается, меняется и жизнь. Этот сертификат — память о живом опыте, который остаётся с вами.»
+          </Text>
+          <View style={{ height: 2, width: 168, backgroundColor: COLORS.linkAccent, marginTop: 22, opacity: 0.45 }} />
+          <Text style={{ fontSize: 11, color: COLORS.muted, marginTop: 26 }}>Настоящим удостоверяется, что</Text>
+          <Text style={{ fontSize: 21, color: COLORS.dark, marginTop: 8, fontWeight: 600, textAlign: 'center' }}>
+            {data.userName}
+          </Text>
+          <Text style={{ fontSize: 11, color: COLORS.muted, marginTop: 14 }}>прошёл(ла) программу</Text>
+          <Text style={{ fontSize: 15, color: COLORS.primary, marginTop: 6, fontWeight: 600, textAlign: 'center' }}>
+            {data.courseName}
+          </Text>
+          <View style={{ flex: 1 }} />
+          <Text style={{ fontSize: 8.5, color: COLORS.muted, textAlign: 'center', lineHeight: 1.45, maxWidth: 440 }}>
+            Сохраните PDF — он отлично смотрится в сторис и на печати. Отметьте школу: @avaterra-school.ru ·
+            #Пробуждение
+          </Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              width: '100%',
+              marginTop: 16,
+              paddingHorizontal: 8,
+            }}
+          >
+            <Text style={{ fontSize: 9, color: COLORS.dark }}>№ {data.certNumber}</Text>
+            <Text style={{ fontSize: 9, color: COLORS.dark }}>{data.date}</Text>
+          </View>
+          {exp ? <Text style={{ fontSize: 8, color: COLORS.muted, marginTop: 8 }}>Действителен до {exp}</Text> : null}
+          <Text style={{ fontSize: 9, color: COLORS.linkAccent, marginTop: 12, fontWeight: 600 }}>
+            avaterra-school.ru
+          </Text>
         </View>
       </View>
     </Page>
@@ -250,7 +284,9 @@ export function PathBackgroundArt() {
   const stones = [0, 1, 2, 3, 4].map((i) => {
     const x = 120 + i * 88;
     const y = 620 - i * 36 + Math.sin(i) * 8;
-    return <Circle key={`st-${i}`} cx={x} cy={y} r={14} fill="#faf9fc" stroke="#a67c52" strokeWidth={1.2} opacity={0.85} />;
+    return (
+      <Circle key={`st-${i}`} cx={x} cy={y} r={14} fill="#faf9fc" stroke="#a67c52" strokeWidth={1.2} opacity={0.85} />
+    );
   });
   return (
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
@@ -259,11 +295,7 @@ export function PathBackgroundArt() {
         <Path d="M 180 120 Q 297 40 415 120" fill="none" stroke="#c4a060" strokeWidth={1.8} opacity={0.42} />
         <Path d="M 200 120 L 395 120" stroke="#2d5aa1" strokeWidth={0.65} opacity={0.35} />
         <Circle cx={297} cy={118} r={6} fill="#c4a060" opacity={0.55} />
-        <Path
-          d="M 0 760 Q 150 680 297 720 T 595 740 L 595 842 L 0 842 Z"
-          fill="#ebe6f8"
-          opacity={0.55}
-        />
+        <Path d="M 0 760 Q 150 680 297 720 T 595 740 L 595 842 L 0 842 Z" fill="#ebe6f8" opacity={0.55} />
         {stones}
         <Path
           d="M 134 616 Q 220 560 297 600 T 460 640"
@@ -273,7 +305,16 @@ export function PathBackgroundArt() {
           opacity={0.35}
           strokeDasharray="4 8"
         />
-        <Rect x={36} y={36} width={W - 72} height={H - 72} fill="none" stroke="#c4a060" strokeWidth={1} opacity={0.45} />
+        <Rect
+          x={36}
+          y={36}
+          width={W - 72}
+          height={H - 72}
+          fill="none"
+          stroke="#c4a060"
+          strokeWidth={1}
+          opacity={0.45}
+        />
       </Svg>
     </View>
   );
@@ -319,20 +360,26 @@ export function CertificatePath({ data }: { data: CertificateData }) {
             borderRadius: 4,
           }}
         >
-          <Text style={{ fontSize: 8, color: COLORS.blogGoldDeep, fontWeight: 600, letterSpacing: 1.2 }}>СТАРТ ПРАКТИКИ</Text>
+          <Text style={{ fontSize: 8, color: COLORS.blogGoldDeep, fontWeight: 600, letterSpacing: 1.2 }}>
+            СТАРТ ПРАКТИКИ
+          </Text>
         </View>
-        <Text style={{ fontSize: 20, color: COLORS.primaryDark, marginTop: 18, fontWeight: 600 }}>Первый шаг сделан</Text>
+        <Text style={{ fontSize: 20, color: COLORS.primaryDark, marginTop: 18, fontWeight: 600 }}>
+          Первый шаг сделан
+        </Text>
         <Text style={{ fontSize: 9.5, color: COLORS.muted, marginTop: 10, lineHeight: 1.45, maxWidth: 400 }}>
-          Этот сертификат — не «галочка», а вход в сообщество людей, которые разговаривают с телом на языке
-          уважения и точности.
+          Этот сертификат — не «галочка», а вход в сообщество людей, которые разговаривают с телом на языке уважения и
+          точности.
         </Text>
         <Text style={{ fontSize: 11, color: COLORS.muted, marginTop: 36 }}>Удостоверяется, что</Text>
         <Text style={{ fontSize: 21, color: COLORS.dark, marginTop: 8, fontWeight: 600 }}>{data.userName}</Text>
         <Text style={{ fontSize: 11, color: COLORS.muted, marginTop: 14 }}>освоил(а) вводную программу</Text>
-        <Text style={{ fontSize: 15, color: COLORS.primaryDark, marginTop: 6, fontWeight: 600 }}>{data.courseName}</Text>
+        <Text style={{ fontSize: 15, color: COLORS.primaryDark, marginTop: 6, fontWeight: 600 }}>
+          {data.courseName}
+        </Text>
         <View style={{ flex: 1 }} />
         <Text style={{ fontSize: 8.5, color: COLORS.muted, lineHeight: 1.4 }}>
-          Расскажите друзьям, как начался ваш путь: @avaterra.pro · #Аватерра · #Мышечноетестирование
+          Расскажите друзьям, как начался ваш путь: @avaterra-school.ru · #Аватерра · #Мышечноетестирование
         </Text>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
           <Text style={{ fontSize: 9, color: COLORS.dark }}>№ {data.certNumber}</Text>
@@ -341,7 +388,7 @@ export function CertificatePath({ data }: { data: CertificateData }) {
         {exp ? <Text style={{ fontSize: 8, color: COLORS.muted, marginTop: 6 }}>Действителен до {exp}</Text> : null}
       </View>
       <View style={{ position: 'absolute', bottom: 36, left: 0, right: 0, alignItems: 'center' }}>
-        <Text style={{ fontSize: 9, color: COLORS.linkAccent, fontWeight: 600 }}>avaterra.pro</Text>
+        <Text style={{ fontSize: 9, color: COLORS.linkAccent, fontWeight: 600 }}>avaterra-school.ru</Text>
       </View>
     </Page>
   );

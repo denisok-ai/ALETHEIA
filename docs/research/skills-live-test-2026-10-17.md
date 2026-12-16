@@ -181,7 +181,7 @@ buildTelegramCaption: предупреждений 0
 Коммит `fix(social): ссылка поста в очереди, триггер дисклеймера по слову, правки скилов по живой проверке`. Очередь не трогали, на прод не ходили, посты не ставили.
 
 Код:
-- Ссылка поста очереди (раздел 6, пункт 1). В формат очереди добавлено необязательное поле `url`: абсолютный `https://avaterra.pro/…` (`lib/social/queue-input.ts`, `checkQueueUrl`). Чужой домен, поддомен-подделка, `http`, относительный путь и не строка — ошибка разбора. `scripts/social-enqueue.ts` передаёт `url` в `buildTelegramCaption` (метка `?ref=` строится от него) и в `SocialItem.sourceUrl`. Без `url` — как раньше (практикум). Тесты: `tests/unit/social-queue.test.ts`, `tests/unit/social-telegram-caption.test.ts`.
+- Ссылка поста очереди (раздел 6, пункт 1). В формат очереди добавлено необязательное поле `url`: абсолютный `https://avaterra-school.ru/…` (`lib/social/queue-input.ts`, `checkQueueUrl`). Чужой домен, поддомен-подделка, `http`, относительный путь и не строка — ошибка разбора. `scripts/social-enqueue.ts` передаёт `url` в `buildTelegramCaption` (метка `?ref=` строится от него) и в `SocialItem.sourceUrl`. Без `url` — как раньше (практикум). Тесты: `tests/unit/social-queue.test.ts`, `tests/unit/social-telegram-caption.test.ts`.
 - Триггер дисклеймера (раздел 6, пункт 4 и раздел 2.4). Сравнение по слову и его формам: основа триггера + русское окончание до 3 букв, на границах слова (`matchesDisclaimerTrigger`, `lib/content/quality-gates.ts`). «боль» срабатывает на боль, боли, болью, болей, болезненно не ловит (см. ниже). «больше», «большой», «большинство» не срабатывают. Многословный триггер: все слова, кроме последнего, точно. Тесты с примерами «да/нет» на каждый триггер из yaml: `tests/unit/quality-gates-disclaimer.test.ts`. Остальные проверки gate не менялись.
 
 Скилы (`.claude/skills/avaterra-*/SKILL.md`):
@@ -202,7 +202,7 @@ buildTelegramCaption: предупреждений 0
 
 Ограничения, оставленные как есть:
 - Триггеры дисклеймера ловят формы основы, но не производные слова: «болезненный», «паническая», «психосоматический», «депрессивный» не сработают. Добавлять такие основы в `disclaimer.triggers` — решение владельца (`content/knowledge/avaterra.yaml`).
-- `url` в очереди принимает только `avaterra.pro` без `www`. Если `www` нужен, это отдельное решение.
+- `url` в очереди принимает только `avaterra-school.ru` без `www`. Если `www` нужен, это отдельное решение.
 
 ## Проверка 17.10, часть 2 (news, analytics, video-script)
 

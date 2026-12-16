@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # E2E самопроверка почты на проде:
-# 1) создаёт тестовый ящик qa-mailtest-*@avaterra.pro через Mailcow API + БД приложения
+# 1) создаёт тестовый ящик qa-mailtest-*@avaterra-school.ru через Mailcow API + БД приложения
 # 2) проверяет IMAP/SMTP нового ящика
-# 3) отправляет письмо на admin@avaterra.pro
+# 3) отправляет письмо на admin@avaterra-school.ru
 # 4) синхронизирует admin@ IMAP и ищет письмо в InboundMessage
 # 5) удаляет тестовый ящик
 #
@@ -19,7 +19,7 @@ fi
 
 HOST="${DEPLOY_HOST:-95.181.224.70}"
 USER="${DEPLOY_USER:-root}"
-TARGET_EMAIL="${TARGET_EMAIL:-admin@avaterra.pro}"
+TARGET_EMAIL="${TARGET_EMAIL:-admin@avaterra-school.ru}"
 if [[ -n "${DEPLOY_SSH_KEY:-}" ]]; then
   KEY="$DEPLOY_SSH_KEY"
 elif [[ -f "$HOME/.ssh/avaterra_deploy_nopass" ]]; then
@@ -119,7 +119,7 @@ function mailcowBlockingError(raw) {
 }
 
 async function mailcowFetch(path, body) {
-  const base = stripSlash(process.env.MAILCOW_API_URL || 'https://mail.avaterra.pro');
+  const base = stripSlash(process.env.MAILCOW_API_URL || 'https://mail.avaterra-school.ru');
   const apiKey = process.env.MAILCOW_API_KEY;
   if (!apiKey) throw new Error('MAILCOW_API_KEY missing');
   const res = await fetch(`${base}/api/v1/${path}`, {
@@ -257,13 +257,13 @@ async function cleanup(prisma, testEmail, inboundId, domainId) {
 }
 
 async function main() {
-  const target = norm(process.argv[2] || 'admin@avaterra.pro').toLowerCase();
+  const target = norm(process.argv[2] || 'admin@avaterra-school.ru').toLowerCase();
   const localPart = `qa-mailtest-${Date.now().toString(36)}`;
-  const domain = norm(process.env.MAIL_DOMAIN || 'avaterra.pro');
+  const domain = norm(process.env.MAIL_DOMAIN || 'avaterra-school.ru');
   const testEmail = `${localPart}@${domain}`;
   const password = `Qa${crypto.randomBytes(10).toString('hex')}!x9`;
   const subject = `AVATERRA E2E selfcheck ${new Date().toISOString()}`;
-  const imapHost = norm(process.env.MAIL_IMAP_HOST || 'mail.avaterra.pro');
+  const imapHost = norm(process.env.MAIL_IMAP_HOST || 'mail.avaterra-school.ru');
   const imapPort = Number(process.env.MAIL_IMAP_PORT || 993);
   const smtpHost = norm(process.env.MAIL_SMTP_HOST || imapHost);
   const smtpPort = Number(process.env.MAIL_SMTP_PORT || 587);

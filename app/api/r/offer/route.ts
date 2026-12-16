@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
   const sig = url.searchParams.get('t') ?? '';
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const dest = slug ? `${base}/services/${slug}` : base;
 
   if (Number.isInteger(leadId) && leadId > 0 && slug && verifyOfferLink(leadId, slug, sig)) {

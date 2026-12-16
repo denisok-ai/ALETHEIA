@@ -39,11 +39,11 @@ export function ContactsPageContent({ phone, phoneHref, address, acqRef = null, 
         <li>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-plum">Email</h2>
           <a
-            href="mailto:support@avaterra.pro"
+            href="mailto:support@avaterra-school.ru"
             className="mt-2 flex items-center gap-2 text-[var(--text)] hover:text-plum"
           >
             <Mail className="h-5 w-5 shrink-0 text-accent" aria-hidden />
-            support@avaterra.pro
+            support@avaterra-school.ru
           </a>
         </li>
         {address ? (

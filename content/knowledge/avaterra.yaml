@@ -5,7 +5,7 @@
 
 brand:
   name: "Аватэрра"
-  domain: "https://avaterra.pro"
+  domain: "https://avaterra-school.ru"
   big_idea: >-
     Тело помнит всё. Через внимательную работу с телом, эмоциями и подсознанием
     человек может лучше понять, где находится напряжение, и научиться снимать
@@ -102,8 +102,8 @@ products:
     short: "Практикум мышечного тестирования для самостоятельной работы: телесная обратная связь для работы со стрессом, эмоциями и подсознательными установками."
     # url — программа практикума (главная страница для поиска и для «подробнее»);
     # product_page — оплата и условия доступа (решение владельца 25.10.2026).
-    url: "https://avaterra.pro/course/navyki-myshechnogo-testirovaniya"
-    product_page: "https://avaterra.pro/services/telo-znaet-vse"
+    url: "https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya"
+    product_page: "https://avaterra-school.ru/services/telo-znaet-vse"
     price_rub: 5000
     duration: "3 месяца доступа, в своём темпе"
     fits_for:
@@ -139,13 +139,13 @@ products:
       - "Как заниматься бережно: практикум не заменяет врача или психотерапевта и не ставит диагнозов"
       - "При сильных чувствах в практике с воспоминаниями остановиться, вернуться к дыханию и опоре; трудные воспоминания (травма, насилие, утрата) разбирать со специалистом"
       - "В остром состоянии (сильная тревога, паника, депрессия) сначала к врачу или психотерапевту; отклик мышечного теста не повод менять лечение; при мыслях навредить себе — 112"
-      - "Полные правила: https://avaterra.pro/services/telo-znaet-vse"
+      - "Полные правила: https://avaterra-school.ru/services/telo-znaet-vse"
     pricing_policy: "Цена практикума «Тело знает всё» (5 000 ₽) публичная и фиксированная — её можно называть. Цены остальных продуктов не называть: вести на актуальную страницу тарифа или курса."
   awakening:
     name: "Пробуждение"
     status: "временно не продаётся: набор закрыт (решение владельца 01.12.2026). Не предлагать, цены не называть."
     short: "21 день авторских практик настоящего момента: выход из автопилота, восстановление контакта с собой и внутренней опоры."
-    url: "https://avaterra.pro/course/probuzhdenie"
+    url: "https://avaterra-school.ru/course/probuzhdenie"
     duration: "3 недели, около 15 минут практики в день"
     fits_for:
       - "Устали от постоянного напряжения"
@@ -307,18 +307,18 @@ cta_library:
     - "Задайте вопрос в ответ на пост — разберём в следующих публикациях."
     - "Начните с малого: сегодня просто заметьте, где в теле появляется напряжение."
   course_body:
-    - "Если хотите освоить мышечное тестирование как навык, посмотрите программу практикума: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya"
-    - "Практикум «Тело знает всё» — 5 000 ₽, доступ 3 месяца, в своём темпе: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya"
+    - "Если хотите освоить мышечное тестирование как навык, посмотрите программу практикума: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya"
+    - "Практикум «Тело знает всё» — 5 000 ₽, доступ 3 месяца, в своём темпе: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya"
   course_awakening:
-    - "Курс «Пробуждение» сейчас закрыт для набора: не предлагать. Вместо него — бесплатный «Первый тест»: https://avaterra.pro/services/kod-tela-start"
+    - "Курс «Пробуждение» сейчас закрыт для набора: не предлагать. Вместо него — бесплатный «Первый тест»: https://avaterra-school.ru/services/kod-tela-start"
   faq:
-    - "Если остались сомнения, посмотрите раздел «Описание» на сайте: https://avaterra.pro/faq"
-    - "Подробное описание программы и ответы на частые вопросы: https://avaterra.pro/faq"
+    - "Если остались сомнения, посмотрите раздел «Описание» на сайте: https://avaterra-school.ru/faq"
+    - "Подробное описание программы и ответы на частые вопросы: https://avaterra-school.ru/faq"
   catalog:
-    - "Подробнее о курсе школы Аватэрра: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya"
-    - "Познакомиться со школой и программами Аватэрра: https://avaterra.pro"
+    - "Подробнее о курсе школы Аватэрра: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya"
+    - "Познакомиться со школой и программами Аватэрра: https://avaterra-school.ru"
   support:
-    - "По организационным вопросам: support@avaterra.pro"
+    - "По организационным вопросам: support@avaterra-school.ru"
 
 theme_bank:
   - {topic: "Почему тело часто честнее головы", post_type: "educational", rubric: "body_speaks", audience: "tense_body"}
@@ -412,12 +412,12 @@ editor_checklist:
   - "Про практикум «Тело знает всё» нет слов о кураторах, живых сессиях и сертификате"
 
 quick_links:
-  home: "https://avaterra.pro"
-  course_body: "https://avaterra.pro/course/navyki-myshechnogo-testirovaniya"
-  course_awakening: "https://avaterra.pro/services/kod-tela-start"  # курс снят с продажи 01.12.2026, временно
-  faq: "https://avaterra.pro/faq"
-  catalog: "https://avaterra.pro"
-  support_email: "support@avaterra.pro"
+  home: "https://avaterra-school.ru"
+  course_body: "https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya"
+  course_awakening: "https://avaterra-school.ru/services/kod-tela-start"  # курс снят с продажи 01.12.2026, временно
+  faq: "https://avaterra-school.ru/faq"
+  catalog: "https://avaterra-school.ru"
+  support_email: "support@avaterra-school.ru"
   telegram_channel: "https://t.me/+ZTTHAJZfS281OGZi"
   max_channel: "https://max.ru/join/35QekpbyJEHfA_vDvFi0kv-RxE8fqzyXV6tF3glfmyQ"
 

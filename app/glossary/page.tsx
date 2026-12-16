@@ -13,7 +13,7 @@ export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/glossary`;
   const description =
     'Глоссарий кинезиологии и мышечного тестирования: короткие честные определения терминов — от сверки баланса и лобного обхвата до эмоционального заряда.';
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function GlossaryIndexPage() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const terms = getGlossarySorted();
 
   // Темы хаба: термины внутри темы — по алфавиту (порядок getGlossarySorted).
@@ -65,7 +65,9 @@ export default async function GlossaryIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <nav aria-label="Хлебные крошки" className="mb-6 text-sm text-[var(--text-muted)]">
-          <Link href="/" className="hover:underline">Главная</Link>
+          <Link href="/" className="hover:underline">
+            Главная
+          </Link>
           <span className="mx-2">/</span>
           <span>Глоссарий</span>
         </nav>

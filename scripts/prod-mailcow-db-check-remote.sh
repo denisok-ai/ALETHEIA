@@ -28,7 +28,7 @@ MYSQL_C=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/ {print; exit}')
 echo "mysql container=$MYSQL_C db=$DBNAME user=$DBUSER"
 docker exec "$MYSQL_C" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SHOW COLUMNS FROM mailbox;"
 echo
-docker exec "$MYSQL_C" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SELECT username,active,local_part,domain,JSON_EXTRACT(attributes,'$.force_pw_update') AS force_pw_update FROM mailbox WHERE username='admin@avaterra.pro';"
+docker exec "$MYSQL_C" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SELECT username,active,local_part,domain,JSON_EXTRACT(attributes,'$.force_pw_update') AS force_pw_update FROM mailbox WHERE username='admin@avaterra-school.ru';"
 echo
 echo "=== all mailboxes ==="
 docker exec "$MYSQL_C" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SELECT username,active,domain,authsource FROM mailbox ORDER BY username;"

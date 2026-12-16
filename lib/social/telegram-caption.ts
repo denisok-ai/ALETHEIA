@@ -18,7 +18,7 @@ import { normalizePostLexicon } from '@/lib/content/quality-gates';
 import { buildCaption, captionLimitFor } from './captions';
 
 /** Страница практикума: куда ведёт ссылка из подписи. */
-export const SCHOOL_COURSE_URL = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
+export const SCHOOL_COURSE_URL = 'https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya';
 export const SCHOOL_LINK_TEXT = 'Практикум «Тело знает всё» →';
 export const TELEGRAM_DEFAULT_HASHTAGS = '#мышечноетестирование #кинезиология #аватэрра';
 
@@ -94,7 +94,7 @@ export function buildTelegramCaption(input: TelegramCaptionInput): TelegramCapti
   if (caption.length > limit) {
     const what = hasMedia ? 'подпись' : 'текст поста';
     warnings.push(
-      `${what} длиннее ${limit} знаков после HTML-экранирования (сейчас ${caption.length}): сократите текст`,
+      `${what} длиннее ${limit} знаков после HTML-экранирования (сейчас ${caption.length}): сократите текст`
     );
   }
   return { caption, warnings: [...new Set(warnings)] };

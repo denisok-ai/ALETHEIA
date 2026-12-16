@@ -38,7 +38,7 @@ export type SeoMeasure =
   | 'pages';
 
 export type SeoMetricRow = {
-  /** Хост без протокола: avaterra.pro. */
+  /** Хост без протокола: avaterra-school.ru. */
   host: string;
   source: SeoSource;
   /** День по Москве, YYYY-MM-DD. */
@@ -56,4 +56,4 @@ export type SeoConnectorStatus =
   | { state: 'error'; reason: string }
   | { state: 'ok' };
 
-export const SEO_HOST = 'avaterra.pro';
+export const SEO_HOST = 'avaterra-school.ru';

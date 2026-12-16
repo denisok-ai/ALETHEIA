@@ -14,11 +14,7 @@ import { prisma } from '@/lib/db';
 import { encrypt } from '@/lib/encrypt';
 import { getSystemSettings } from '@/lib/settings';
 import { telegramApiFetch } from '@/lib/telegram-fetch';
-import {
-  SMM_SETTING_CATEGORY,
-  SMM_TOKEN_KEY,
-  SMM_WEBHOOK_SECRET_KEY,
-} from '@/lib/telegram-smm-redirect';
+import { SMM_SETTING_CATEGORY, SMM_TOKEN_KEY, SMM_WEBHOOK_SECRET_KEY } from '@/lib/telegram-smm-redirect';
 
 const EXPECTED_USERNAME = 'avaterrabot';
 const WEBHOOK_PATH = '/api/portal/telegram/smm-redirect';
@@ -26,9 +22,7 @@ const WEBHOOK_PATH = '/api/portal/telegram/smm-redirect';
 async function api<T>(token: string, method: string, body?: unknown): Promise<T> {
   const res = await telegramApiFetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: body ? 'POST' : 'GET',
-    ...(body
-      ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
-      : {}),
+    ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
   });
   const data = (await res.json()) as { ok: boolean; result?: T; description?: string };
   if (!data.ok) throw new Error(`${method}: ${data.description ?? 'unknown error'}`);
@@ -69,16 +63,14 @@ async function main() {
     console.log(`Ожидает обновлений: ${info.pending_update_count ?? 0}`);
     console.log(
       `Последняя ошибка: ${info.last_error_message ?? 'нет'}${
-        info.last_error_date
-          ? ` (${new Date(info.last_error_date * 1000).toLocaleString('ru-RU')})`
-          : ''
+        info.last_error_date ? ` (${new Date(info.last_error_date * 1000).toLocaleString('ru-RU')})` : ''
       }`
     );
     return;
   }
 
   const settings = await getSystemSettings();
-  const siteUrl = (settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const siteUrl = (settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const webhookUrl = `${siteUrl}${WEBHOOK_PATH}`;
   const secret = randomBytes(24).toString('hex');
 
@@ -101,7 +93,9 @@ async function main() {
     token,
     'getWebhookInfo'
   );
-  console.log(`Проверка: url=${info.url || '—'}, ожидает=${info.pending_update_count ?? 0}, ошибка=${info.last_error_message ?? 'нет'}`);
+  console.log(
+    `Проверка: url=${info.url || '—'}, ожидает=${info.pending_update_count ?? 0}, ошибка=${info.last_error_message ?? 'нет'}`
+  );
   console.log('Long-polling старого бота с этого момента обновлений не получает.');
 }
 

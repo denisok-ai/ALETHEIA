@@ -313,7 +313,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **next-auth 4.24.13 → 4.24.15** — закрыт CRITICAL GHSA-7rqj-j65f-68wh (Auth.js нормализует email до Unicode-нормализации → обход через омоглиф «@»); прямо касается credentials-входа. `npm audit`: critical 1→0. Плюс `nanoid` 5.1.6→5.1.16 (токены платёжных ссылок/сброса пароля).
 - **`poweredByHeader:false`** — убран заголовок `X-Powered-By: Next.js` (информационное раскрытие).
 - **Почтовые порты закрыты наружу** (110/143/995/4190): mailcow публиковал их на 0.0.0.0 в обход ufw (Docker пишет iptables перед фильтром) — их уже щупали сканеры. Закрыты правилами DROP в `DOCKER-USER` (идемпотентно в `scripts/security-hardening-prod.sh`, бэкап + персист); 25/587/465/993 оставлены. На почту заходят только через вебмейл. Связка почта↔админка не пострадала.
-- **Нормальный TLS-сертификат почты:** `mail.avaterra.pro` отдавал самоподписанный snakeoil (mailcow за хостовым nginx, `SKIP_LETS_ENCRYPT=y`). Хостовый LE (certbot) теперь копируется в mailcow через certbot deploy-hook (`/etc/letsencrypt/renewal-hooks/deploy/mailcow-cert.sh`, авто на обновлениях) + рестарт dovecot/postfix. Приложение переведено на строгую проверку TLS (`MAIL_IMAP_TLS_REJECT_UNAUTHORIZED=true`, IMAP+SMTP). Проверено: 993/587/25 — Let's Encrypt, `Verify return code: 0`.
+- **Нормальный TLS-сертификат почты:** `mail.avaterra-school.ru` отдавал самоподписанный snakeoil (mailcow за хостовым nginx, `SKIP_LETS_ENCRYPT=y`). Хостовый LE (certbot) теперь копируется в mailcow через certbot deploy-hook (`/etc/letsencrypt/renewal-hooks/deploy/mailcow-cert.sh`, авто на обновлениях) + рестарт dovecot/postfix. Приложение переведено на строгую проверку TLS (`MAIL_IMAP_TLS_REJECT_UNAUTHORIZED=true`, IMAP+SMTP). Проверено: 993/587/25 — Let's Encrypt, `Verify return code: 0`.
 - Отчёт — `docs/archive/Security-Audit-2026-08-31.md`.
 
 ### Fixed (2026-08-31…09-01) — SCORM: пустые экраны в курсах (блок eval в CSP)
@@ -436,7 +436,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added (2026-08-14) — Telegram-уведомление о новых письмах в ящиках
 
-- `scripts/mail-inbox-notify.py` (cron 10 мин): сообщает в Telegram о новых входящих в ящиках avaterra.pro (admin/info/support/tatyana/yarik), КРОМЕ служебных (DMARC-отчёты, mailer-daemon, no-reply, свой домен). Отслеживает по UID (state.json), декодирует темы. Повод: письмо клиента (студентка Е., жалоба на демо-курс) висело непрочитанным в admin@ — теперь живая почта видна сразу. Ответ студентке Е. отправлен (демо→полный курс исправлен 11.08).
+- `scripts/mail-inbox-notify.py` (cron 10 мин): сообщает в Telegram о новых входящих в ящиках avaterra-school.ru (admin/info/support/tatyana/yarik), КРОМЕ служебных (DMARC-отчёты, mailer-daemon, no-reply, свой домен). Отслеживает по UID (state.json), декодирует темы. Повод: письмо клиента (студентка Е., жалоба на демо-курс) висело непрочитанным в admin@ — теперь живая почта видна сразу. Ответ студентке Е. отправлен (демо→полный курс исправлен 11.08).
 
 ### Changed (2026-08-14) — CI-деплой: сборка в Actions + rsync артефактов (без серверной сборки)
 
@@ -452,7 +452,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Детектор bounce** (`scripts/mail-bounce-watch.sh`, cron каждые 15 мин): сканирует логи Postfix на `status=bounced` исходящих писем, шлёт Telegram-алерт админам с получателем и причиной, дедуп по queue-id. Закрывает корень инцидента: приложение помечает письмо «sent», как только локальный Postfix принял его, а асинхронный отлуп Gmail (`550 unauthenticated / no PTR`) в приложении не виден — клиент 3 недели не мог войти, узнали от него.
 - **Алерт при синхронном сбое** критичных писем: флаг `critical` в `sendTransactionalEmail` — при неудачной отправке письма пароля/доступа (payments, auth-reset, crm-convert) сразу уходит Telegram-алерт «письмо не отправлено». Вместе с детектором bounce покрывают оба режима отказа.
-- Аутентификация почты подтверждена: SPF, DKIM (selector `dkim`), DMARC (`p=none`, rua), PTR (`mail.avaterra.pro`) — фикс 23.07 держится. Resend как транспорт в коде уже поддержан (`pickTransport`) — активация при добавлении ключа владельцем.
+- Аутентификация почты подтверждена: SPF, DKIM (selector `dkim`), DMARC (`p=none`, rua), PTR (`mail.avaterra-school.ru`) — фикс 23.07 держится. Resend как транспорт в коде уже поддержан (`pickTransport`) — активация при добавлении ключа владельцем.
 
 ### Added (2026-08-12) — Блог: статьи 39–41, банк тем закрыт
 
@@ -713,7 +713,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`scripts/setup-mailcow-docker-vps.sh`:** черновая установка Docker Engine и клонирование Mailcow на VPS (полная настройка — `generate_config.sh`, DNS, ACME по [Mail-Server.md](docs/Mail-Server.md)).
 
 ### Changed
-- Версия продукта **3.5.0**; обновлены [Production-Server.md](docs/Production-Server.md) и [Mail-Server.md](docs/Mail-Server.md) — разделение HTTPS сайта (`avaterra.pro`) и HTTPS интерфейса почты (`mail.*`), рекомендации по TLS для Mailcow.
+- Версия продукта **3.5.0**; обновлены [Production-Server.md](docs/Production-Server.md) и [Mail-Server.md](docs/Mail-Server.md) — разделение HTTPS сайта (`avaterra-school.ru`) и HTTPS интерфейса почты (`mail.*`), рекомендации по TLS для Mailcow.
 
 ### Notes (деплой)
 - Приложение на прод без `git pull` на сервере: **`npm run deploy:rsync`** с рабочего ПК (WSL), см. [Production-Server.md §7 вариант B](docs/Production-Server.md). Полный сброс SQLite на проде (если данные не нужны): **`RESET_AND_SEED=1 npm run deploy:rsync`**.

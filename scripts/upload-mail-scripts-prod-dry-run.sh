@@ -22,7 +22,7 @@ ssh -o BatchMode=yes -i "$KEY" "${USER}@${HOST}" bash -se <<REMOTE
 set -euo pipefail
 cd ${REMOTE}
 echo "=== mailbox-password-set --dry-run ==="
-npx --yes tsx scripts/mailbox-password-set.ts --email admin@avaterra.pro --dry-run
+npx --yes tsx scripts/mailbox-password-set.ts --email admin@avaterra-school.ru --dry-run
 echo ""
 echo "=== smtp-system-password-set --dry-run ==="
 npx --yes tsx scripts/smtp-system-password-set.ts --dry-run

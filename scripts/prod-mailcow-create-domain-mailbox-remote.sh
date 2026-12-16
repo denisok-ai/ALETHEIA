@@ -13,7 +13,7 @@ fi
 
 HOST="${DEPLOY_HOST:-95.181.224.70}"
 USER="${DEPLOY_USER:-root}"
-MAILBOX_EMAIL="${MAILBOX_EMAIL:-admin@avaterra.pro}"
+MAILBOX_EMAIL="${MAILBOX_EMAIL:-admin@avaterra-school.ru}"
 if [[ -n "${DEPLOY_SSH_KEY:-}" ]]; then
   KEY="$DEPLOY_SSH_KEY"
 elif [[ -f "$HOME/.ssh/avaterra_deploy_nopass" ]]; then
@@ -222,7 +222,7 @@ ON DUPLICATE KEY UPDATE username=username;`;
   await new Promise((r) => setTimeout(r, 5000));
 
   const smtp = await smtpVerify({
-    host: process.env.MAIL_SMTP_HOST || 'mail.avaterra.pro',
+    host: process.env.MAIL_SMTP_HOST || 'mail.avaterra-school.ru',
     port: process.env.MAIL_SMTP_PORT || '587',
     user: email,
     pass: password,
@@ -230,7 +230,7 @@ ON DUPLICATE KEY UPDATE username=username;`;
   console.log(smtp.ok ? 'SMTP verify: OK' : `SMTP verify: FAIL ${smtp.error}`);
 
   const imap = await imapVerify({
-    host: inbound?.imapHost || 'mail.avaterra.pro',
+    host: inbound?.imapHost || 'mail.avaterra-school.ru',
     port: inbound?.imapPort || 993,
     user: email,
     pass: password,

@@ -68,7 +68,7 @@ npm run build
 
 ## 3. Запуск на сервере
 
-**Продуктив avaterra.pro:** предпочтительно **systemd** и каталог **`/opt/ALETHEIA`** — см. [Production-Server.md](Production-Server.md). Ниже PM2 и ручной `npm run start` оставлены для отладки и **legacy**-сценариев; не запускайте второй процесс на том же порту, что и systemd.
+**Продуктив avaterra-school.ru:** предпочтительно **systemd** и каталог **`/opt/ALETHEIA`** — см. [Production-Server.md](Production-Server.md). Ниже PM2 и ручной `npm run start` оставлены для отладки и **legacy**-сценариев; не запускайте второй процесс на том же порту, что и systemd.
 
 ### Обычный режим (production)
 
@@ -123,7 +123,7 @@ ssh -L 9229:127.0.0.1:9229 root@95.181.224.70
 Создайте на сервере файл `.env` (или задайте переменные в systemd/PM2) по образцу `.env.example`:
 
 - `DATABASE_URL` — на VPS может быть SQLite или PostgreSQL (см. [Production-Server.md](Production-Server.md))
-- `NEXTAUTH_SECRET`, `NEXTAUTH_URL` (например `https://avaterra.pro`)
+- `NEXTAUTH_SECRET`, `NEXTAUTH_URL` (например `https://avaterra-school.ru`)
 - `NEXT_PUBLIC_URL` — публичный URL сайта
 - При необходимости: PayKeeper, Resend, DeepSeek, Telegram, `CRON_SECRET`
 
@@ -228,7 +228,7 @@ ssh -L 9229:127.0.0.1:9229 root@95.181.224.70
 
 2. **Счётчики аналитики в HTML** (без блокировщика рекламы; проверка с сервера или локально):
    ```bash
-   curl -sS https://avaterra.pro/ | grep -E 'googletagmanager|G-7CQ48S3CFF|clarity\.ms' || true
+   curl -sS https://avaterra-school.ru/ | grep -E 'googletagmanager|G-7CQ48S3CFF|clarity\.ms' || true
    ```
    Пустой вывод: проверьте `Environment=NODE_ENV=production` в unit-файле ([`scripts/systemd/aletheia.service.example`](../scripts/systemd/aletheia.service.example)), что после `git pull` выполнен **`npm run build`** и перезапущен сервис, и что nginx не отдаёт устаревший HTML главной из кеша.
 

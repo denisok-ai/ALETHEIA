@@ -24,12 +24,7 @@ export type ContentConfig = {
   timezone: string;
 };
 
-const SETTING_KEYS = [
-  'content_dry_run',
-  'content_auto_publish',
-  'content_paused',
-  'content_channel_id',
-] as const;
+const SETTING_KEYS = ['content_dry_run', 'content_auto_publish', 'content_paused', 'content_channel_id'] as const;
 
 async function readSetting(key: string): Promise<string | null> {
   const row = await prisma.systemSetting.findUnique({ where: { key }, select: { value: true } });
@@ -52,9 +47,7 @@ function envInt(name: string, fallback: number): number {
 export async function getContentConfig(): Promise<ContentConfig> {
   const overrides = await getEnvOverrides();
   const settings = Object.fromEntries(
-    await Promise.all(
-      SETTING_KEYS.map(async (k) => [k, await readSetting(k)] as const)
-    )
+    await Promise.all(SETTING_KEYS.map(async (k) => [k, await readSetting(k)] as const))
   );
 
   const dryRunSetting = settings.content_dry_run;
@@ -63,12 +56,9 @@ export async function getContentConfig(): Promise<ContentConfig> {
   const channelSetting = settings.content_channel_id;
 
   return {
-    siteUrl: (process.env.NEXT_PUBLIC_URL ?? 'https://avaterra.pro').replace(/\/$/, ''),
+    siteUrl: (process.env.NEXT_PUBLIC_URL ?? 'https://avaterra-school.ru').replace(/\/$/, ''),
     contentChannelId:
-      channelSetting ||
-      process.env.CONTENT_CHANNEL_ID?.trim() ||
-      process.env.TARGET_CHANNEL_ID?.trim() ||
-      '',
+      channelSetting || process.env.CONTENT_CHANNEL_ID?.trim() || process.env.TARGET_CHANNEL_ID?.trim() || '',
     dryRun: dryRunSetting != null ? dryRunSetting !== 'false' : envBool('CONTENT_DRY_RUN', true),
     autoPublish: autoSetting === 'true' || envBool('CONTENT_AUTO_PUBLISH', false),
     paused: pausedSetting === 'true' || envBool('CONTENT_PAUSED', false),

@@ -36,7 +36,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!post) notFound();
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/blog/${slug}`;
   const ogPath = post.ogImage;
   const ogImageAbs = `${base}${ogPath}`;
@@ -75,7 +75,7 @@ export default async function BlogArticlePage(props: Props) {
   const body = post.body;
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/blog/${slug}`;
   const ogPath = post.ogImage;
   const imageUrlAbs = `${base}${ogPath}`;

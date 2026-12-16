@@ -1,21 +1,14 @@
 'use client';
 
 /**
- * Admin: создание ящиков @avaterra.pro и управление статусом.
+ * Admin: создание ящиков @avaterra-school.ru и управление статусом.
  */
 import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -268,11 +261,7 @@ export function DomainMailboxesAdminClient({
                       <div className="text-xs text-[var(--portal-muted)]">{row.label}</div>
                     </TableCell>
                     <TableCell>
-                      <span
-                        className={
-                          row.status === 'active' ? 'text-emerald-400' : 'text-amber-400'
-                        }
-                      >
+                      <span className={row.status === 'active' ? 'text-emerald-400' : 'text-amber-400'}>
                         {row.status}
                       </span>
                       <div className="text-xs text-[var(--portal-muted)]">{row.provisioningKind}</div>

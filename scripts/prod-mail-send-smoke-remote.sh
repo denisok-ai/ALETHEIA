@@ -56,7 +56,7 @@ function decrypt(encoded) {
   const s = Object.fromEntries(rows.map(r => [r.key, r.value]));
   const pass = decrypt(s.smtp_password);
   const transporter = nodemailer.createTransport({
-    host: s.smtp_host || env.MAIL_SMTP_HOST || 'mail.avaterra.pro',
+    host: s.smtp_host || env.MAIL_SMTP_HOST || 'mail.avaterra-school.ru',
     port: Number(s.smtp_port || env.MAIL_SMTP_PORT || 587),
     secure: false,
     requireTLS: true,

@@ -21,11 +21,7 @@ import {
   PROBUZHDENIE_BERLINSKA_SLUG,
   type ProbuzhdenieVisualBlock,
 } from '@/lib/content/course-probuzhdenie-berlinska';
-import {
-  PROB_FAQ,
-  PROB_GROUP_TARIFF_IMAGE,
-  PROB_TARIFFS,
-} from '@/lib/content/course-probuzhdenie';
+import { PROB_FAQ, PROB_GROUP_TARIFF_IMAGE, PROB_TARIFFS } from '@/lib/content/course-probuzhdenie';
 import { getSystemSettings } from '@/lib/settings';
 import { normalizeSiteUrl } from '@/lib/site-url';
 import { buttonVariants } from '@/components/ui/button-variants';
@@ -35,7 +31,12 @@ const DESCRIPTION =
   'Курс «Пробуждение» — 21 день практик осознанности: выход из стресса и автопилота, поддержка в чате и живые разборы с Татьяной Стрельцовой.';
 const OG_IMAGE_PATH = '/images/probuzhdenie/hero-berlinska-key.png' as const;
 
-const ZIGZAG_TAIL: ProbuzhdenieVisualBlock[] = [BERLINSKA_WHY, BERLINSKA_WHAT_DO, BERLINSKA_COURSE_KEY, ...BERLINSKA_WEEKS];
+const ZIGZAG_TAIL: ProbuzhdenieVisualBlock[] = [
+  BERLINSKA_WHY,
+  BERLINSKA_WHAT_DO,
+  BERLINSKA_COURSE_KEY,
+  ...BERLINSKA_WEEKS,
+];
 
 /** Сторона фото у рядов **с иллюстрацией** (как на проде: первый блок — фото справа). */
 /** Статьи кластера «состояние/осознанность» — перелинковка с денежной страницы. */
@@ -69,7 +70,7 @@ function imageOnLeftForImageRow(imageRowIndex: number, block: ProbuzhdenieVisual
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const path = `/course/${PROBUZHDENIE_BERLINSKA_SLUG}`;
   const canonical = `${base}${path}`;
   // Бренд добавляет шаблон в layout ('%s | АВАТЕРРА') — вручную не дублируем
@@ -95,7 +96,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ProbuzhdeniePage() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/course/${PROBUZHDENIE_BERLINSKA_SLUG}`;
   /** Индекс только среди секций с фото (omit-секции не сдвигают зигзаг). */
   let imageRowIndex = 0;
@@ -134,13 +135,16 @@ export default async function ProbuzhdeniePage() {
                 ПРОБУЖДЕНИЕ
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--text-muted)] md:text-xl">
-                Практики осознанности: активация пробуждения.{' '}
-                <span className="text-[var(--text)]">21 день.</span> Выход из состояния автопилота. И контакт с силой духа.
+                Практики осознанности: активация пробуждения. <span className="text-[var(--text)]">21 день.</span> Выход
+                из состояния автопилота. И контакт с силой духа.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="#tariffs"
-                  className={cn(buttonVariants({ size: 'lg' }), 'rounded-full bg-plum px-8 text-white hover:bg-plum/90')}
+                  className={cn(
+                    buttonVariants({ size: 'lg' }),
+                    'rounded-full bg-plum px-8 text-white hover:bg-plum/90'
+                  )}
                 >
                   Записаться на курс
                 </Link>
@@ -148,7 +152,7 @@ export default async function ProbuzhdeniePage() {
                   href="#week-1"
                   className={cn(
                     buttonVariants({ variant: 'landingSoft', size: 'lg' }),
-                    'rounded-full border-2 border-plum/30 bg-white/90 text-[var(--text)] shadow-sm hover:bg-white',
+                    'rounded-full border-2 border-plum/30 bg-white/90 text-[var(--text)] shadow-sm hover:bg-white'
                   )}
                 >
                   Программа
@@ -248,7 +252,12 @@ export default async function ProbuzhdeniePage() {
           })}
         </div>
 
-        <LandingSection id="author" eyebrow="Основательница школы «Аватэрра»" title="Татьяна Стрельцова" tone="lavender">
+        <LandingSection
+          id="author"
+          eyebrow="Основательница школы «Аватэрра»"
+          title="Татьяна Стрельцова"
+          tone="lavender"
+        >
           <AuthorMiniBlock
             name="Татьяна Стрельцова"
             roleLabel="Основательница школы «Аватэрра»"
@@ -277,13 +286,14 @@ export default async function ProbuzhdeniePage() {
               features: [...t.features],
               badge: t.badge,
               popular: t.popular,
-              imageUrl: t.slug === 'probuzhdenie-group' ? PROB_GROUP_TARIFF_IMAGE : '/images/probuzhdenie/card-cover.png',
+              imageUrl:
+                t.slug === 'probuzhdenie-group' ? PROB_GROUP_TARIFF_IMAGE : '/images/probuzhdenie/card-cover.png',
             }))}
           />
           <p className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--lavender-light)] p-6 text-sm leading-relaxed text-[var(--text-muted)]">
             <strong className="text-[var(--text)]">Курс «Пробуждение» — группа:</strong> 3 недели, 22 000 ₽.{' '}
-            <strong className="text-[var(--text)]">Индивидуально:</strong> 3 недели, 44 000 ₽. Доступ к урокам неограничен
-            по времени; работа в чате и с мастером — в выбранном формате.
+            <strong className="text-[var(--text)]">Индивидуально:</strong> 3 недели, 44 000 ₽. Доступ к урокам
+            неограничен по времени; работа в чате и с мастером — в выбранном формате.
           </p>
         </LandingSection>
 

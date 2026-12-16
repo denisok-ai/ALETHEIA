@@ -39,14 +39,12 @@ async function resetDb() {
 }
 
 async function network(
-  overrides: Partial<{ code: string; enabled: boolean; mode: string; chatId: string | null; title: string }> = {},
+  overrides: Partial<{ code: string; enabled: boolean; mode: string; chatId: string | null; title: string }> = {}
 ) {
   return prisma.socialNetwork.create({
     data: {
       code: overrides.code ?? 'telegram',
-      title:
-        overrides.title ??
-        (overrides.code === 'max' ? 'Канал школы в MAX' : 'Telegram-канал школы'),
+      title: overrides.title ?? (overrides.code === 'max' ? 'Канал школы в MAX' : 'Telegram-канал школы'),
       enabled: overrides.enabled ?? true,
       mode: overrides.mode ?? 'auto',
       chatId: overrides.chatId === undefined ? '-1003916704986' : overrides.chatId,
@@ -269,7 +267,7 @@ describe('ошибки и остановка сети', () => {
     await network();
     const p = await post({ scheduledAt: at('2026-10-14T05:00:00Z') });
     publishVideoMock.mockRejectedValueOnce(
-      new TelegramPublishError('network', 'Нет ответа от Telegram', { ambiguous: true }),
+      new TelegramPublishError('network', 'Нет ответа от Telegram', { ambiguous: true })
     );
     await tick(NOW);
     expect((await prisma.socialPost.findUniqueOrThrow({ where: { id: p.id } })).status).toBe('failed');
@@ -399,7 +397,7 @@ describe('сеть MAX', () => {
 });
 
 describe('готовые посты (mode=ready_post): VK, Дзен, Rutube, YouTube', () => {
-  const COURSE = 'https://avaterra.pro/course/navyki-myshechnogo-testirovaniya';
+  const COURSE = 'https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya';
   const READY_CAPTION =
     'Тело знает всё\n\nКороткая заметка для стены.\n\n' +
     `${COURSE}?ref=vk-01\n#мышечноетестирование #кинезиология #аватэрра`;

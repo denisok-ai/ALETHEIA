@@ -6,7 +6,7 @@ if [[ -f "$SCRIPT_DIR/.deploy.env" ]]; then set -a; source "$SCRIPT_DIR/.deploy.
 HOST="${DEPLOY_HOST:-95.181.224.70}"
 USER="${DEPLOY_USER:-root}"
 [[ -n "${DEPLOY_SSH_KEY:-}" ]] && KEY="$DEPLOY_SSH_KEY" || KEY="${HOME}/.ssh/avaterra_deploy_nopass"
-MAILBOX="${MAILBOX_USER:-info@avaterra.pro}"
+MAILBOX="${MAILBOX_USER:-info@avaterra-school.ru}"
 
 ssh -i "$KEY" -o BatchMode=yes "${USER}@${HOST}" bash -se "$MAILBOX" <<'REMOTE'
 set -euo pipefail
@@ -18,8 +18,8 @@ SG=$(docker ps --format '{{.Names}}' | awk '/sogo-mailcow/{print;exit}')
 
 echo "=== curl SOGo from host ==="
 for path in /SOGo/ /SOGo/so/; do
-  echo "-- https://mail.avaterra.pro${path} --"
-  curl -skSI --max-time 15 "https://mail.avaterra.pro${path}" 2>&1 | head -10
+  echo "-- https://mail.avaterra-school.ru${path} --"
+  curl -skSI --max-time 15 "https://mail.avaterra-school.ru${path}" 2>&1 | head -10
 done
 
 echo ""
@@ -75,14 +75,14 @@ function decrypt(encoded) {
 }
 
 (async () => {
-  const email = process.env.TEST_MAILBOX || 'info@avaterra.pro';
+  const email = process.env.TEST_MAILBOX || 'info@avaterra-school.ru';
   const prisma = new PrismaClient();
   const dm = await prisma.domainMailbox.findUnique({ where: { email }, select: { passwordEnc: true } });
   if (!dm) { console.log('No app DB record for', email); process.exit(1); }
   const pass = decrypt(dm.passwordEnc).trim().replace(/\r/g, '');
   const { ImapFlow } = require('imapflow');
   const client = new ImapFlow({
-    host: env.MAIL_IMAP_HOST || 'mail.avaterra.pro',
+    host: env.MAIL_IMAP_HOST || 'mail.avaterra-school.ru',
     port: Number(env.MAIL_IMAP_PORT || 993),
     secure: true,
     auth: { user: email, pass },

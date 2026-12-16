@@ -16,7 +16,7 @@ set -uo pipefail
 DEPLOY_ROOT="${DEPLOY_ROOT:-/opt/ALETHEIA}"
 ENV_FILE="$DEPLOY_ROOT/.env"
 DB="$DEPLOY_ROOT/prisma/dev.db"
-BASE="https://avaterra.pro"
+BASE="https://avaterra-school.ru"
 PROBLEMS=()
 
 check() { # check <название> <команда…>; провал добавляет строку в PROBLEMS
@@ -59,7 +59,7 @@ qcount=$(printf '%s' "$qcount" | head -1 | tr -dc '0-9')
 [ "${qcount:-0}" -lt 20 ] || PROBLEMS+=("почтовая очередь: $qcount писем зависло")
 
 # 8. SSL: certbot обновляет сам, но если он сломается — узнать за 10 дней, а не по факту.
-end=$(echo | openssl s_client -connect avaterra.pro:443 -servername avaterra.pro 2>/dev/null \
+end=$(echo | openssl s_client -connect avaterra-school.ru:443 -servername avaterra-school.ru 2>/dev/null \
   | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
 if [ -n "$end" ]; then
   left_days=$(( ($(date -d "$end" +%s) - $(date +%s)) / 86400 ))
@@ -88,7 +88,7 @@ send_telegram() { # тот же канал, что у cron-heartbeat-watchdog: �
 }
 
 if [ "${#PROBLEMS[@]}" -gt 0 ]; then
-  msg="⚠️ avaterra.pro: самопроверка нашла проблемы:"
+  msg="⚠️ avaterra-school.ru: самопроверка нашла проблемы:"
   for p in "${PROBLEMS[@]}"; do msg="$msg
 — $p"; done
   send_telegram "$msg"
@@ -98,6 +98,6 @@ fi
 
 # Понедельник — короткий сигнал «жив»: тишина в остальные дни не двусмысленна.
 if [ "$(date +%u)" = "1" ] || [ "${1:-}" = "--force-report" ]; then
-  send_telegram "✅ avaterra.pro: еженедельная сводка — сайт, БД, сервисы, диск (${usage}%), почта, SSL (${left_days} дн.), бэкапы: всё в порядке."
+  send_telegram "✅ avaterra-school.ru: еженедельная сводка — сайт, БД, сервисы, диск (${usage}%), почта, SSL (${left_days} дн.), бэкапы: всё в порядке."
 fi
 echo "OK"

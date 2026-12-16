@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Сравнить attributes/quota/active у ящиков avaterra.pro
+# Сравнить attributes/quota/active у ящиков avaterra-school.ru
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [[ -f "$SCRIPT_DIR/.deploy.env" ]]; then set -a; source "$SCRIPT_DIR/.deploy.env"; set +a; fi
@@ -17,7 +17,7 @@ set -a
 . ./mailcow.conf
 set +a
 M=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/{print;exit}')
-for u in info@avaterra.pro yarik@avaterra.pro support@avaterra.pro admin@avaterra.pro; do
+for u in info@avaterra-school.ru yarik@avaterra-school.ru support@avaterra-school.ru admin@avaterra-school.ru; do
   echo "=== $u ==="
   docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -Nse \
     "SELECT CONCAT('quota=', quota, ' active=', active, ' attrs=', attributes) FROM mailbox WHERE username='$u'" \

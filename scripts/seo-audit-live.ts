@@ -1,11 +1,11 @@
 /**
  * SEO-аудит живого сайта: валидность JSON-LD, метатеги, canonical, alt у картинок,
  * целостность внутренних ссылок. Только чтение (GET-запросы).
- * Запуск: npx tsx scripts/seo-audit-live.ts [https://avaterra.pro]
+ * Запуск: npx tsx scripts/seo-audit-live.ts [https://avaterra-school.ru]
  */
 export {}; // модуль, а не глобальный скрипт: иначе BASE/main конфликтуют между файлами
 
-const BASE = (process.argv[2] || 'https://avaterra.pro').replace(/\/$/, '');
+const BASE = (process.argv[2] || 'https://avaterra-school.ru').replace(/\/$/, '');
 
 const PAGES = [
   '/',
@@ -91,7 +91,11 @@ async function main() {
     // Переадресация: страница фактически отдаёт чужой контент — сравнивать её
     // title/description с остальными бессмысленно (ложный «дубль»).
     if (res.redirected && new URL(res.url).pathname !== path) {
-      problems.push({ page: path, level: 'внимание', text: `переадресация на ${new URL(res.url).pathname} — уберите из списка PAGES` });
+      problems.push({
+        page: path,
+        level: 'внимание',
+        text: `переадресация на ${new URL(res.url).pathname} — уберите из списка PAGES`,
+      });
       continue;
     }
     const html = await res.text();
@@ -101,7 +105,12 @@ async function main() {
     if (!title) problems.push({ page: path, level: 'ошибка', text: 'нет <title>' });
     else {
       titles.set(title, [...(titles.get(title) ?? []), path]);
-      if (title.length > 65) problems.push({ page: path, level: 'внимание', text: `title длинный (${title.length} симв., обрежется в выдаче)` });
+      if (title.length > 65)
+        problems.push({
+          page: path,
+          level: 'внимание',
+          text: `title длинный (${title.length} симв., обрежется в выдаче)`,
+        });
     }
 
     // description
@@ -109,14 +118,17 @@ async function main() {
     if (!desc) problems.push({ page: path, level: 'ошибка', text: 'нет meta description' });
     else {
       descriptions.set(desc, [...(descriptions.get(desc) ?? []), path]);
-      if (desc.length > 320) problems.push({ page: path, level: 'внимание', text: `description длинный (${desc.length} симв.)` });
-      if (desc.length < 50) problems.push({ page: path, level: 'внимание', text: `description короткий (${desc.length} симв.)` });
+      if (desc.length > 320)
+        problems.push({ page: path, level: 'внимание', text: `description длинный (${desc.length} симв.)` });
+      if (desc.length < 50)
+        problems.push({ page: path, level: 'внимание', text: `description короткий (${desc.length} симв.)` });
     }
 
     // canonical
     const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
     if (!canonical) problems.push({ page: path, level: 'ошибка', text: 'нет canonical' });
-    else if (!canonical.startsWith(BASE)) problems.push({ page: path, level: 'ошибка', text: `canonical на чужой домен: ${canonical}` });
+    else if (!canonical.startsWith(BASE))
+      problems.push({ page: path, level: 'ошибка', text: `canonical на чужой домен: ${canonical}` });
 
     // og:image
     if (!attr(html, /<meta property="og:image" content="([^"]*)"/)) {
@@ -144,14 +156,23 @@ async function main() {
   }
 
   // дубли title/description
-  for (const [t, pages] of titles) if (pages.length > 1) problems.push({ page: pages.join(', '), level: 'ошибка', text: `одинаковый title: «${t.slice(0, 60)}»` });
-  for (const [d, pages] of descriptions) if (pages.length > 1) problems.push({ page: pages.join(', '), level: 'внимание', text: `одинаковый description на ${pages.length} страницах` });
+  for (const [t, pages] of titles)
+    if (pages.length > 1)
+      problems.push({ page: pages.join(', '), level: 'ошибка', text: `одинаковый title: «${t.slice(0, 60)}»` });
+  for (const [d, pages] of descriptions)
+    if (pages.length > 1)
+      problems.push({
+        page: pages.join(', '),
+        level: 'внимание',
+        text: `одинаковый description на ${pages.length} страницах`,
+      });
 
   // битые внутренние ссылки
   console.log(`\nПроверяю ${internalLinks.size} внутренних ссылок…`);
   for (const href of internalLinks) {
     const r = await fetch(`${BASE}${href}`, { method: 'HEAD', headers: { 'User-Agent': 'AvaterraSeoAudit/1.0' } });
-    if (r.status >= 400) problems.push({ page: href, level: 'ошибка', text: `битая внутренняя ссылка (HTTP ${r.status})` });
+    if (r.status >= 400)
+      problems.push({ page: href, level: 'ошибка', text: `битая внутренняя ссылка (HTTP ${r.status})` });
   }
 
   const errors = problems.filter((p) => p.level === 'ошибка');

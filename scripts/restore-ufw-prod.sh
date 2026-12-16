@@ -60,6 +60,6 @@ fi
 echo "=== Health ==="
 curl -sf --max-time 10 http://127.0.0.1:3000/api/health | head -c 150
 echo
-curl -sf --max-time 10 https://avaterra.pro/api/health | head -c 150
+curl -sf --max-time 10 https://avaterra-school.ru/api/health | head -c 150
 echo
 echo "=== Done: ufw restored, SSH port 22 unchanged ==="

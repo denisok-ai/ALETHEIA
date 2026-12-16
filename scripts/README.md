@@ -39,7 +39,7 @@
 | `prod-mail-restore-notifications-sender-remote.sh`  | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
 | `prod-mail-send-smoke-remote.sh`                    | Проверяет реальную SMTP-отправку через Mailcow с текущими настройками приложения.                                             |
 | `prod-mail-set-sender-admin-remote.sh`              | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
-| `prod-mailcow-align-password-remote.sh`             | Синхронизирует пароль admin@avaterra.pro: берёт зашифрованный пароль из БД приложения                                         |
+| `prod-mailcow-align-password-remote.sh`             | Синхронизирует пароль admin@avaterra-school.ru: берёт зашифрованный пароль из БД приложения                                         |
 | `prod-mailcow-api-list-mailboxes-remote.sh`         | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
 | `prod-mailcow-apply-mailbox-defaults-api-remote.sh` | Применить протоколы/SOGo/квоту через Mailcow API edit/mailbox (не raw SQL).                                                   |
 | `prod-mailcow-apply-sogo-sync-remote.sh`            | Пересобрать Mailcow \_sogo_static_view штатной функцией update_sogo_static_view().                                            |
@@ -61,7 +61,7 @@
 | `prod-mailcow-php-ls-remote.sh`                     | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
 | `prod-mailcow-php-path-snippet-remote.sh`           | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
 | `prod-mailcow-postfix-map-check-remote.sh`          | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
-| `prod-mailcow-query-mailboxes-remote.sh`            | Сравнить attributes/quota/active у ящиков avaterra.pro                                                                        |
+| `prod-mailcow-query-mailboxes-remote.sh`            | Сравнить attributes/quota/active у ящиков avaterra-school.ru                                                                        |
 | `prod-mailcow-quota2-php-get-remote.sh`             | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
 | `prod-mailcow-redis-mailbox-debug-remote.sh`        | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
 | `prod-mailcow-related-tables-remote.sh`             | SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"                                                                    |
@@ -81,7 +81,7 @@
 | `prod-student-triage-remote.sh`                     | Триаж «студент оплатил, но видит не тот курс/демо» — ТОЛЬКО ЧТЕНИЕ прод-БД.                                                   |
 | `prod-system-health-check-remote.sh`                | Read-only аудит модулей прода (systemd, cron, nginx, docker, security-verify).                                                |
 | `prod-telegram-cron-fix.sh`                         | SSH_KEY="${DEPLOY_SSH_KEY:-/home/denisok/.ssh/avaterra_deploy_nopass}"                                                        |
-| `prod-url-fix.sql`                                  | UPDATE SystemSetting SET value='https://avaterra.pro' WHERE key IN ('site_url','nextauth_url') AND value LIKE '%localhost%';  |
+| `prod-url-fix.sql`                                  | UPDATE SystemSetting SET value='https://avaterra-school.ru' WHERE key IN ('site_url','nextauth_url') AND value LIKE '%localhost%';  |
 | `prod-user-diag.sh`                                 | Одноразовая диагностика почты на прод-VPS (запуск с локальной машины: bash scripts/prod-mail-diagnose-remote.sh).             |
 | `prod-verify.ts`                                    | Сводная проверка прода одной командой: доступность, SEO-разметка, защиты,                                                     |
 | `remote-keys.sh`                                    | sqlite3 /opt/ALETHEIA/prisma/dev.db "SELECT key FROM SystemSetting ORDER BY key;"                                             |
@@ -118,9 +118,9 @@
 | ----------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `mail-bounce-watch.sh`                    | Сторож недоставленной почты: ловит отлупы (bounce) исходящих писем и шлёт                    |
 | `mail-e2e-selfcheck-remote.sh`            | E2E самопроверка почты на проде:                                                             |
-| `mail-inbox-notify.py`                    | Уведомление в Telegram о НОВЫХ входящих письмах в ящиках avaterra.pro,                       |
+| `mail-inbox-notify.py`                    | Уведомление в Telegram о НОВЫХ входящих письмах в ящиках avaterra-school.ru,                       |
 | `mail-module-verify.ts`                   | Лёгкие проверки инвариантов почтового модуля без сети и без ключей API.                      |
-| `mail-nginx-le-on-vps.sh`                 | Выпуск Let's Encrypt для mail.avaterra.pro и nginx → Mailcow (127.0.0.1:8448).               |
+| `mail-nginx-le-on-vps.sh`                 | Выпуск Let's Encrypt для mail.avaterra-school.ru и nginx → Mailcow (127.0.0.1:8448).               |
 | `mailbox-password-set.ts`                 | Смена пароля ящика через БД (обновляет шифр passwordEnc в DomainMailbox и InboundMailbox).   |
 | `mailcow-apply-branding-remote.sh`        | Копирует брендинг Mailcow (CSS + PNG/ SVG логотипа) на VPS и перезапускает nginx контейнер.  |
 | `mailcow-cli-update-sogo-static-view.php` | Одноразовый CLI для Mailcow: заполнить \_sogo_static_view через штатную PHP-функцию.         |
@@ -225,9 +225,9 @@
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `install-memory-budget.sh`             | Бюджет памяти сервера: потолок у каждого компонента (mailcow-контейнеры и                                                                                           |
 | `nginx-aletheia-http-snippet.conf`     | Положить в /etc/nginx/conf.d/aletheia-cache-maps.conf                                                                                                               |
-| `nginx-aletheia.conf`                  | Reverse proxy avaterra.pro — кеш только для неизменяемой статики.                                                                                                   |
+| `nginx-aletheia.conf`                  | Reverse proxy avaterra-school.ru — кеш только для неизменяемой статики.                                                                                                   |
 | `nginx-clear-proxy-cache.sh`           | Сброс файлового кеша nginx (proxy_cache_path) и безопасный reload.                                                                                                  |
-| `nginx-proxy-redirect.snippet`         | ﻿ proxy_redirect http://localhost:3000/ https://avaterra.pro/;                                                                                                      |
+| `nginx-proxy-redirect.snippet`         | ﻿ proxy_redirect http://localhost:3000/ https://avaterra-school.ru/;                                                                                                      |
 | `setup-backup-gdrive-prod.sh`          | Установка бэкапа в Google Drive на проде (запускать на сервере из /opt/ALETHEIA).                                                                                   |
 | `setup-chatbot-knowledge-base.ts`      | Обновляет базу знаний для AI-консультанта (ключ `chatbot_knowledge_base`                                                                                            |
 | `setup-mailcow-api-prod.sh`            | Создаёт ключ Mailcow REST API (rw) и дописывает MAILCOW\_\* / MAIL_PROVISIONING_MODE в /opt/ALETHEIA/.env.                                                          |
@@ -310,7 +310,7 @@
 | `restore-telegram-egress.sh`          | Восстановление Telegram-канала прода через Cloudflare WARP (WireGuard в sing-box).                                     |
 | `restore-ufw-prod.sh`                 | Восстановление ufw после конфликта с iptables-persistent. SSH: порт 22 + ключи.                                        |
 | `run-poll-prod.sh`                    | One-off prod diagnostics for Telegram bot                                                                              |
-| `security-hardening-prod.sh`          | Безопасность VPS avaterra.pro — бэкап, ufw, sshd (порт 22 + ключи), nginx, права файлов.                               |
+| `security-hardening-prod.sh`          | Безопасность VPS avaterra-school.ru — бэкап, ufw, sshd (порт 22 + ключи), nginx, права файлов.                               |
 | `security-phase2-prod.sh`             | Фаза 2 hardening на VPS: localhost-only Next.js, sshd без паролей, Docker DOCKER-USER.                                 |
 | `security-post-setup-prod.sh`         | Дополнительные шаги безопасности после hardening: ufw 5173, cron, nginx upload location.                               |
 | `send-menu-prod.sh`                   | Полная активация Telegram на VPS после деплоя.                                                                         |

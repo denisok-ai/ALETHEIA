@@ -42,7 +42,7 @@ jobs:
       DATABASE_URL: 'file:./ci-build.db'
       NEXTAUTH_SECRET: 'ci-build-placeholder-secret-32chars-min!!'
       # next-auth вшивает parseUrl(NEXTAUTH_URL) при сборке — пустое значение ломает /login.
-      NEXTAUTH_URL: 'https://avaterra.pro'
+      NEXTAUTH_URL: 'https://avaterra-school.ru'
       # NEXT_PUBLIC_* вшиваются В СБОРКУ. Это ПУБЛИЧНЫЕ идентификаторы (видны в
       # HTML), не секреты. Меняются редко — при смене поправить здесь.
       NEXT_PUBLIC_YANDEX_METRIKA_ID: '108390990'

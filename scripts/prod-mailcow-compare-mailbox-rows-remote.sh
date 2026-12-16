@@ -12,7 +12,7 @@ set -euo pipefail
 cd /opt/mailcow-dockerized
 set -a; . ./mailcow.conf; set +a
 M=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/{print;exit}')
-for u in admin@avaterra.pro info@avaterra.pro yarik@avaterra.pro support@avaterra.pro; do
+for u in admin@avaterra-school.ru info@avaterra-school.ru yarik@avaterra-school.ru support@avaterra-school.ru; do
   echo "========== $u =========="
   docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SELECT * FROM mailbox WHERE username='$u'\G"
   echo ""

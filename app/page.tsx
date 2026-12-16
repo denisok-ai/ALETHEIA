@@ -17,7 +17,7 @@ import type { TariffItem } from '@/components/sections/Pricing';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/`;
   const ogImageAbs = `${base}${DEFAULT_OG_IMAGE_PATH}`;
   return {
@@ -48,13 +48,15 @@ const HowItWorks = dynamic(() => import('@/components/sections/HowItWorks').then
 const About = dynamic(() => import('@/components/sections/About').then((m) => m.About), { ssr: true });
 const Program = dynamic(() => import('@/components/sections/Program').then((m) => m.Program), { ssr: true });
 const Author = dynamic(() => import('@/components/sections/Author').then((m) => m.Author), { ssr: true });
-const Testimonials = dynamic(() => import('@/components/sections/Testimonials').then((m) => m.Testimonials), { ssr: true });
+const Testimonials = dynamic(() => import('@/components/sections/Testimonials').then((m) => m.Testimonials), {
+  ssr: true,
+});
 const Pricing = dynamic(() => import('@/components/sections/Pricing').then((m) => m.Pricing), { ssr: true });
 const FAQ = dynamic(() => import('@/components/sections/FAQ').then((m) => m.FAQ), { ssr: true });
 export default async function HomePage() {
   const settings = await getSystemSettings();
   const acqRef = await currentAcqRef();
-  const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro');
+  const siteUrl = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru');
   const base = siteUrl.replace(/\/$/, '');
   // Товары рендерятся на сервере: поисковики видят реальные тарифы, а не fallback после гидрации
   const products = await getPublicProducts();

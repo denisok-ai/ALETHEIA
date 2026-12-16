@@ -12,14 +12,14 @@ USER="${DEPLOY_USER:-root}"
 ssh -i "$KEY" -o IdentitiesOnly=yes -o BatchMode=yes "${USER}@${HOST}" bash -se <<'REMOTE'
 set -euo pipefail
 cd /opt/mailcow-dockerized
-echo "=== mailbox admin@avaterra.pro ==="
+echo "=== mailbox admin@avaterra-school.ru ==="
 set -a
 # shellcheck disable=SC1091
 . ./mailcow.conf
 set +a
 M=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/{print;exit}')
 docker exec "$M" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e \
-  "SELECT username, quota, active, attributes FROM mailbox WHERE username='admin@avaterra.pro'\G"
+  "SELECT username, quota, active, attributes FROM mailbox WHERE username='admin@avaterra-school.ru'\G"
 echo ""
 echo "=== docker compose ps (mailcow) ==="
 docker compose ps -a --format 'table {{.Name}}\t{{.Status}}' 2>/dev/null | head -40

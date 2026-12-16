@@ -102,7 +102,10 @@ function readNumber(file: string): number | null {
 
 /** «mailcowdockerized-rspamd-mailcow-1» → «rspamd». */
 export function shortContainerName(name: string): string {
-  return name.replace(/^\//, '').replace(/^mailcowdockerized-/, '').replace(/-mailcow-\d+$/, '');
+  return name
+    .replace(/^\//, '')
+    .replace(/^mailcowdockerized-/, '')
+    .replace(/-mailcow-\d+$/, '');
 }
 
 function dockerName(id: string): string {
@@ -177,7 +180,7 @@ async function readOomVictims(windowMinutes: number): Promise<string[] | null> {
  * /etc/resolv.conf отдельно (мёртвый резерв видно заранее, пока живы другие)
  * и системный резолв целиком (он и есть то, что ломает приложение).
  */
-const DNS_PROBE_HOST = 'mail.avaterra.pro';
+const DNS_PROBE_HOST = 'mail.avaterra-school.ru';
 const DNS_TIMEOUT_MS = 2500;
 const DNS_PROBE_TRIES = 3;
 
@@ -189,10 +192,7 @@ export function parseResolvConfNameservers(text: string): string[] {
 }
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
-  return Promise.race([
-    p,
-    new Promise<T>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms)),
-  ]);
+  return Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
 }
 
 async function checkDns(): Promise<{ dnsSystemOk: boolean | null; dnsDeadServers: string[] }> {
@@ -289,8 +289,7 @@ export function evaluateHealthProblems(
     problems.push({ key: 'mem', text: `память: доступно ${h.memAvailableMb} МБ (${h.memAvailablePct} %)` });
   }
   const swapExhausted = h.swapUsedPct > SWAP_USED_MAX_PCT;
-  const swapPressure =
-    h.swapUsedPct > SWAP_PRESSURE_PCT && h.memAvailablePct < SWAP_PRESSURE_MEM_AVAILABLE_PCT;
+  const swapPressure = h.swapUsedPct > SWAP_PRESSURE_PCT && h.memAvailablePct < SWAP_PRESSURE_MEM_AVAILABLE_PCT;
   if (h.swapTotalMb && (swapExhausted || swapPressure)) {
     problems.push({
       key: 'swap',

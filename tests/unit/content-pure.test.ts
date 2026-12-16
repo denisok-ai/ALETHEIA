@@ -40,8 +40,8 @@ describe('markdownToTelegramHtml', () => {
   });
 
   it('ссылки markdown → <a>, url не экранируется', () => {
-    const html = markdownToTelegramHtml('см. [курс](https://avaterra.pro/course/x?a=1&b=2)');
-    expect(html).toContain('<a href="https://avaterra.pro/course/x?a=1&b=2">курс</a>');
+    const html = markdownToTelegramHtml('см. [курс](https://avaterra-school.ru/course/x?a=1&b=2)');
+    expect(html).toContain('<a href="https://avaterra-school.ru/course/x?a=1&b=2">курс</a>');
   });
 
   it('сырой HTML пользователя не проходит', () => {
@@ -112,16 +112,18 @@ describe('normalizePostLexicon: замена запрещённого «кали
     expect(normalizePostLexicon('Мы учим наблюдать реакцию и калибровать её.')).toBe(
       'Мы учим наблюдать реакцию и сверять её с балансом тела.'
     );
-    expect(normalizePostLexicon('Если вы научились калибровать себя')).toBe('Если вы научились сверять себя с балансом тела');
+    expect(normalizePostLexicon('Если вы научились калибровать себя')).toBe(
+      'Если вы научились сверять себя с балансом тела'
+    );
     expect(normalizePostLexicon('Важно калибровать.')).toBe('Важно сверить ответ с балансом.');
     expect(normalizePostLexicon('калибровка перед тестом')).toBe('замер через баланс тела перед тестом');
   });
 
   it('ссылки и почта не дублируются и не меняются', async () => {
     const { normalizePostLexicon } = await import('@/lib/content/quality-gates');
-    expect(normalizePostLexicon('Курс: https://avaterra.pro/kurs?ref=tg-01 — калибровка')).toBe(
-      'Курс: https://avaterra.pro/kurs?ref=tg-01 — замер через баланс тела'
+    expect(normalizePostLexicon('Курс: https://avaterra-school.ru/kurs?ref=tg-01 — калибровка')).toBe(
+      'Курс: https://avaterra-school.ru/kurs?ref=tg-01 — замер через баланс тела'
     );
-    expect(normalizePostLexicon('Пишите support@avaterra.pro')).toBe('Пишите support@avaterra.pro');
+    expect(normalizePostLexicon('Пишите support@avaterra-school.ru')).toBe('Пишите support@avaterra-school.ru');
   });
 });

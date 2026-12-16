@@ -28,7 +28,7 @@ import { buildSiteLeadAckEmail, buildSiteLeadFollowupEmail, type SiteLeadKind } 
 
 export const SITE_LEAD_SOURCES: SiteLeadKind[] = ['web_chat', 'waitlist_master', 'form'];
 
-const SITE = 'https://avaterra.pro';
+const SITE = 'https://avaterra-school.ru';
 const PRACTICUM_URL = `${SITE}/course/navyki-myshechnogo-testirovaniya`;
 const FREE_URL = `${SITE}/services/kod-tela-start`;
 export const CRM_LEAD_URL = (id: number) => `${SITE}/portal/admin/crm/leads/${id}`;

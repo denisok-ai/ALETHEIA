@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
   if (authError) return authError;
   const dryRun = new URL(request.url).searchParams.get('dry') === '1';
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   try {
     const result = await recrawlNewSitemapUrls(base, { dryRun });
     if (!dryRun) await markCronOk('sitemap-recrawl');

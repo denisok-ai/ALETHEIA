@@ -1,4 +1,4 @@
-# SEO и GEO / AEO — AVATERRA (avaterra.pro)
+# SEO и GEO / AEO — AVATERRA (avaterra-school.ru)
 
 **Дата:** 2026-07-22  
 **Цель:** сделать сайт находимым и цитируемым в Google, Яндекс и ИИ-ответах (Perplexity, ChatGPT Search, Gemini и др.).  
@@ -59,15 +59,15 @@
 ## 4. Чеклист проверки после деплоя
 
 ```bash
-curl -sS https://avaterra.pro/robots.txt | head -40
-# Ожидание: Allow /, Disallow /portal /api /auth, Sitemap: https://avaterra.pro/sitemap.xml
+curl -sS https://avaterra-school.ru/robots.txt | head -40
+# Ожидание: Allow /, Disallow /portal /api /auth, Sitemap: https://avaterra-school.ru/sitemap.xml
 # НЕ должно быть localhost
 
-curl -sS -o /dev/null -w "%{http_code}\n" https://avaterra.pro/sitemap.xml
+curl -sS -o /dev/null -w "%{http_code}\n" https://avaterra-school.ru/sitemap.xml
 # Ожидание: 200
 
-curl -sS https://avaterra.pro/llms.txt | head -20
-curl -sS https://avaterra.pro/ | tr '\n' ' ' | grep -oE '<title>[^<]+|canonical" href="[^"]+|application/ld\+json|yandex-verification|noindex' | head -40
+curl -sS https://avaterra-school.ru/llms.txt | head -20
+curl -sS https://avaterra-school.ru/ | tr '\n' ' ' | grep -oE '<title>[^<]+|canonical" href="[^"]+|application/ld\+json|yandex-verification|noindex' | head -40
 ```
 
 Ручная проверка:
@@ -80,9 +80,9 @@ curl -sS https://avaterra.pro/ | tr '\n' ' ' | grep -oE '<title>[^<]+|canonical"
 ## 5. Ручные шаги владельца (обязательны для роста)
 
 ### Google Search Console
-1. Добавить ресурс `https://avaterra.pro`.
+1. Добавить ресурс `https://avaterra-school.ru`.
 2. Подтвердить владение (HTML-тег → положить код в env `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` на VPS → редеплой, **или** DNS TXT).
-3. Отправить sitemap: `https://avaterra.pro/sitemap.xml`.
+3. Отправить sitemap: `https://avaterra-school.ru/sitemap.xml`.
 4. Запросить индексирование ключевых URL: `/`, `/course/navyki-myshechnogo-testirovaniya`, `/about`, `/services`, 3–5 сильных статей блога.
 5. Следить за «Страницы» / покрытие 4–8 недель.
 

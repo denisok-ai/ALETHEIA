@@ -1,4 +1,4 @@
-# Развёртывание автономной почты для avaterra.pro
+# Развёртывание автономной почты для avaterra-school.ru
 
 Почтовый стек работает **отдельно** от каталога Next.js приложения (`/opt/ALETHEIA` на VPS — см. [Production-Server.md](Production-Server.md)). Сайт подключается к нему как **SMTP/IMAP-клиент**.
 
@@ -9,7 +9,7 @@
 | [Mail-Current-State.md](Mail-Current-State.md) | Код приложения + [чеклист DNS/DKIM/dmarc@](Mail-Current-State.md#dns--mailcow-checklist-2026-07-23) (2026-07-23) |
 | [Mail-VPS-Audit-Checklist.md](Mail-VPS-Audit-Checklist.md) | Порты, PTR, ресурсы |
 | [Mail-Stack-Decision.md](archive/Mail-Stack-Decision.md) | Выбор Mailcow vs альтернативы |
-| [Mail-DNS-avaterra.pro.md](Mail-DNS-avaterra.pro.md) | MX, SPF, DKIM, DMARC (значения + статус публикации) |
+| [Mail-DNS-avaterra-school.ru.md](Mail-DNS-avaterra-school.ru.md) | MX, SPF, DKIM, DMARC (значения + статус публикации) |
 
 ## Рекомендуемый стек: Mailcow
 
@@ -23,17 +23,17 @@
    cd mailcow-dockerized
    ```
 
-4. Сгенерируйте конфигурацию (`./generate_config.sh`), укажите FQDN почтового хоста (например `mail.avaterra.pro`).
+4. Сгенерируйте конфигурацию (`./generate_config.sh`), укажите FQDN почтового хоста (например `mail.avaterra-school.ru`).
 5. Запустите: `docker compose pull && docker compose up -d`.
-6. В веб-интерфейсе Mailcow добавьте домен **avaterra.pro**, включите DKIM и скопируйте DNS-записи — см. [Mail-DNS-avaterra.pro.md](Mail-DNS-avaterra.pro.md).
+6. В веб-интерфейсе Mailcow добавьте домен **avaterra-school.ru**, включите DKIM и скопируйте DNS-записи — см. [Mail-DNS-avaterra-school.ru.md](Mail-DNS-avaterra-school.ru.md).
 
 Подробные шаги всегда сверяйте с [официальной документацией Mailcow](https://docs.mailcow.email/).
 
 ## HTTPS для сайта и для почтового хоста
 
-- **Сайт `https://avaterra.pro`** — сертификат обычно выдаётся **certbot + nginx** на этом же VPS (или у провайдера). Это не заменяет TLS для почтового стека.
+- **Сайт `https://avaterra-school.ru`** — сертификат обычно выдаётся **certbot + nginx** на этом же VPS (или у провайдера). Это не заменяет TLS для почтового стека.
 - **Веб-интерфейс и API Mailcow** (`https://mail.example.ru`) — нужен **отдельный** доверенный сертификат на FQDN почтового хоста. В типовой установке Mailcow использует **встроенный ACME** (Let's Encrypt) для `MAILCOW_HOSTNAME`; порты **80/443** должны быть доступны с интернета для прохождения проверки (или используйте DNS-challenge по документации Mailcow).
-- **Приложение Next.js** подключается к Mailcow по **HTTPS** (`MAILCOW_API_URL=https://mail.avaterra.pro`), поэтому на клиенте Node должны быть актуальные CA (на VPS см. [Production-Server.md §4](Production-Server.md) про корневые сертификаты).
+- **Приложение Next.js** подключается к Mailcow по **HTTPS** (`MAILCOW_API_URL=https://mail.avaterra-school.ru`), поэтому на клиенте Node должны быть актуальные CA (на VPS см. [Production-Server.md §4](Production-Server.md) про корневые сертификаты).
 
 ## Связка с приложением AVATERRA
 
@@ -44,13 +44,13 @@
 | Переменная | Назначение |
 |------------|------------|
 | `MAIL_PROVISIONING_MODE` | `mailcow` — создание ящиков через API; `none` — только записи в БД (ящик уже создан в Mailcow вручную). |
-| `MAIL_IMAP_HOST` | Хост IMAP (часто `mail.avaterra.pro`). |
+| `MAIL_IMAP_HOST` | Хост IMAP (часто `mail.avaterra-school.ru`). |
 | `MAIL_SMTP_HOST` | Хост SMTP submission (часто тот же). |
 | `MAIL_SMTP_PORT` | Обычно `587`. |
-| `MAIL_DOMAIN` | `avaterra.pro`. |
-| `MAILCOW_API_URL` | Базовый URL Mailcow с HTTPS, например `https://mail.avaterra.pro`. |
+| `MAIL_DOMAIN` | `avaterra-school.ru`. |
+| `MAILCOW_API_URL` | Базовый URL Mailcow с HTTPS, например `https://mail.avaterra-school.ru`. |
 | `MAILCOW_API_KEY` | Ключ API из Mailcow (не коммитить). |
-| `MAIL_SMTP_USER` / `MAIL_SMTP_PASSWORD` | Учётная запись на вашем MX (напр. `notifications@avaterra.pro`) для отправки транзакционной почты. Вместе с `MAIL_SMTP_HOST`. |
+| `MAIL_SMTP_USER` / `MAIL_SMTP_PASSWORD` | Учётная запись на вашем MX (напр. `notifications@avaterra-school.ru`) для отправки транзакционной почты. Вместе с `MAIL_SMTP_HOST`. |
 | `MAIL_USE_OWN_SMTP` | `true` — брать SMTP **только** из `MAIL_SMTP_*` в `.env`, даже если в админке остались старые `smtp_*` или ключ Resend; транспорт по умолчанию SMTP (если не задан `EMAIL_TRANSPORT`). |
 | `EMAIL_TRANSPORT` | `smtp` \| `resend` \| пусто (авто). При `MAIL_USE_OWN_SMTP=true` без этого ключа подставляется `smtp`. |
 | `MAIL_IMAP_TLS_REJECT_UNAUTHORIZED` | По умолчанию включена проверка TLS-сертификата IMAP/SMTP. Если Dovecot отдаёт **самоподписанный** сертификат (часто при `SKIP_LETS_ENCRYPT` на Mailcow на том же VPS), задайте **`false`** — иначе синхронизация «Входящих» в админке падает с `self-signed certificate`. |
@@ -79,7 +79,7 @@
 ### Cron IMAP-синхронизации
 
 ```bash
-curl -sS -H "Authorization: Bearer $CRON_SECRET" "https://avaterra.pro/api/cron/inmail-sync"
+curl -sS -H "Authorization: Bearer $CRON_SECRET" "https://avaterra-school.ru/api/cron/inmail-sync"
 ```
 
 Секрет — как для других cron-маршрутов ([Env-Config.md](Env-Config.md)).
@@ -112,12 +112,12 @@ npm run mailcow:apply-branding
 
 ## Вход пользователя ящика (не администратора Mailcow)
 
-После входа на **https://mail.avaterra.pro** логином ящика (например `info@avaterra.pro`) открывается **пользовательская панель Mailcow** («Обзор»: квота, история входов, список протоколов) — это **нормальное поведение**, не ошибка. Это не веб-почта.
+После входа на **https://mail.avaterra-school.ru** логином ящика (например `info@avaterra-school.ru`) открывается **пользовательская панель Mailcow** («Обзор»: квота, история входов, список протоколов) — это **нормальное поведение**, не ошибка. Это не веб-почта.
 
 **Как открыть веб-почту (SOGo):**
 
 1. На странице «Обзор» нажать синюю кнопку **«веб-почту →»**, или  
-2. Перейти напрямую: **https://mail.avaterra.pro/SOGo/** (тот же логин и пароль ящика).
+2. Перейти напрямую: **https://mail.avaterra-school.ru/SOGo/** (тот же логин и пароль ящика).
 
 Если протоколы (IMAP, SMTP, SOGo и т.д.) отображаются с **красным крестиком** и квота **0 / ∞**, а IMAP с сервера при этом работает — проверьте не только `mailbox.attributes`, но и:
 
@@ -128,7 +128,7 @@ npm run mailcow:apply-branding
 
 ## Исходящая доставка (Delayed Mail / MX / timeout)
 
-Сообщения **MAILER-DAEMON** «Delayed Mail (still being retried)» — это Postfix на `mail.avaterra.pro`, не приложение Next.js.
+Сообщения **MAILER-DAEMON** «Delayed Mail (still being retried)» — это Postfix на `mail.avaterra-school.ru`, не приложение Next.js.
 
 | Симптом в bounce | Вероятная причина | Действие |
 |------------------|-------------------|----------|

@@ -143,7 +143,7 @@ export async function sendOffer(
     const variant = (lead.offerVariant as OfferVariant | null) ?? assignVariant(lead.id);
     const { siteUrl } = await getBotSiteSettings();
     const offer = await buildOffer(
-      siteUrl || 'https://avaterra.pro',
+      siteUrl || 'https://avaterra-school.ru',
       lead.id,
       variant,
       opts.intent,

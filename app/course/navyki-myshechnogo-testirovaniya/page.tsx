@@ -42,7 +42,7 @@ const OG_IMAGE_PATH = '/images/og/og-default.png' as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const path = `/course/${COURSE_SLUG}`;
   const canonical = `${base}${path}`;
   // Бренд добавляет шаблон в layout — вручную не дублируем
@@ -77,7 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CourseNavykiPage() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/course/${COURSE_SLUG}`;
 
   const courseTitle = MT_PRODUCT_NAME;

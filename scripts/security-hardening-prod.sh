@@ -1,5 +1,5 @@
 #!/bin/bash
-# Безопасность VPS avaterra.pro — бэкап, ufw, sshd (порт 22 + ключи), nginx, права файлов.
+# Безопасность VPS avaterra-school.ru — бэкап, ufw, sshd (порт 22 + ключи), nginx, права файлов.
 # Запуск на сервере: sudo bash scripts/security-hardening-prod.sh
 set -euo pipefail
 
@@ -176,6 +176,6 @@ fi
 echo "=== Health check ==="
 sleep 2
 curl -sf "http://127.0.0.1:3000/api/health" | head -c 400 || echo "WARN: local health failed"
-curl -sf "https://avaterra.pro/api/health" | head -c 400 || echo "WARN: external health failed"
+curl -sf "https://avaterra-school.ru/api/health" | head -c 400 || echo "WARN: external health failed"
 
 echo "=== Done. Backup: $BACKUP_DIR ==="

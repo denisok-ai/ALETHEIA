@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Синхронизирует пароль admin@avaterra.pro: берёт зашифрованный пароль из БД приложения
+# Синхронизирует пароль admin@avaterra-school.ru: берёт зашифрованный пароль из БД приложения
 # и записывает его в Mailcow через API. Пароль не выводится.
 set -euo pipefail
 
@@ -13,7 +13,7 @@ fi
 
 HOST="${DEPLOY_HOST:-95.181.224.70}"
 USER="${DEPLOY_USER:-root}"
-MAILBOX_EMAIL="${MAILBOX_EMAIL:-admin@avaterra.pro}"
+MAILBOX_EMAIL="${MAILBOX_EMAIL:-admin@avaterra-school.ru}"
 if [[ -n "${DEPLOY_SSH_KEY:-}" ]]; then
   KEY="$DEPLOY_SSH_KEY"
 elif [[ -f "$HOME/.ssh/avaterra_deploy_nopass" ]]; then
@@ -138,7 +138,7 @@ async function main() {
   const password = decrypt((dm && dm.passwordEnc) || inbound.passwordEnc);
   const fp = crypto.createHash('sha256').update(password.trim().replace(/\r/g, '')).digest('hex').slice(0, 12);
 
-  const base = stripSlash(process.env.MAILCOW_API_URL || 'https://mail.avaterra.pro');
+  const base = stripSlash(process.env.MAILCOW_API_URL || 'https://mail.avaterra-school.ru');
   const apiKey = process.env.MAILCOW_API_KEY;
   if (!apiKey) throw new Error('MAILCOW_API_KEY missing in /opt/ALETHEIA/.env');
 
@@ -159,7 +159,7 @@ async function main() {
   await new Promise((r) => setTimeout(r, 2500));
 
   const smtp = await smtpVerify({
-    host: norm(process.env.MAIL_SMTP_HOST || 'mail.avaterra.pro'),
+    host: norm(process.env.MAIL_SMTP_HOST || 'mail.avaterra-school.ru'),
     port: norm(process.env.MAIL_SMTP_PORT || '587'),
     user: email,
     pass: password,
@@ -167,7 +167,7 @@ async function main() {
   console.log(smtp.ok ? 'SMTP verify: OK' : `SMTP verify: FAIL ${smtp.error}`);
 
   const imap = await imapVerify({
-    host: inbound?.imapHost || 'mail.avaterra.pro',
+    host: inbound?.imapHost || 'mail.avaterra-school.ru',
     port: inbound?.imapPort || 993,
     user: email,
     pass: password,

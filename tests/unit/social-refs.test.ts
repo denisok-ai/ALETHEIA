@@ -2,13 +2,7 @@
  * Метки ?ref=<сеть>-<NN>: валидация, код сети по метке, ссылка с меткой.
  */
 import { describe, expect, it } from 'vitest';
-import {
-  isValidRefCode,
-  networkForRef,
-  refCodeFor,
-  refFromValue,
-  trackedUrl,
-} from '@/lib/social/refs';
+import { isValidRefCode, networkForRef, refCodeFor, refFromValue, trackedUrl } from '@/lib/social/refs';
 
 describe('ref: валидация метки', () => {
   it.each(['tg-01', 'vk-03', 'yt-02', 'rt-01', 'dz-01', 'ig-01', 'tg-001'])('принимает %s', (ref) => {
@@ -83,40 +77,40 @@ describe('ref: метка материала в сети', () => {
 
 describe('trackedUrl: ссылка с меткой', () => {
   it('добавляет ref к пути без query', () => {
-    expect(trackedUrl('https://avaterra.pro/lufs-checker', 'tg-01')).toBe(
-      'https://avaterra.pro/lufs-checker?ref=tg-01',
+    expect(trackedUrl('https://avaterra-school.ru/lufs-checker', 'tg-01')).toBe(
+      'https://avaterra-school.ru/lufs-checker?ref=tg-01'
     );
   });
 
   it('сохраняет существующий query и порядок параметров', () => {
-    expect(trackedUrl('https://avaterra.pro/kurs?utm_source=x&b=2', 'vk-03')).toBe(
-      'https://avaterra.pro/kurs?utm_source=x&b=2&ref=vk-03',
+    expect(trackedUrl('https://avaterra-school.ru/kurs?utm_source=x&b=2', 'vk-03')).toBe(
+      'https://avaterra-school.ru/kurs?utm_source=x&b=2&ref=vk-03'
     );
   });
 
   it('не перекодирует чужие параметры', () => {
-    expect(trackedUrl('https://avaterra.pro/p?q=a%20b+c', 'ig-01')).toBe(
-      'https://avaterra.pro/p?q=a%20b+c&ref=ig-01',
+    expect(trackedUrl('https://avaterra-school.ru/p?q=a%20b+c', 'ig-01')).toBe(
+      'https://avaterra-school.ru/p?q=a%20b+c&ref=ig-01'
     );
   });
 
   it('ставит метку перед якорем', () => {
-    expect(trackedUrl('https://avaterra.pro/news#echoteka-1-2', 'tg-02')).toBe(
-      'https://avaterra.pro/news?ref=tg-02#echoteka-1-2',
+    expect(trackedUrl('https://avaterra-school.ru/news#echoteka-1-2', 'tg-02')).toBe(
+      'https://avaterra-school.ru/news?ref=tg-02#echoteka-1-2'
     );
-    expect(trackedUrl('https://avaterra.pro/news?a=1#top', 'tg-02')).toBe(
-      'https://avaterra.pro/news?a=1&ref=tg-02#top',
+    expect(trackedUrl('https://avaterra-school.ru/news?a=1#top', 'tg-02')).toBe(
+      'https://avaterra-school.ru/news?a=1&ref=tg-02#top'
     );
   });
 
   it('заменяет старую метку, а не дублирует её', () => {
-    expect(trackedUrl('https://avaterra.pro/p?ref=yt-01&a=1', 'tg-05')).toBe(
-      'https://avaterra.pro/p?a=1&ref=tg-05',
+    expect(trackedUrl('https://avaterra-school.ru/p?ref=yt-01&a=1', 'tg-05')).toBe(
+      'https://avaterra-school.ru/p?a=1&ref=tg-05'
     );
   });
 
   it('ошибки: некорректная метка, относительный URL, чужая схема', () => {
-    expect(() => trackedUrl('https://avaterra.pro/p', 'TG-01')).toThrow(/ref code/);
+    expect(() => trackedUrl('https://avaterra-school.ru/p', 'TG-01')).toThrow(/ref code/);
     expect(() => trackedUrl('/p', 'tg-01')).toThrow(/absolute/);
     expect(() => trackedUrl('javascript:alert(1)', 'tg-01')).toThrow();
   });

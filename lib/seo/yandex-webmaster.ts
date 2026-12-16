@@ -12,7 +12,7 @@
 import { getSeoSecret } from './secrets';
 
 const API = 'https://api.webmaster.yandex.net/v4';
-export const HOST_ID = 'https:avaterra.pro:443';
+export const HOST_ID = 'https:avaterra-school.ru:443';
 
 let cachedToken: string | null | undefined;
 let cachedUserId: number | undefined;
@@ -53,7 +53,12 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T | null
   } catch (e) {
     // undici прячет причину сетевого сбоя в cause (ConnectTimeoutError, ENOTFOUND…) — пишем её код.
     const cause = e instanceof Error ? (e.cause as { code?: string } | undefined)?.code : undefined;
-    console.warn('[yandex-webmaster] запрос не удался:', path, e instanceof Error ? e.message : e, cause ? `(${cause})` : '');
+    console.warn(
+      '[yandex-webmaster] запрос не удался:',
+      path,
+      e instanceof Error ? e.message : e,
+      cause ? `(${cause})` : ''
+    );
     return null;
   }
 }

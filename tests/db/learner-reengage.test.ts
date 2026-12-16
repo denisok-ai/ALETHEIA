@@ -90,12 +90,12 @@ describe('тексты', () => {
     const { subject, html } = buildReengageEmail({
       name: 'Анна',
       courseTitle: 'Тело знает всё — практикум',
-      courseUrl: 'https://avaterra.pro/portal/student/courses/c1',
+      courseUrl: 'https://avaterra-school.ru/portal/student/courses/c1',
       botUrl: 'https://t.me/AvaterraProBot?start=s-reengage',
       portalTitle: 'AVATERRA',
     });
     expect(subject).toContain('продолжим');
-    expect(html).toContain('https://avaterra.pro/portal/student/courses/c1');
+    expect(html).toContain('https://avaterra-school.ru/portal/student/courses/c1');
     expect(html).toContain('Здравствуйте, Анна!');
     expect(html).not.toMatch(/леч|калибров|гарант|исцел/i);
     expect(html).toContain('команда «Аватэрра»');
@@ -105,7 +105,7 @@ describe('тексты', () => {
     const { subject, html } = buildReengageEmail({
       name: null,
       courseTitle: 'Курс «Интенсив» — поток 50',
-      courseUrl: 'https://avaterra.pro/x',
+      courseUrl: 'https://avaterra-school.ru/x',
       botUrl: 'https://t.me/x',
       portalTitle: 'AVATERRA',
     });

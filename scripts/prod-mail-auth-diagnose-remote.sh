@@ -132,11 +132,11 @@ async function main() {
   });
   const byKey = Object.fromEntries(settings.map((r) => [r.key, r.value]));
   const domain = await prisma.domainMailbox.findUnique({
-    where: { email: 'admin@avaterra.pro' },
+    where: { email: 'admin@avaterra-school.ru' },
     select: { email: true, passwordEnc: true, inboundMailboxId: true },
   });
   const inbound = await prisma.inboundMailbox.findFirst({
-    where: { username: 'admin@avaterra.pro' },
+    where: { username: 'admin@avaterra-school.ru' },
     select: { username: true, passwordEnc: true, imapHost: true, imapPort: true, smtpHost: true, smtpPort: true },
   });
 
@@ -171,13 +171,13 @@ async function main() {
 
   console.log('=== auth tests ===');
   await smtpVerify('env MAIL_SMTP_*', {
-    host: norm(envFile.MAIL_SMTP_HOST || 'mail.avaterra.pro'),
+    host: norm(envFile.MAIL_SMTP_HOST || 'mail.avaterra-school.ru'),
     port: norm(envFile.MAIL_SMTP_PORT || '587'),
     user: norm(envFile.MAIL_SMTP_USER || '').toLowerCase(),
     pass: norm(envFile.MAIL_SMTP_PASSWORD || ''),
   });
   await smtpVerify('DB SystemSetting', {
-    host: norm(byKey.smtp_host || 'mail.avaterra.pro'),
+    host: norm(byKey.smtp_host || 'mail.avaterra-school.ru'),
     port: norm(byKey.smtp_port || '587'),
     user: norm(byKey.smtp_user || '').toLowerCase(),
     pass: norm(smtpDbPass),

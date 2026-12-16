@@ -35,4 +35,4 @@ git push origin main
 echo "→ npm run deploy:remote"
 npm run deploy:remote
 
-echo "→ Готово. Проверка: curl -sI https://avaterra.pro/ | head -5"
+echo "→ Готово. Проверка: curl -sI https://avaterra-school.ru/ | head -5"

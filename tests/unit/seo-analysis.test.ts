@@ -21,8 +21,8 @@ const r = (
   key: string,
   measure: SeoMeasure,
   value: number,
-  source: SeoSource = 'gsc',
-): SeoMetricRow => ({ host: 'avaterra.pro', source, date, dimension, key, measure, value });
+  source: SeoSource = 'gsc'
+): SeoMetricRow => ({ host: 'avaterra-school.ru', source, date, dimension, key, measure, value });
 
 /** Строка запроса за день: показы, клики и позиция. */
 const q = (date: string, key: string, impressions: number, position: number, clicks = 0): SeoMetricRow[] => [
@@ -57,7 +57,11 @@ describe('positionBuckets', () => {
   });
 
   it('игнорирует страницы и другие источники', () => {
-    const rows = [...q('2026-10-01', 'а', 10, 2), r('2026-10-01', 'page', '/x', 'impressions', 999), r('2026-10-01', 'page', '/x', 'position', 30)];
+    const rows = [
+      ...q('2026-10-01', 'а', 10, 2),
+      r('2026-10-01', 'page', '/x', 'impressions', 999),
+      r('2026-10-01', 'page', '/x', 'position', 30),
+    ];
     expect(positionBuckets(rows).buckets['1–3'].impressions).toBe(10);
   });
 });
@@ -175,8 +179,8 @@ describe('seoWatchdog', () => {
       expect(
         seoWatchdog(
           [idx('2026-10-08', 10, 'searchable'), idx('2026-10-08', 500, 'http_4xx')],
-          [idx('2026-10-01', 100, 'searchable'), idx('2026-10-01', 10, 'http_4xx')],
-        ),
+          [idx('2026-10-01', 100, 'searchable'), idx('2026-10-01', 10, 'http_4xx')]
+        )
       ).toEqual([]);
     });
 
@@ -190,9 +194,12 @@ describe('seoWatchdog', () => {
 
 describe('queryPageKey / splitQueryPageKey', () => {
   it('склеивает запрос и страницу табуляцией и разбирает обратно', () => {
-    const key = queryPageKey('на автопилоте это', 'https://avaterra.pro/glossary/avtopilot');
-    expect(key).toBe('на автопилоте это\thttps://avaterra.pro/glossary/avtopilot');
-    expect(splitQueryPageKey(key)).toEqual({ query: 'на автопилоте это', page: 'https://avaterra.pro/glossary/avtopilot' });
+    const key = queryPageKey('на автопилоте это', 'https://avaterra-school.ru/glossary/avtopilot');
+    expect(key).toBe('на автопилоте это\thttps://avaterra-school.ru/glossary/avtopilot');
+    expect(splitQueryPageKey(key)).toEqual({
+      query: 'на автопилоте это',
+      page: 'https://avaterra-school.ru/glossary/avtopilot',
+    });
   });
 
   it('ключ без табуляции не разбирается (строка не из query_page)', () => {

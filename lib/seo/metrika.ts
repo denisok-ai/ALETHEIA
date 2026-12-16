@@ -9,7 +9,7 @@
 import { getSeoSecret } from './secrets';
 import { SEO_HOST, type SeoConnectorStatus, type SeoMetricRow } from './metric-types';
 
-/** Счётчик Метрики avaterra.pro. */
+/** Счётчик Метрики avaterra-school.ru. */
 export const METRIKA_COUNTER_ID = 108390990;
 
 const API = 'https://api-metrika.yandex.net';
@@ -50,10 +50,7 @@ async function errorMessage(res: Response, token: string): Promise<string> {
 }
 
 /** GET к API Метрики с авторизацией. Ошибки переводятся в статусы, без токена в тексте. */
-async function metrikaGet<T>(
-  url: string,
-  token: string
-): Promise<Result<T>> {
+async function metrikaGet<T>(url: string, token: string): Promise<Result<T>> {
   try {
     const res = await fetch(url, {
       headers: { Authorization: `OAuth ${token}` },
@@ -107,13 +104,7 @@ export async function fetchMetrikaGoals(counterId = METRIKA_COUNTER_ID): Promise
 }
 
 /** URL Reports API: accuracy=full, лимит строк, фильтр роботов — по умолчанию Метрики. */
-function statUrl(
-  counterId: number,
-  dateFrom: string,
-  dateTo: string,
-  metrics: string[],
-  dimensions: string[]
-): string {
+function statUrl(counterId: number, dateFrom: string, dateTo: string, metrics: string[], dimensions: string[]): string {
   const params = new URLSearchParams({
     ids: String(counterId),
     date1: dateFrom,

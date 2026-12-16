@@ -8,11 +8,11 @@ import { getPdnOperatorPublic } from '@/lib/pdn-public';
 import { PDN_DOCS_VERSION } from '@/lib/consent-log';
 
 const DESCRIPTION =
-  'Текст согласия на обработку персональных данных для пользователей сайта AVATERRA (avaterra.pro).';
+  'Текст согласия на обработку персональных данных для пользователей сайта AVATERRA (avaterra-school.ru).';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/pd-consent`;
   return {
     ...buildPublicPageMetadata({
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default function PdConsentPage() {
   const op = getPdnOperatorPublic();
-  const site = 'https://avaterra.pro';
+  const site = 'https://avaterra-school.ru';
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 font-body">
@@ -73,9 +73,9 @@ export default function PdConsentPage() {
           <p className="mt-2">
             Обработка осуществляется в целях: обработки заявок; связи со мной; регистрации и работы личного кабинета;
             заключения, исполнения и сопровождения договоров на оказание услуг; приёма оплат; предоставления доступа к
-            материалам курса; направления сервисных уведомлений; обработки обращений в поддержку; обеспечения безопасности
-            Сайта; улучшения работы Сайта (при отдельном согласии на аналитические cookie); исполнения требований
-            законодательства РФ.
+            материалам курса; направления сервисных уведомлений; обработки обращений в поддержку; обеспечения
+            безопасности Сайта; улучшения работы Сайта (при отдельном согласии на аналитические cookie); исполнения
+            требований законодательства РФ.
           </p>
           <p className="mt-2">
             Оператор вправе совершать действия: сбор, запись, систематизацию, накопление, хранение, уточнение,
@@ -87,9 +87,9 @@ export default function PdConsentPage() {
         <section>
           <h2 className="font-heading text-xl font-semibold text-[var(--text)]">3. Срок действия согласия</h2>
           <p className="mt-2">
-            Согласие действует до достижения целей обработки, отзыва согласия субъектом или до истечения сроков хранения,
-            установленных законодательством РФ, в зависимости от того, какое событие наступит ранее, если иное не
-            предусмотрено договором.
+            Согласие действует до достижения целей обработки, отзыва согласия субъектом или до истечения сроков
+            хранения, установленных законодательством РФ, в зависимости от того, какое событие наступит ранее, если иное
+            не предусмотрено договором.
           </p>
         </section>
 

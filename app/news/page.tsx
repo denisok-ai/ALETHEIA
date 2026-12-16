@@ -21,7 +21,7 @@ const DESCRIPTION =
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pubs = await getActivePublications();
   return buildPublicPageMetadata({
     title: SEO_TITLE,
@@ -49,7 +49,7 @@ async function getActivePublications() {
 
 export default async function NewsIndexPage() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pubs = await getActivePublications();
 
   const itemListJsonLd = {
@@ -73,10 +73,7 @@ export default async function NewsIndexPage() {
           { name: 'Новости', url: `${base}/news` },
         ]}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(itemListJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(itemListJsonLd) }} />
       <div className="bg-[var(--bg)] text-[var(--text)]">
         <div className="mx-auto max-w-4xl px-5 pb-24 pt-20 md:px-8">
           <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Новости' }]} />
@@ -114,9 +111,7 @@ export default async function NewsIndexPage() {
                         </>
                       ) : null}
                     </p>
-                    <h2 className="mt-2 font-heading text-xl font-semibold group-hover:text-plum">
-                      {p.title}
-                    </h2>
+                    <h2 className="mt-2 font-heading text-xl font-semibold group-hover:text-plum">{p.title}</h2>
                     {p.teaser ? (
                       <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{p.teaser}</p>
                     ) : null}

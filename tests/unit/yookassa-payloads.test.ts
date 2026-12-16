@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  buildCreatePaymentBody,
-  buildReceipt,
-  formatRubAmount,
-  trimReceiptDescription,
-} from '@/lib/yookassa/payloads';
+import { buildCreatePaymentBody, buildReceipt, formatRubAmount, trimReceiptDescription } from '@/lib/yookassa/payloads';
 import { isYooKassaIp } from '@/lib/yookassa/ip';
 import { parseYooKassaSettings } from '@/lib/yookassa/config';
 
@@ -91,7 +86,7 @@ describe('buildCreatePaymentBody', () => {
     amountRub: 5000,
     productName: 'Курс «Тест»',
     email: 'client@example.com',
-    returnUrl: 'https://avaterra.pro/success?order=ALT-ABC123',
+    returnUrl: 'https://avaterra-school.ru/success?order=ALT-ABC123',
   };
 
   it('сумма, валюта, capture, redirect и metadata.orderNumber', () => {
@@ -100,7 +95,7 @@ describe('buildCreatePaymentBody', () => {
     expect(body.capture).toBe(true);
     expect(body.confirmation).toEqual({
       type: 'redirect',
-      return_url: 'https://avaterra.pro/success?order=ALT-ABC123',
+      return_url: 'https://avaterra-school.ru/success?order=ALT-ABC123',
     });
     expect(body.metadata).toEqual({ orderNumber: 'ALT-ABC123' });
     expect(body.description).toBe('Заказ ALT-ABC123');
@@ -178,16 +173,11 @@ describe('parseYooKassaSettings', () => {
   it('без секрета или shopId конфиг не собирается', () => {
     expect(parseYooKassaSettings({ yookassa_shop_id: '1' }, decrypt)).toBeNull();
     expect(parseYooKassaSettings({ yookassa_secret_key: plain('x') }, decrypt)).toBeNull();
-    expect(
-      parseYooKassaSettings({ yookassa_shop_id: '1', yookassa_secret_key: 'corrupted' }, decrypt)
-    ).toBeNull();
+    expect(parseYooKassaSettings({ yookassa_shop_id: '1', yookassa_secret_key: 'corrupted' }, decrypt)).toBeNull();
   });
 
   it('значения по умолчанию: УСН «доходы» (2), без НДС (1), service, full_payment, чеки выключены', () => {
-    const cfg = parseYooKassaSettings(
-      { yookassa_shop_id: '1', yookassa_secret_key: plain('s') },
-      decrypt
-    );
+    const cfg = parseYooKassaSettings({ yookassa_shop_id: '1', yookassa_secret_key: plain('s') }, decrypt);
     expect(cfg?.receipts).toEqual({
       enabled: false,
       taxSystemCode: 2,
@@ -209,7 +199,7 @@ describe('parseYooKassaSettings', () => {
         yookassa_vat_code: '13',
         yookassa_payment_subject: 'drugs',
         yookassa_payment_mode: 'weird',
-        yookassa_return_url: 'https://avaterra.pro/',
+        yookassa_return_url: 'https://avaterra-school.ru/',
         yookassa_ip_check: '1',
       },
       decrypt
@@ -221,7 +211,7 @@ describe('parseYooKassaSettings', () => {
       paymentSubject: 'service',
       paymentMode: 'full_payment',
     });
-    expect(cfg?.returnUrlBase).toBe('https://avaterra.pro');
+    expect(cfg?.returnUrlBase).toBe('https://avaterra-school.ru');
     expect(cfg?.ipCheck).toBe(true);
   });
 });

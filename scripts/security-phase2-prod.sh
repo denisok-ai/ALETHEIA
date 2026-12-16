@@ -71,7 +71,7 @@ fi
 echo "=== 5. Health ==="
 curl -sf --max-time 15 http://127.0.0.1:3000/api/health | head -c 200 || echo "local health FAIL"
 echo
-curl -sf --max-time 15 https://avaterra.pro/api/health | head -c 200 || echo "external health FAIL"
+curl -sf --max-time 15 https://avaterra-school.ru/api/health | head -c 200 || echo "external health FAIL"
 echo
 # Снаружи :3000 не должен отвечать (если bind OK)
 EXT3000=$(curl -s --max-time 5 -o /dev/null -w '%{http_code}' http://95.181.224.70:3000/api/health 2>/dev/null || echo "000")

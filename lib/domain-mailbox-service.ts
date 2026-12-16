@@ -1,20 +1,12 @@
 /**
- * Создание ящика @avaterra.pro: опционально Mailcow API + InboundMailbox + DomainMailbox.
+ * Создание ящика @avaterra-school.ru: опционально Mailcow API + InboundMailbox + DomainMailbox.
  */
 import { randomBytes } from 'node:crypto';
 
 import { prisma } from '@/lib/db';
 import { encrypt } from '@/lib/encrypt';
-import {
-  mailcowAddMailbox,
-  mailcowDeleteMailbox,
-  mailcowEditMailboxPassword,
-} from '@/lib/mail-provisioning/mailcow';
-import {
-  mailcowPasswordApplyDelayMs,
-  sleepMs,
-  verifyImapCredentials,
-} from '@/lib/mail-provisioning/verify-imap';
+import { mailcowAddMailbox, mailcowDeleteMailbox, mailcowEditMailboxPassword } from '@/lib/mail-provisioning/mailcow';
+import { mailcowPasswordApplyDelayMs, sleepMs, verifyImapCredentials } from '@/lib/mail-provisioning/verify-imap';
 import {
   getMailDomain,
   getMailImapHost,
@@ -76,8 +68,7 @@ async function alignMailcowPasswordAndVerifyImap(
     if (!align.ok) {
       return {
         ok: false,
-        error:
-          align.error + (align.raw ? ` — ${JSON.stringify(align.raw).slice(0, 400)}` : ''),
+        error: align.error + (align.raw ? ` — ${JSON.stringify(align.raw).slice(0, 400)}` : ''),
       };
     }
     await sleepMs(mailcowPasswordApplyDelayMs());
@@ -144,8 +135,7 @@ export async function createDomainMailbox(params: {
         error: `${aligned.error} (ящик в Mailcow удалён, повторите создание)`,
       };
     }
-    provisioningRef =
-      [mc.summary, aligned.summary].filter(Boolean).join(' | ') || JSON.stringify(mc.raw).slice(0, 500);
+    provisioningRef = [mc.summary, aligned.summary].filter(Boolean).join(' | ') || JSON.stringify(mc.raw).slice(0, 500);
     mailcowSummary = provisioningRef;
   }
 

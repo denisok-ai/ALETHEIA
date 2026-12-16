@@ -51,7 +51,7 @@
 
 ## 2026-12-06 (3) — SEO-цикл: первый отчёт понедельника
 
-- Облачный агент не достучался до сайта: прокси окружения отвечает 403, avaterra.pro нет в allowlist. Агент запросил
+- Облачный агент не достучался до сайта: прокси окружения отвечает 403, avaterra-school.ru нет в allowlist. Агент запросил
   отдельное окружение, но одобрение до прогона не дошло. Отчёт недели сделан локально:
   `docs/seo-reports/2026-12-06.md`.
 - Техника чистая (86 URL, 0 ошибок аудита, боты получают тот же контент). Медицинских утверждений 0, все вхождения —
@@ -76,7 +76,7 @@
 
 - Токен общего бота (@id9717194959_1_bot) — в зашифрованной настройке прода, секрет маршрута — в
   `~/.secrets/avaterra-max-route.secret` у владельца и в `.env` Oprosly.
-- Oprosly: в `MAX_ROUTES` добавлен `avaterra=https://avaterra.pro/api/max/webhook`, подпись и секрет; переменные
+- Oprosly: в `MAX_ROUTES` добавлен `avaterra=https://avaterra-school.ru/api/max/webhook`, подпись и секрет; переменные
   проброшены в `opros-api` в `docker-compose.yml` (коммит в репозитории Oprosly). Пересоздан только `opros-api`
   с тем же образом; бэкапы `.env`/compose — `*.bak-avaterra-202612060021`.
 - Проверка в web.max.ru с аккаунта владельца: `?start=avaterra` → приветствие школы, кнопка → подборка. Лид 172 от
@@ -574,7 +574,7 @@
 - Отзыв Татьяны 22.10 (голосовые, владелец переслал 25.10; расшифровка — только в `private/`): страница сортирует по дате, «первое видео» — p02 (не подходят ни видео, ни текст), второе — p05 «Для теста нужны только руки» (видео подходит, пост слабый). Главная путаница — финал роликов: голос «Первый тест бесплатно. Ссылка в описании» она поняла как живой бесплатный тест («кто его будет давать?»). На деле «Первый тест» — бесплатный вводный видеокурс в личном кабинете (короткие видео и самотест «да/нет»). И страницу ей тяжело смотреть с телефона («глаза уже заболели»).
 - Страница `/soglasovanie` под телефон: шрифт 17px, поля 17px (iOS), кнопки от 44px, решения во всю ширину, многострочный заголовок, поля растут по тексту; готовые ответы-чипы над комментарием (`lib/content-review-shared.ts`: клиентский модуль без node-зависимостей — `lib/content-review.ts` тянет crypto/fs); «Разобрано N из M», «К первому без решения ↓», «Следующий без решения ↓»; пояснения свёрнуты. Проверено Playwright 390×844 и 1280, светлая/тёмная тема, на локальном стенде с фикстурой и отдельной SQLite (получатели алертов только из БД — из стенда ничего не уходит).
 - Там же: страница без шапки, подвала, чата и баннера cookie (`isPrivateToolPage` в `lib/public-shell-paths.ts`), а Метрика, GA и Clarity за `AnalyticsGate` не монтируются: адрес содержит секретный токен (уходил бы в аналитику), а Clarity/Вебвизор записывали бы правки. В production-сборке тегов `<script>` счётчиков на странице нет (текст остаётся в данных RSC, но не исполняется); на главной счётчики на месте.
-- Ролики (9 шт.: c04, c07, c08, c09, c13, p05, p08, p20, p21; p02 не собирали): карточка «Бесплатный вводный курс „Первый тест“ · Практикум «Тело знает всё» · avaterra.pro», голос обрезан до «Ссылка в описании» (тот же голос, без нового синтеза — имя голоса TTS нигде не записано), финал ≈4,2 с. Сборка локально (на сервере ffmpeg нельзя); хук запрещает правку скрипта вне worktree — запускали копию из scratchpad, приватный build2.py прежний.
+- Ролики (9 шт.: c04, c07, c08, c09, c13, p05, p08, p20, p21; p02 не собирали): карточка «Бесплатный вводный курс „Первый тест“ · Практикум «Тело знает всё» · avaterra-school.ru», голос обрезан до «Ссылка в описании» (тот же голос, без нового синтеза — имя голоса TTS нигде не записано), финал ≈4,2 с. Сборка локально (на сервере ffmpeg нельзя); хук запрещает правку скрипта вне worktree — запускали копию из scratchpad, приватный build2.py прежний.
 - p05: новая подпись (шутка из ролика «кинезиологу нужны только руки» + что такое «Первый тест»: бесплатный видеокурс, личного теста и созвонов нет) и 3 варианта заголовка; прежнее решение «Нужны правки» снято (в бэкапе БД `pre-review-rework`), чтобы она посмотрела новую версию. У 8 роликов в подпись добавлена строка-ссылка на бесплатный курс. p02 помечен «снято». items.json — с копией `.bak-20261025-234548`.
 - Очередь публикаций: tg-03 (= p02, отклонён), tg-04 (= p05, правки) и tg-01 (= p20, без решения) стояли «scheduled» с прошедшими датами — ушли бы в канал сразу после прав бота; переведены в draft (бэкап `pre-social-draft`). Публикуем только согласованное.
 - GSC «Запросить индексирование» (фоновый агент через Chrome, по просьбе владельца): курс, /glossary, /faq, pervye-shagi — отправлены; на mify «Квота превышена». Повтор — 26.10 ночью (задача сессии).
@@ -657,7 +657,7 @@
 
 - По `docs/seo/google-seo-playbook-2026-10-24.md`, исполнители — два агента Haiku, ревью и правки координатора. Убран рейтинг из разметки курса; карта сайта — индекс + 4 раздела без `/news` (Next 16 `generateSitemaps` индекс не создаёт — route handlers `app/sitemap.xml`, `app/sitemaps/[file]`; агент сверил старый и новый вывод на одинаковых данных — отличие только `/news`); блоки «Словарь» и «Свежее в блоге» на главной, «Термины по теме», ссылка на курс и FAQ в каждой статье; og:image глоссария; описание `/blog`.
 - Правки координатора: «Свежее в блоге» брало тела всех статей на каждый запрос главной (`force-dynamic`) — заменено лёгким запросом `getLatestBlogPostCards`; у главной «этаж» lastmod (`HOME_TEMPLATE_REVISED`).
-- GA4 (530847239) связан с Search Console `https://avaterra.pro/` (поток «Аватерра», 24.10); коллекция «Search Console» в Библиотеке уже опубликована — отчёты «Запросы» и «Обычный поисковый трафик Google» в меню, данные видны.
+- GA4 (530847239) связан с Search Console `https://avaterra-school.ru/` (поток «Аватерра», 24.10); коллекция «Search Console» в Библиотеке уже опубликована — отчёты «Запросы» и «Обычный поисковый трафик Google» в меню, данные видны.
 
 ## 2026-10-24 — Аудит Google и план SEO (playbook)
 
@@ -702,7 +702,7 @@
 ## 2026-10-23 (вечер) — mailcow 2026-10 и почтовые порты снова закрыты
 
 - В 16:41–16:46 mailcow обновлён до 2026-10 (`git describe` 2026-10-2-g4f79809b) отдельной сессией с машины владельца: обёртки `/opt/backup/run-backup-*.sh` (tar дерева + `backup_and_restore.sh backup all` → `/opt/backup/mailcow-2026-10-23-16-42-06`) и `run-update-*.sh` (`./update.sh --force`, rc=0). Сессия DF 2310 обновление не запускала, только проверила.
-- Независимая проверка: 18 контейнеров up, рестартов и OOM нет; PHP 8.2.35, postfix 3.10.12, rspamd 4.2.1, SOGo 5.12.12, nginx 1.30.6; mailcow API для сайта — `{"version":"2026-10"}`; myhostname = mail.avaterra.pro; логотип и 0081-custom-mailcow.css на месте; LE-сертификат на 993 (Verify 0); очередь postfix пуста. inmail-sync в 16:45 упал (ECONNREFUSED 993 — dovecot как раз пересоздавался), следующий прогон — см. ниже.
+- Независимая проверка: 18 контейнеров up, рестартов и OOM нет; PHP 8.2.35, postfix 3.10.12, rspamd 4.2.1, SOGo 5.12.12, nginx 1.30.6; mailcow API для сайта — `{"version":"2026-10"}`; myhostname = mail.avaterra-school.ru; логотип и 0081-custom-mailcow.css на месте; LE-сертификат на 993 (Verify 0); очередь postfix пуста. inmail-sync в 16:45 упал (ECONNREFUSED 993 — dovecot как раз пересоздавался), следующий прогон — см. ниже.
 - **Найдено:** снаружи были открыты 110/143/995/4190, хотя 31.08 их закрыли. Правил для почтовых портов в DOCKER-USER не было, остались только 7 правил dev-портов из `/etc/ufw/after.rules`. Причина: `security-hardening-prod.sh` сохранял правила через netfilter-persistent, а его на сервере нет (и ставить нельзя — конфликт с ufw), поэтому запасной `rules.v4` при загрузке никто не читал. Правила пропали при одной из перезагрузок (21.09 или 19.10). Сегодняшнее обновление ни при чём: перезапуска Docker не было.
 - Исправлено: правила возвращены вживую (бэкап `/root/backups/iptables/live-20261023-165410.rules`), снаружи 110/143/995/4190 закрыты, 993/587/465 открыты. Персист — в тот же блок `*filter` в `/etc/ufw/after.rules`, где dev-порты (бэкап `/root/backups/iptables/after-*/`, `iptables-restore --test` чисто). `scripts/security-hardening-prod.sh` теперь пишет туда же, идемпотентно; отдельный блок нельзя — второе `:DOCKER-USER` сбросило бы цепочку при загрузке.
 - Rspamd 4.2.1 занимает 276 из 384 МБ — следить (в трекере).
@@ -710,10 +710,10 @@
 ## 2026-10-23 (день) — PHP2Shell: PHP в mailcow обновлён до 8.2.35
 
 - Повод — письмо хостера (Интернет Хостинг Центр) о двух критических уязвимостях PHP: CVE-2026-109618 и CVE-2026-109619 (PHP2Shell, удалённое выполнение кода без входа, CVSS 9.2, эксплуатируются). Исправлены в 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12.
-- На хосте PHP нет. PHP только в контейнере mailcow `php-fpm-mailcow` (было 8.2.29), он доступен из интернета через mail.avaterra.pro (SOGo, админка mailcow, autodiscover) и обслуживает вход в почту (mailcowauth).
+- На хосте PHP нет. PHP только в контейнере mailcow `php-fpm-mailcow` (было 8.2.29), он доступен из интернета через mail.avaterra-school.ru (SOGo, админка mailcow, autodiscover) и обслуживает вход в почту (mailcowauth).
 - Сделано точечно, без полного обновления mailcow: образ `ghcr.io/mailcow/phpfpm:8.2.35-1` (как в релизе 2026-10) в `docker-compose.yml`, в `data/conf/phpfpm/php-conf.d/other.ini` — `session.upload_progress.enabled = Off` (строка совпадает с апстримом, будущий update.sh сольётся чисто), пересоздан только php-fpm. Сборка проверена `php -v` (у тега 8.2.35-1 было окно 21.10, когда внутри лежала 8.2.34 — mailcow issue #7538). Модули совпадают со старым образом, миграций БД нет.
 - Бэкап: `/root/backups/mailcow-pre-php-20261023-161520/` (docker-compose.yml, other.ini, id старого образа, mysqldump всех БД). Откат — вернуть тег `8.2.29-2` и `docker compose up -d php-fpm-mailcow`.
-- Проверено: mail.avaterra.pro, /SOGo/, /admin/, autodiscover — 200; mailcow API для сайта отвечает; php-fpm 46 МБ из 256.
+- Проверено: mail.avaterra-school.ru, /SOGo/, /admin/, autodiscover — 200; mailcow API для сайта отвечает; php-fpm 46 МБ из 256.
 - Не сделано: полное обновление mailcow 2026-03b → 2026-10 (SOGo 5.12.12 — IDOR, nginx-контейнер 1.30.6 — 5 CVE, postfix 3.10, rspamd 4.2). Затрагивает доставку почты и бюджет памяти — отдельной задачей. Nginx хоста (1.24.0-2ubuntu7.18): исправления Ubuntu ещё нет, но условия 4 из 5 CVE в конфиге не выполняются (alias без rewrite, нет SSI/AIO/HTTP/3, ssl_session_tickets off); unattended-upgrades включён.
 
 ## 2026-10-22/23 — Ролики в утверждённом стиле, глоссарий, общий план
@@ -757,7 +757,7 @@
 
 ## 2026-10-18 (вечер) — Страница согласования на сайте по секретной ссылке
 
-- По просьбе владельца страница согласования перенесена с Claude Artifact на avaterra.pro: /soglasovanie/<токен> (noindex, Disallow в robots, нет в sitemap). Татьяне не нужен аккаунт Claude.
+- По просьбе владельца страница согласования перенесена с Claude Artifact на avaterra-school.ru: /soglasovanie/<токен> (noindex, Disallow в robots, нет в sitemap). Татьяне не нужен аккаунт Claude.
 - Код в репо (публичном) — только логика: lib/content-review.ts, app/soglasovanie/[token], app/api/review/[token]/{data,decision,media}. Данные — только на сервере: private/review/items.json (52 пункта) + media/ (32 файла, 44 МБ); токен — CONTENT_REVIEW_TOKEN в серверном .env (бэкап .env.bak-20261018-review), копия у владельца в AVATERRA-private/review-token.txt.
 - Решения — SystemSetting `content-review:decisions` (перенесены c03 и p11 из артефакта); каждое решение шлёт уведомление админам в Telegram. Видео — с Range (iPhone).
 - Проверено на проде: страница 200, data 52/2, чужой токен 404, Range 206, ширина 400 без горизонтального скролла, 16 видео грузятся.
@@ -804,7 +804,7 @@
 ## 2026-10-17 — Живая проверка скилов соцсетей
 
 - Агент Haiku по скилам собрал контент-план 19.10–01.11 (11 текстовых постов TG/MAX + 4 готовых VK/Дзен, черновик на согласование) — docs/marketing/content-plan-2026-10-19.md, JSON очереди. Отчёт о проблемах скилов — docs/research/skills-live-test-2026-10-17.md.
-- Исправлено: поле `url` в очереди (ссылка поста на глоссарий/статью, только https://avaterra.pro); триггер дисклеймера — по началу слова с окончаниями, а не подстрокой («боль» больше не ловит «больше»; это касается и проверок ответов бота — аудит ответов зелёный); скилы — витрина практикума с 13.10, приоритет «правила школы > задача > минимум скила», VK/Дзен только готовыми постами, сверка меток через social-status; docs/Telegram-Content-Knowledge-Base.md без «метод»/«калибровка»/«Тело не врёт».
+- Исправлено: поле `url` в очереди (ссылка поста на глоссарий/статью, только https://avaterra-school.ru); триггер дисклеймера — по началу слова с окончаниями, а не подстрокой («боль» больше не ловит «больше»; это касается и проверок ответов бота — аудит ответов зелёный); скилы — витрина практикума с 13.10, приоритет «правила школы > задача > минимум скила», VK/Дзен только готовыми постами, сверка меток через social-status; docs/Telegram-Content-Knowledge-Base.md без «метод»/«калибровка»/«Тело не врёт».
 - Ночной синк 17.10: GSC 184, Метрика 12, Вебмастер — недоступен.
 
 ## 2026-10-16 (вечер, поздно) — Третий ролик не сложился; обложка 05
@@ -893,7 +893,7 @@
 ## 2026-10-15 (ночь) — SEO-данные: ночной синк, анализ, недельный дайджест (Haiku 5.5)
 
 - Работы выполнены агентами Haiku 5.5 в две волны в изолированных worktree; координатор (Opus) — общий контракт `SeoMetricRow` до старта (`lib/seo/metric-types.ts`), ревью, живые проверки, слияние, деплой через CI.
-- Ключи (в `/opt/ALETHEIA/secrets/seo.env`) проверены вживую: Google OAuth + GSC (ресурс `https://avaterra.pro/`, доменного нет), Метрика 108390990 — ок. CrUX: «данных нет» (мало трафика из Chrome) — T1.6 отложен. API Вебмастера не отвечает с 13.10 (сбой на стороне Яндекса, по словам владельца — может занять неделю): синк пишет error, алерт только если источник был ok и упал два раза подряд, дайджест пишет спокойную строку.
+- Ключи (в `/opt/ALETHEIA/secrets/seo.env`) проверены вживую: Google OAuth + GSC (ресурс `https://avaterra-school.ru/`, доменного нет), Метрика 108390990 — ок. CrUX: «данных нет» (мало трафика из Chrome) — T1.6 отложен. API Вебмастера не отвечает с 13.10 (сбой на стороне Яндекса, по словам владельца — может занять неделю): синк пишет error, алерт только если источник был ok и упал два раза подряд, дайджест пишет спокойную строку.
 - Коннекторы GSC и Метрики прогнаны на живых данных до слияния: 1–13.10 — 126 показов, 2 клика; Метрика 5–14.10 — 25 визитов.
 - Ночной синк 03:30 МСК (`/api/cron/seo-sync`): окна GSC −5…−2 дня (лаг и дозревание цифр), Метрика −2…−1, Вебмастер −7…−1; первый запуск — бэкфилл 90 дней. Журнал `SeoSyncRun`.
 - Дайджест пн 09:15 МСК (`/api/cron/seo-weekly-digest`): поиск, Метрика (визиты показываем при любом трафике — пометка «мало данных для выводов»), темы на 6–20 месте, продажи и заявки по `acqRef`. Пороги: падения и корзины — от 20 показов за неделю, иначе «мало данных».
@@ -938,7 +938,7 @@
 
 ## 2026-10-13 (день) — ЮKassa, реквизиты ООО, оператор ПДн, возвраты
 
-- Владелец: продавец и оператор ПДн — ООО «ЭХОТЕКА» (ОГРН 1267700280320, ИНН 9717194959, УСН «доходы»). Кабинет ЮKassa ООО: магазин avaterra.pro ShopID 1493589 (на модерации), тестовый 1494586.
+- Владелец: продавец и оператор ПДн — ООО «ЭХОТЕКА» (ОГРН 1267700280320, ИНН 9717194959, УСН «доходы»). Кабинет ЮKassa ООО: магазин avaterra-school.ru ShopID 1493589 (на модерации), тестовый 1494586.
 - Haiku: провайдер ЮKassa (lib/yookassa, вебхук с перечитыванием платежа), реквизиты на сайте, условия возврата (оферта 4.3 + галочка + ConsentLog `oferta_access_consent`), метка ref → бот. Ревью Opus: исправлена двойная оплата (второй платёж молча перезаписывал первый) и 400 при несовпадении суммы (ЮKassa повторяла бы с тревогой каждый раз). CI-цепочка: 181 юнит + 17 БД, сборка — зелёные.
 - Возвраты: «возврата нет совсем» писать нельзя (ст.32 ЗоЗПП, ч.2 ст.14.8 КоАП) — модель «услуга оказана при открытии доступа» + согласие при оплате; остаточный риск — суд может счесть 3 месяца длящейся услугой.
 - Открыто: чек возврата 54-ФЗ при включённых чеках (уточнить у ЮKassa), сверка заказов ЮKassa в админке, сквозной тест в тестовом магазине после ввода ключей.
@@ -954,8 +954,8 @@
 
 - План доработки по опыту Magic Master (SEO-модуль, соцсети «один материал → все площадки»): `docs/Plan-SEO-Social-2026-10.md`. Исполнитель задач — Haiku 5.5, ревью и сборка — до коммита.
 - Ключи перенесены `scripts/seo-import-mm-keys.sh` (MM `backend/magic_master.db` → `/opt/ALETHEIA/secrets/seo.env`, бэкап `.bak-*`, 600; значения не печатались): `GOOGLE_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN`, `YANDEX_OAUTH_CLIENT_ID/SECRET/TOKEN`, `CRUX_API_KEY`; прежний `YANDEX_WEBMASTER_TOKEN` сохранён.
-- Проверка с прода: Google refresh → 200, avaterra.pro (`https://avaterra.pro/`) есть среди 4 ресурсов GSC; Метрика 108390990 — доступ есть. API Вебмастера (api.webmaster.yandex.net) в момент проверки не отвечал ни с прода, ни с MM, ни с WSL (таймаут по IPv4 и IPv6) — сбой на стороне Яндекса, проверить повторно.
-- GSC-ресурс префиксный (`https://avaterra.pro/`), доменного `sc-domain:` нет — по уроку MM стоит добавить доменный.
+- Проверка с прода: Google refresh → 200, avaterra-school.ru (`https://avaterra-school.ru/`) есть среди 4 ресурсов GSC; Метрика 108390990 — доступ есть. API Вебмастера (api.webmaster.yandex.net) в момент проверки не отвечал ни с прода, ни с MM, ни с WSL (таймаут по IPv4 и IPv6) — сбой на стороне Яндекса, проверить повторно.
+- GSC-ресурс префиксный (`https://avaterra-school.ru/`), доменного `sc-domain:` нет — по уроку MM стоит добавить доменный.
 
 ## 2026-10-12 (вечер) — Стратегия «Тысяча»: видеопрактикум за 5 000 ₽ (на утверждение Татьяне)
 
@@ -1135,7 +1135,7 @@
 - **Полный отчёт — `docs/archive/Security-Audit-2026-08-31.md`.** Проверены: авторизация API (140 admin-маршрутов с role-check, IDOR нет), PayKeeper webhook (timing-safe подпись, сверка до мутаций), SQL (только Prisma), XSS (sanitize-html/jsonLdString), сброс пароля (одноразовые токены, rate-limit), SSH (keys-only, fail2ban 4 jail), bind app 127.0.0.1, Python-бот (параметризован). Чисто.
 - **Исправлено в коде (`ba1a11b`):** next-auth 4.24.13→4.24.15 — CRITICAL GHSA-7rqj-j65f-68wh (обход входа через омоглиф «@» в нормализации email; прямо касается credentials-входа; `npm audit` critical 1→0); nanoid 5.1.6→5.1.16 (токены платежей/паролей); `poweredByHeader:false` (убран `X-Powered-By`).
 - **Почтовые порты в обход ufw (`af450b1`):** mailcow публиковал порты на 0.0.0.0 перед фильтром ufw (Docker пишет iptables раньше). Снаружи отвечали 4190 (ManageSieve), 143 (IMAP cleartext), 110/995 — их щупал сканер (177.3.214.0). Владелец подтвердил: почта только через вебмейл. Закрыты правилами DROP в `DOCKER-USER` (бэкап + персист + идемпотентно в `security-hardening-prod.sh`); 25/587/465/993 оставлены. Связка почта↔админка проверена — не пострадала (все ящики на IMAPS 993 / SMTP 587; живой inmail-sync 5/0).
-- **TLS-сертификат почты (`29cf798`):** `mail.avaterra.pro` отдавал самоподписанный snakeoil mailcow (`SKIP_LETS_ENCRYPT=y` за хостовым nginx), приложение обходило проверку. На хосте уже был валидный LE (certbot), но не копировался в mailcow. Поставлен deploy-hook `/etc/letsencrypt/renewal-hooks/deploy/mailcow-cert.sh` (копирует LE в `mailcow/data/assets/ssl/` + рестарт dovecot/postfix, авто на обновлениях). Приложение → строгая проверка `MAIL_IMAP_TLS_REJECT_UNAUTHORIZED=true`. Проверено: 993/587/25 отдают LE, Verify return code 0; inmail-sync 5/0.
+- **TLS-сертификат почты (`29cf798`):** `mail.avaterra-school.ru` отдавал самоподписанный snakeoil mailcow (`SKIP_LETS_ENCRYPT=y` за хостовым nginx), приложение обходило проверку. На хосте уже был валидный LE (certbot), но не копировался в mailcow. Поставлен deploy-hook `/etc/letsencrypt/renewal-hooks/deploy/mailcow-cert.sh` (копирует LE в `mailcow/data/assets/ssl/` + рестарт dovecot/postfix, авто на обновлениях). Приложение → строгая проверка `MAIL_IMAP_TLS_REJECT_UNAUTHORIZED=true`. Проверено: 993/587/25 отдают LE, Verify return code 0; inmail-sync 5/0.
 - Хвост владельца по почтовым портам закрыт мной (не владельцем). Открытые хвосты владельца перепроверены по факту (Postmaster TXT НЕ добавлен, GSC-доступ не передан, Дзен 0 переходов) — [[pending-owner-actions]].
 
 ## 2026-08-26 (утро) — Бот партнёра: лиды через пересылку уведомления
@@ -1384,7 +1384,7 @@
 ### Сделано
 - `scripts/mail-bounce-watch.sh` + cron `/etc/cron.d/aletheia-mail-bounce` (15 мин): `docker logs --since 40m postfix | grep status=bounced`, дедуп по queue-id (`/var/lib/aletheia-mail-bounce/seen-ids`), Telegram-алерт с получателем+причиной через HTTPS_PROXY. Разбор строки проверен на исторических отлупах (Р. + опечатка <почта студентки — в private>), тестовый алерт доставлен.
 - `sendTransactionalEmail`: флаг `context.critical` — при синхронном сбое критичного письма (payments/auth/crm set-password) сразу Telegram-алерт `email_delivery_failed`. Bounce-детектор ловит async, флаг — sync; вместе покрывают всё.
-- Проверено вживую: SPF `v=spf1 mx a ip4:95.181.224.70 ~all`, DKIM selector `dkim`, DMARC `p=none rua=dmarc@avaterra.pro`, PTR `mail.avaterra.pro`. Всё на месте.
+- Проверено вживую: SPF `v=spf1 mx a ip4:95.181.224.70 ~all`, DKIM selector `dkim`, DMARC `p=none rua=dmarc@avaterra-school.ru`, PTR `mail.avaterra-school.ru`. Всё на месте.
 
 ### Хвост владельца
 - Google Postmaster Tools (нужен Google-аккаунт + TXT в DNS) — мониторинг репутации, чтобы письма не уходили в спам. Опционально Resend (ключ + DNS Resend) как транспорт с лучшей доставляемостью в Gmail — транспорт в коде уже поддержан (`pickTransport`), включается настройкой.
@@ -1444,7 +1444,7 @@
 ## 2026-08-11 (ночь, позже) — SEO-система: аудит и контур самораскрутки
 
 ### Факты (проверено вживую)
-- Google: `site:avaterra.pro` — сайта в индексе НЕТ вообще (Яндекс-трафик при этом был). GSC не подключён — это по-прежнему главный ручной шаг владельца; аккаунт Google создать за него нельзя. DNS — nic.ru (вариант подтверждения TXT-записью тоже доступен).
+- Google: `site:avaterra-school.ru` — сайта в индексе НЕТ вообще (Яндекс-трафик при этом был). GSC не подключён — это по-прежнему главный ручной шаг владельца; аккаунт Google создать за него нельзя. DNS — nic.ru (вариант подтверждения TXT-записью тоже доступен).
 - Яндекс: верификационный файл `public/yandex_0dec6f2dc03cbfd9.html` на месте (Вебмастер, судя по всему, подключён).
 - JSON-LD уже сильный (Person+Breadcrumb на /about, FAQPage, BlogPosting+Breadcrumb в блоге), «Читайте также» есть. Найденная дыра: robots `Disallow: /api/` закрывал новые OG-карточки `/api/og/…` — добавлен `Allow: /api/og/`.
 - PSI API keyless отдаёт 429 (квота) — тайминги сняты curl: TTFB 0.6–0.8 c, всплеск 4.6 с на странице курса не воспроизвёлся (сетевой шум).
@@ -1516,7 +1516,7 @@
 
 Восстановлен полный ход работ (78 коммитов + серверные работы по почте/DNS, видимые только в docs) со сверкой прода: [Audit-Week-2026-07-16-23.md](archive/Audit-Week-2026-07-16-23.md). Ключевые процессные находки: прод собирался из незакоммиченного кода (`ab3064a` — сборка 22.07 20:41, коммит 23.07 08:47; содержимое сверено подиффно — идентично), два конкурирующих деплой-пайплайна (rsync vs git-pull; в `git clean -fd` не исключён `.next`), 10 неоформленных `_tmp-*` скриптов. Код недели в порядке: `prod-verify` 0 провалов.
 
-## 2026-07-23 — Почта @avaterra.pro: доставка подтверждена
+## 2026-07-23 — Почта @avaterra-school.ru: доставка подтверждена
 
 После live DNS (MX/SPF/DKIM/DMARC/PTR) welcome-письма ушли в Gmail и Mail.ru без bounce; пользователь подтвердил: «почта заработало». См. [Mail-Current-State.md](Mail-Current-State.md).
 
@@ -1564,7 +1564,7 @@
 ## 2026-07-13 — Исходящая почта Mailcow: DNS + nft isolation
 
 ### Наблюдения
-- В SOGo/webmail накопились **Delayed Mail (still being retried)** от `MAILER-DAEMON@mail.avaterra.pro`.
+- В SOGo/webmail накопились **Delayed Mail (still being retried)** от `MAILER-DAEMON@mail.avaterra-school.ru`.
 - Ошибка MX: `Name service error for name=list.ru type=MX: Host not found` — Postfix не мог резолвить через `unbound-mailcow` (кратковременные сбои Unbound после рестартов).
 - После восстановления MX доставка всё равно не шла: `connect to mxs.mail.ru:25: Connection timed out` **только из контейнера Postfix**; с хоста `nc mxs.mail.ru 25` — OK.
 - **tcpdump:** SYN-ACK на `eth0` не доходил до `br-mailcow` — сработало правило nft **MAILCOW isolation** (`iifname != "br-mailcow" oifname "br-mailcow" ip protocol tcp drop`), оставшееся после инцидентов с ufw/iptables **2026-07-10**.
@@ -1622,7 +1622,7 @@
 
 ### 2026-07-10 — поломка входа «Вход» → localhost:3000
 - **Причина:** после `next start -H 127.0.0.1` middleware редиректил залогиненных с `/login` через `new URL(home, request.url)` — база URL стала `http://127.0.0.1:3000`, браузер уходил на `localhost:3000/portal/admin/dashboard`.
-- **Исправление:** `middleware.ts` — `request.nextUrl.clone()` вместо `new URL(..., request.url)`; `lib/site-url.ts` — в production игнорировать loopback из всех источников (`pickPublicSiteUrl`); `app/auth/callback/route.ts` — редирект через `request.nextUrl.clone()`; nginx `proxy_redirect` localhost→avaterra.pro (страховка до деплоя middleware).
+- **Исправление:** `middleware.ts` — `request.nextUrl.clone()` вместо `new URL(..., request.url)`; `lib/site-url.ts` — в production игнорировать loopback из всех источников (`pickPublicSiteUrl`); `app/auth/callback/route.ts` — редирект через `request.nextUrl.clone()`; nginx `proxy_redirect` localhost→avaterra-school.ru (страховка до деплоя middleware).
 
 ### 2026-07-10 — прочие доработки
 - **Rate limit:** login (`POST …/callback/credentials`, 10 req/min), отписка (`POST /api/unsubscribe`, 5), комментарии публикаций (`POST …/comments`, 8); периодический sweep устаревших записей в `lib/rate-limit.ts` (каждые 200 вызовов).
@@ -1640,10 +1640,10 @@
 
 ### Наблюдения
 - Аудит прод-сервера (95.181.224.70): все сервисы стабильны (aletheia, telegram-poll, aletheia-jobs, nginx, Mailcow 18 контейнеров). Health OK, v3.5.5, commit 70d6205.
-- SSL сертификаты avaterra.pro + mail.avaterra.pro — действуют до 2026-09-13 (77 дней).
+- SSL сертификаты avaterra-school.ru + mail.avaterra-school.ru — действуют до 2026-09-13 (77 дней).
 - В логах `aletheia` найдены EADDRINUSE crash-loop за 9-18 июня (рестарт counter ~28700+). Причина — конфликт PM2 и systemd на порту 3000. Решено при деплое 3.5.5.
 - Journal забит логами crash-loop (~515 MB). Выполнена очистка `journalctl --vacuum-time=7d` (освобождено 339 MB).
-- Mailcow полностью работает: `docker ps` показывает 18 контейнеров (все UP 8 дней). IMAP-тест `test-mimocode@avaterra.pro` — LOGIN SUCCESS.
+- Mailcow полностью работает: `docker ps` показывает 18 контейнеров (все UP 8 дней). IMAP-тест `test-mimocode@avaterra-school.ru` — LOGIN SUCCESS.
 
 ### Решения
 - Добавлен rate limiting в `aletheia.service`: `StartLimitIntervalSec=300`, `StartLimitBurst=5` — защита от бесконечного crash-loop. Backup: `aletheia.service.bak-20260627`.
@@ -1710,7 +1710,7 @@
 
 ## 2026-06-15 — SSL, деплой (systemd-only), health
 
-**SSL:** продлены сертификаты Let's Encrypt для **`avaterra.pro` + `www`** и отдельно **`mail.avaterra.pro`**; действуют до **13 сентября 2026**. После продления — `nginx reload`; проверка `https://avaterra.pro/api/health` → **200**.
+**SSL:** продлены сертификаты Let's Encrypt для **`avaterra-school.ru` + `www`** и отдельно **`mail.avaterra-school.ru`**; действуют до **13 сентября 2026**. После продления — `nginx reload`; проверка `https://avaterra-school.ru/api/health` → **200**.
 
 **Деплой:** `deploy-rsync-from-local.sh` — локальный **`next build` до** остановки сервиса на VPS (при падении сборки rsync не выполняется); rsync **`lib/`**, **`app/`**, `scripts/`; на проде **только systemd** (PM2 `aletheia` удаляется, без fallback на :3000); рестарт **`aletheia`** и **`aletheia-telegram-poll.service`**. См. также запись ниже про миграцию webhook → polling.
 
@@ -1733,7 +1733,7 @@
 **Сделано:**
 - **FAQ** (`lib/telegram-bot/faq.ts`): обогащение из `DenisBot1/knowledge/avaterra.yaml` — категории «Продукты и тарифы», «Кому подойдёт» (5 аудиторий), «Полезные ссылки» (CTA); расширены ответы о школе, курсах «Тело не врёт» и «Пробуждение».
 - **Латency:** кэш `isTelegramAdmin` / admin chat IDs (TTL 30 с) в `auth.ts`; `Promise.all` в `handleUserMainMenu`; `getBotSiteSettings` вместо повторных `getSystemSettings` в admin-handlers; `botReply` сразу шлёт сообщение без `messageId` (без лишнего edit).
-- **Воронка** (`funnel.ts`): тексты welcome/ответов с ссылками avaterra.pro на курсы и FAQ.
+- **Воронка** (`funnel.ts`): тексты welcome/ответов с ссылками avaterra-school.ru на курсы и FAQ.
 - **Команда `/about`:** `formatAboutText()`, обработчик, кнопка «🏫 О школе», регистрация в `commands.ts`.
 
 **Деплой:** rsync/deploy на `/opt/ALETHEIA`, пересборка, restart `aletheia`.
@@ -1758,7 +1758,7 @@
 
 **Активация на проде:** сохранить токен → «Проверить Telegram» → указать Chat ID (или `/admin_on` боту) → «Зарегистрировать webhook» → «Тест оповещения». При блокировке `api.telegram.org` — `HTTPS_PROXY` в `.env` unit aletheia.
 
-**Деплой 2026-06-14:** коммит `bef9e6d`, версия **3.5.4** на https://avaterra.pro (`/api/health` → 200). CLI `setup-telegram-webhook.ts` на VPS вернул «токен не настроен» — токен нужно задать в админке или `.env`, затем зарегистрировать webhook.
+**Деплой 2026-06-14:** коммит `bef9e6d`, версия **3.5.4** на https://avaterra-school.ru (`/api/health` → 200). CLI `setup-telegram-webhook.ts` на VPS вернул «токен не настроен» — токен нужно задать в админке или `.env`, затем зарегистрировать webhook.
 
 ---
 
@@ -1768,7 +1768,7 @@
 
 **Причина:** ящики, созданные через SQL/старые скрипты, без строк в **`quota2`** (Mailcow API не видит ящик) и без **`_sogo_static_view`** (SOGo 401). Прямой UPDATE `attributes` в MySQL UI не подхватывает.
 
-**Исправление на проде:** `prod-mailcow-sync-quota2-remote.sh`, `prod-mailcow-apply-mailbox-defaults-api-remote.sh`, rebuild SOGo через `prod-mailcow-fix-mailbox-attrs-remote.sh`. Веб-почта: **https://mail.avaterra.pro/SOGo/** (не `/SOGo/so/`).
+**Исправление на проде:** `prod-mailcow-sync-quota2-remote.sh`, `prod-mailcow-apply-mailbox-defaults-api-remote.sh`, rebuild SOGo через `prod-mailcow-fix-mailbox-attrs-remote.sh`. Веб-почта: **https://mail.avaterra-school.ru/SOGo/** (не `/SOGo/so/`).
 
 ---
 
@@ -1802,17 +1802,17 @@
 
 **Проблемы:** phase 6 ложно сработала grep на `proxy_cache_bypass` в `location /` — фактически nginx уже без кеша HTML (совпадает с `scripts/nginx-aletheia.conf`); перепроверено после деплоя.
 
-## 2026-04-29 — Let's Encrypt для mail.avaterra.pro и nginx → Mailcow
+## 2026-04-29 — Let's Encrypt для mail.avaterra-school.ru и nginx → Mailcow
 
 **Задача:** выпустить бесплатный LE для поддомена почты и настроить на VPS.
 
-**Сделано:** webroot `/var/www/certbot`, конфиг **`/etc/nginx/sites-available/mail-avaterra.conf`** (HTTP редирект + HTTPS reverse-proxy на **`https://127.0.0.1:8448`**), **`certbot certonly --webroot -d mail.avaterra.pro`** (ECDSA, истечение **2026-07-28**). Проверка: cookie **MCSESSID** через внешний nginx. Скрипт повторного развёртывания: **`scripts/mail-nginx-le-on-vps.sh`**. Email для ACME: **`CERTBOT_EMAIL`** (по умолчанию `admin@avaterra.pro`).
+**Сделано:** webroot `/var/www/certbot`, конфиг **`/etc/nginx/sites-available/mail-avaterra.conf`** (HTTP редирект + HTTPS reverse-proxy на **`https://127.0.0.1:8448`**), **`certbot certonly --webroot -d mail.avaterra-school.ru`** (ECDSA, истечение **2026-07-28**). Проверка: cookie **MCSESSID** через внешний nginx. Скрипт повторного развёртывания: **`scripts/mail-nginx-le-on-vps.sh`**. Email для ACME: **`CERTBOT_EMAIL`** (по умолчанию `admin@avaterra-school.ru`).
 
 ## 2026-04-29 — Деплой 3.5.0 на прод и Mailcow на том же VPS
 
 **Задача:** самостоятельный выкат `npm run deploy:rsync`, установка Mailcow без конфликта с nginx сайта.
 
-**Сделано:** деплой на `/opt/ALETHEIA`, сайт отвечает; установлен пакет `docker-compose-v2`, развёрнут Mailcow с `MAILCOW_HOSTNAME=mail.avaterra.pro`, из‑за занятости `:80`/`:443` nginx UI Mailcow переведён на `127.0.0.1:8088` и `127.0.0.1:8448`, `SKIP_LETS_ENCRYPT=y` до выдачи сертификата/reverse-proxy для `mail.*`. На сервер установлен Docker Compose v2; скрипт `setup-mailcow-docker-vps.sh` дополнен установкой `docker-compose-v2` и предупреждением про порты.
+**Сделано:** деплой на `/opt/ALETHEIA`, сайт отвечает; установлен пакет `docker-compose-v2`, развёрнут Mailcow с `MAILCOW_HOSTNAME=mail.avaterra-school.ru`, из‑за занятости `:80`/`:443` nginx UI Mailcow переведён на `127.0.0.1:8088` и `127.0.0.1:8448`, `SKIP_LETS_ENCRYPT=y` до выдачи сертификата/reverse-proxy для `mail.*`. На сервер установлен Docker Compose v2; скрипт `setup-mailcow-docker-vps.sh` дополнен установкой `docker-compose-v2` и предупреждением про порты.
 
 ## 2026-04-29 — Релиз 3.5.0: версионность, прод и TLS для Mailcow
 
@@ -1822,11 +1822,11 @@
 
 ## 2026-04-29 — Единый UI «Почта» в админке
 
-**Задача:** один понятный вход к доставке (Resend/SMTP), ящикам @avaterra.pro, входящим IMAP, оперативным письмам и рассылкам; переиспользуемый блок доставки вместо дубля только в «Настройках».
+**Задача:** один понятный вход к доставке (Resend/SMTP), ящикам @avaterra-school.ru, входящим IMAP, оперативным письмам и рассылкам; переиспользуемый блок доставки вместо дубля только в «Настройках».
 
 **Сделано:** маршрут `/portal/admin/mail` + `MailCenterClient` (вкладки и обзор с ошибками IMAP и журналами); компонент `OutboundMailSettingsBlock`; сайдбар и палитра ⌘K с главным пунктом «Почта» и быстрыми ссылками `?tab=…`; редиректы с `/portal/admin/domain-mailboxes` и `/portal/admin/inmail`; сбор данных на сервере в `lib/mail-center-server.ts`; правки `docs/Support.md`, `docs/archive/Inbound-Mail-Scope.md`.
 
-## 2026-04-29 — Автономная почта @avaterra.pro
+## 2026-04-29 — Автономная почта @avaterra-school.ru
 
 **Задача:** зафиксировать в коде и документации связку с почтовым стеком Mailcow (отдельно от Next.js): создание ящиков, IMAP-синхронизация, транзакционный SMTP через переменные окружения.
 
@@ -1918,7 +1918,7 @@
 
 ## 2026-04-04 — SEO: публичные страницы, sitemap, JSON-LD, аналитика
 
-**Задача:** план SEO для avaterra.pro — маршруты `/courses`, `/about`, `/faq`, `/contacts`, кастомная 404, метаданные главной, расширение карты сайта, перелинковка блог↔курс (якоря `#module-N`), заголовки HTTP в `next.config.mjs`, события GA4/Метрики (`lib/analytics-events.ts`), eslint `jsx-a11y`.
+**Задача:** план SEO для avaterra-school.ru — маршруты `/courses`, `/about`, `/faq`, `/contacts`, кастомная 404, метаданные главной, расширение карты сайта, перелинковка блог↔курс (якоря `#module-N`), заголовки HTTP в `next.config.mjs`, события GA4/Метрики (`lib/analytics-events.ts`), eslint `jsx-a11y`.
 
 **Сделано:** новые страницы в `app/`, общие тексты о мастере в `lib/content/about-master.ts`, FAQ из `FAQ_JSON_LD_ITEMS`, компоненты `Breadcrumbs`, `BlogArticleCourseLinks`, трекеры `AnalyticsCourseView`, `AnalyticsHomeEngagement`; отзывы вынесены в `lib/content/testimonials.ts` и связаны с JSON-LD на главной.
 
@@ -1926,7 +1926,7 @@
 
 ## 2026-04-01 — Документация прода: VPS, деплой, nginx, сборка
 
-**Задача:** зафиксировать конфигурацию продуктивного сервера (`95.181.224.70`, `/opt/ALETHEIA`, https://avaterra.pro), порядок обновления (Git + `deploy-pull.sh` и альтернатива `npm run deploy:rsync` с WSL), риски `proxy_cache`, systemd vs PM2, исправления вокруг `instrumentation` / `crypto` / портальных layout.
+**Задача:** зафиксировать конфигурацию продуктивного сервера (`95.181.224.70`, `/opt/ALETHEIA`, https://avaterra-school.ru), порядок обновления (Git + `deploy-pull.sh` и альтернатива `npm run deploy:rsync` с WSL), риски `proxy_cache`, systemd vs PM2, исправления вокруг `instrumentation` / `crypto` / портальных layout.
 
 **Сделано:** переработан единый документ [Production-Server.md](Production-Server.md) (идентификация, Node/systemd, nginx, SSL, Prisma, таблица изменений в коде, пошаговые сценарии деплоя, конфликты git, проверки, диагностика, ссылки на скрипты).
 
@@ -2773,7 +2773,7 @@
 
 ### Решения
 - **Метаданные:** у страниц /oferta и /privacy добавлен экспорт `metadata` (title, description, openGraph, robots). В результатах поиска отображаются осмысленные заголовки и описания.
-- **Sitemap:** добавлен `app/sitemap.ts` — возвращает публичные URL (главная, /oferta, /privacy, /login, /register, /reset-password). Базовый URL из NEXT_PUBLIC_URL или https://avaterra.pro. changeFrequency и priority заданы для главной и остальных.
+- **Sitemap:** добавлен `app/sitemap.ts` — возвращает публичные URL (главная, /oferta, /privacy, /login, /register, /reset-password). Базовый URL из NEXT_PUBLIC_URL или https://avaterra-school.ru. changeFrequency и priority заданы для главной и остальных.
 - **Robots:** добавлен `app/robots.ts` — разрешена индексация «/», запрещены /portal/, /api/, /auth/; указана ссылка на sitemap.xml.
 - В Tasktracker в этап 5 (Контент и SEO) добавлена задача «Метаданные и sitemap/robots» со статусом «Завершена».
 

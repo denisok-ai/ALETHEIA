@@ -28,14 +28,14 @@ DOVECOT=$(docker ps --format '{{.Names}}' | awk '/dovecot-mailcow/ {print; exit}
 
 docker exec -i "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" <<'SQL'
 INSERT INTO alias (address, goto, domain, sogo_visible, internal, sender_allowed, active)
-VALUES ('admin@avaterra.pro', 'admin@avaterra.pro', 'avaterra.pro', 1, 0, 1, 1)
-ON DUPLICATE KEY UPDATE goto='admin@avaterra.pro', active=1, sender_allowed=1;
+VALUES ('admin@avaterra-school.ru', 'admin@avaterra-school.ru', 'avaterra-school.ru', 1, 0, 1, 1)
+ON DUPLICATE KEY UPDATE goto='admin@avaterra-school.ru', active=1, sender_allowed=1;
 
 INSERT INTO alias (address, goto, domain, sogo_visible, internal, sender_allowed, active)
-VALUES ('notifications@avaterra.pro', 'admin@avaterra.pro', 'avaterra.pro', 1, 0, 1, 1)
-ON DUPLICATE KEY UPDATE goto='admin@avaterra.pro', active=1, sender_allowed=1;
+VALUES ('notifications@avaterra-school.ru', 'admin@avaterra-school.ru', 'avaterra-school.ru', 1, 0, 1, 1)
+ON DUPLICATE KEY UPDATE goto='admin@avaterra-school.ru', active=1, sender_allowed=1;
 
-SELECT address,goto,active,sender_allowed FROM alias WHERE address IN ('admin@avaterra.pro','notifications@avaterra.pro');
+SELECT address,goto,active,sender_allowed FROM alias WHERE address IN ('admin@avaterra-school.ru','notifications@avaterra-school.ru');
 SQL
 
 docker restart "$POSTFIX" "$DOVECOT" >/dev/null

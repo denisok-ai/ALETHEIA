@@ -16,7 +16,7 @@ echo "1. В x-ui: удалить/пересоздать inbound VLESS Reality (�
 echo "2. Убедиться что старый /usr/local/etc/xray-vless.json отключён:"
 echo "   pgrep -af xray-vless || echo 'OK: no duplicate xray'"
 echo "3. Записать новый publicKey, shortId, uuid из x-ui"
-echo "4. На VPS avaterra.pro (95.181.224.70) обновить /usr/local/etc/xray-avaterra.json"
+echo "4. На VPS avaterra-school.ru (95.181.224.70) обновить /usr/local/etc/xray-avaterra.json"
 echo "5. systemctl restart xray-avaterra"
 echo "6. systemctl restart aletheia-telegram-poll"
 echo "7. Тест (на avaterra VPS):"

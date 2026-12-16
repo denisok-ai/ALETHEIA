@@ -9,7 +9,7 @@
 | Параметр | Значение |
 |----------|-----------|
 | **IP** | `95.181.224.70` |
-| **Домен** | https://avaterra.pro |
+| **Домен** | https://avaterra-school.ru |
 | **ОС** | Ubuntu |
 | **Каталог приложения** | `/opt/ALETHEIA` |
 | **Репозиторий GitHub** | `https://github.com/denisok-ai/ALETHEIA` (ветка `main`) |
@@ -33,7 +33,7 @@
 - **SQLite на этом VPS:** в `.env` задать `DATABASE_URL="file:/opt/ALETHEIA/prisma/dev.db"` (см. §5).
 - **Опционально:** `npm install sharp` в каталоге приложения — ускорение оптимизации изображений Next.js.
 
-**PM2:** на проде avaterra.pro — **только systemd** (`aletheia.service`). PM2 `aletheia`/`avaterra` не должен слушать порт 3000 (конфликт EADDRINUSE и «старый» build). Скрипт `deploy-rsync-from-local.sh` при деплое выполняет `pm2 delete aletheia` и не поднимает PM2 как fallback. Отдельный unit **`aletheia-telegram-poll.service`** — long-polling worker бота (не Next.js, порт 3000 не занимает).
+**PM2:** на проде avaterra-school.ru — **только systemd** (`aletheia.service`). PM2 `aletheia`/`avaterra` не должен слушать порт 3000 (конфликт EADDRINUSE и «старый» build). Скрипт `deploy-rsync-from-local.sh` при деплое выполняет `pm2 delete aletheia` и не поднимает PM2 как fallback. Отдельный unit **`aletheia-telegram-poll.service`** — long-polling worker бота (не Next.js, порт 3000 не занимает).
 
 ---
 
@@ -43,7 +43,7 @@
 - **Схема:** HTTPS (443) и/или HTTP → `proxy_pass http://127.0.0.1:3000` (или другой порт из `.env`).
 - **Кеш `proxy_cache`:** если для `location /` включены `proxy_cache` и длинный `proxy_cache_valid 200`, nginx может отдавать **устаревший HTML/RSC** после деплоя. Рекомендация: для динамики не кешировать ответы приложения (`proxy_no_cache` / отдельный `location` только для `/_next/static/`). Пример без кеша HTML — [`scripts/nginx-aletheia.conf`](../scripts/nginx-aletheia.conf).
 - **Заголовки безопасности:** в приложении заданы `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, **Content-Security-Policy** и `Permissions-Policy` ([`next.config.mjs`](../next.config.mjs) → `headers`). CSP: `default-src 'self'`, `object-src 'none'`, `frame-src 'self'`. При дублировании тех же имён в nginx убедитесь, что значения совпадают; **HSTS** и принудительный **HTTPS** обычно задаются в nginx/certbot, не в Next.js.
-- **SCORM static (`/uploads/scorm/`):** на проде — nginx **`auth_request`** → внутренний `location = /internal/scorm-auth-check` → `GET /api/portal/scorm/access-check` (с cookie сессии). Без авторизации — **401/403**. Установка/патч: [`scripts/apply-nginx-scorm-auth-prod.sh`](../scripts/apply-nginx-scorm-auth-prod.sh). Проверка: `curl -s -o /dev/null -w '%{http_code}' https://avaterra.pro/uploads/scorm/` без cookie → не 200.
+- **SCORM static (`/uploads/scorm/`):** на проде — nginx **`auth_request`** → внутренний `location = /internal/scorm-auth-check` → `GET /api/portal/scorm/access-check` (с cookie сессии). Без авторизации — **401/403**. Установка/патч: [`scripts/apply-nginx-scorm-auth-prod.sh`](../scripts/apply-nginx-scorm-auth-prod.sh). Проверка: `curl -s -o /dev/null -w '%{http_code}' https://avaterra-school.ru/uploads/scorm/` без cookie → не 200.
 - **Приватная статика (`/uploads/media/`, `/uploads/verifications/`):** аналогично SCORM — nginx **`auth_request`** → `location = /internal/uploads-auth-check` → `GET /api/portal/uploads/access-check` (нужна сессия). Установка/патч (после деплоя приложения с этим маршрутом): [`scripts/apply-nginx-uploads-auth-prod.sh`](../scripts/apply-nginx-uploads-auth-prod.sh). В приложении та же отсечка продублирована в [`middleware.ts`](../middleware.ts) (dev и деплой без nginx-патча). Обложки товаров `/uploads/services/` остаются публичными.
 - **После правок:** `sudo nginx -t && sudo systemctl reload nginx`.
 - **`sites-enabled/aletheia` — симлинк на `sites-available/aletheia`** (исправлено 2026-07-16: был обычным файлом, из-за чего патчи в `sites-available` не действовали и SCORM-auth не работал). Править только `sites-available`.
@@ -63,9 +63,9 @@
 ## 4. SSL и доверие к CA
 
 - **Let's Encrypt** (certbot + nginx):
-  - **`avaterra.pro`** и **`www.avaterra.pro`** — прод-сайт; после продления **2026-06-15** действует до **13 сентября 2026**.
-  - **`mail.avaterra.pro`** — отдельный сертификат для веб-почты/Mailcow; после продления **2026-06-15** действует до **13 сентября 2026**.
-- Проверка: `sudo certbot certificates` или `curl -sS https://avaterra.pro/api/health` (ожидается **200**).
+  - **`avaterra-school.ru`** и **`www.avaterra-school.ru`** — прод-сайт; после продления **2026-06-15** действует до **13 сентября 2026**.
+  - **`mail.avaterra-school.ru`** — отдельный сертификат для веб-почты/Mailcow; после продления **2026-06-15** действует до **13 сентября 2026**.
+- Проверка: `sudo certbot certificates` или `curl -sS https://avaterra-school.ru/api/health` (ожидается **200**).
 - После продления: `sudo nginx -t && sudo systemctl reload nginx`.
 - Дополнительно на сервер установлен корневой сертификат **GlobalSign** (системное хранилище `ca-certificates`), чтобы исходящие HTTPS-запросы Node/утилит доверяли нужным цепочкам.
 
@@ -78,7 +78,7 @@
 | Режим | Когда используется |
 |--------|-------------------|
 | **SQLite (локально)** | `DATABASE_URL="file:./dev.db"` — файл **`prisma/dev.db`** относительно каталога со `schema.prisma` (см. документацию Prisma). |
-| **SQLite (VPS avaterra.pro)** | **Рекомендуется абсолютный URL:** `DATABASE_URL="file:/opt/ALETHEIA/prisma/dev.db"` в **`/opt/ALETHEIA/.env`**. Так Prisma, `sqlite3` и скрипты (`npx tsx scripts/import-services-replace.ts`) однозначно попадают в один файл; после инцидента 2026-04 исключены расхождения «в БД 3 строки `Service`, а API отдаёт старые slug» при относительном `file:./dev.db`. |
+| **SQLite (VPS avaterra-school.ru)** | **Рекомендуется абсолютный URL:** `DATABASE_URL="file:/opt/ALETHEIA/prisma/dev.db"` в **`/opt/ALETHEIA/.env`**. Так Prisma, `sqlite3` и скрипты (`npx tsx scripts/import-services-replace.ts`) однозначно попадают в один файл; после инцидента 2026-04 исключены расхождения «в БД 3 строки `Service`, а API отдаёт старые slug» при относительном `file:./dev.db`. |
 | **PostgreSQL** | Явный URL `postgresql://…` — целевой вариант для масштабирования и нескольких воркеров; настройка — [Deploy.md — БД для продакшена](Deploy.md). |
 
 **Риск «две базы»:** скрипты и `sqlite3` правят тот `dev.db`, который соответствует **загруженному** `.env`. Если unit systemd указывает **другой** `WorkingDirectory` или в оболочке задали `DATABASE_URL` без записи в `.env`, сайт может читать не тот файл. Полный снимок: [`scripts/prod-diagnostics.sh`](../scripts/prod-diagnostics.sh).
@@ -194,7 +194,7 @@ curl -sS -o /dev/null -w "localhost: %{http_code}\n" http://127.0.0.1:3000/api/h
 sudo systemctl status aletheia.service --no-pager -l
 
 # С любой машины
-curl -sS https://avaterra.pro/api/health
+curl -sS https://avaterra-school.ru/api/health
 ```
 
 В ответе `/api/health` — `version` и **`commit`** (короткий SHA **текущей production-сборки**, задаётся при `next build` через `NEXT_PUBLIC_BUILD_COMMIT` в [`next.config.mjs`](../next.config.mjs)). Сверка: `cd /opt/ALETHEIA && git rev-parse --short HEAD` — после свежего деплоя должен совпадать с `commit` в JSON (если нет — не выполняли `next build` после `git pull`). Заголовки `X-App-Version` / `X-Build-Commit` при наличии.
@@ -227,7 +227,7 @@ bash scripts/prod-diagnostics.sh | tee ~/prod-audit-$(date +%F-%H%M).txt
 
 Делать **после** анализа отчёта диагностики. Не удалять каталоги и `.db`, пока не ясно, какой процесс слушает порт из `proxy_pass` и какой `WorkingDirectory` у unit.
 
-1. Оставить **один** корень деплоя для avaterra.pro — **`/opt/ALETHEIA`** (или задокументировать иной, но единственный).
+1. Оставить **один** корень деплоя для avaterra-school.ru — **`/opt/ALETHEIA`** (или задокументировать иной, но единственный).
 2. Остановить дубликаты: второй **PM2**-процесс на том же порту, старый клон с ручным `npm start`, лишний unit.
 3. В **`/etc/systemd/system/aletheia.service`**: `WorkingDirectory` = этот корень; **`EnvironmentFile=-/opt/ALETHEIA/.env`** (как в [`scripts/systemd/aletheia.service.example`](../scripts/systemd/aletheia.service.example)), чтобы те же `DATABASE_URL` использовали и приложение, и ручные `npx tsx scripts/…`.
 4. Бэкап канонической БД: `cp prisma/dev.db "prisma/dev.db.bak-$(date +%Y%m%d%H%M)"` в корне деплоя. Файлы `prisma/dev.db.bak*` **не коммитить** в Git (в `.gitignore`); при необходимости хранить копии вне репозитория (`~/backups/`).
@@ -261,7 +261,7 @@ bash scripts/prod-diagnostics.sh | tee ~/prod-audit-$(date +%F-%H%M).txt
 |------|-------------------------------------|
 | Дата аудита ИБ | **2026-07-10** (код + VPS hardening, см. [Diary.md](Diary.md)) |
 | Версия приложения | **3.7.0** (`/api/health` → `version`) |
-| SSL Let's Encrypt | `avaterra.pro` + `www`, `mail.avaterra.pro` — продлены **2026-06-15**, истекают **2026-09-13** |
+| SSL Let's Encrypt | `avaterra-school.ru` + `www`, `mail.avaterra-school.ru` — продлены **2026-06-15**, истекают **2026-09-13** |
 | Хост VPS | p941004.kvmvps, Ubuntu 24.04 LTS, IP 95.181.224.70 |
 | Активный корень приложения | /opt/ALETHEIA |
 | Unit systemd | aletheia.service: `EnvironmentFile=-/opt/ALETHEIA/.env`, `DATABASE_URL=file:/opt/ALETHEIA/prisma/dev.db`, `WorkingDirectory=/opt/ALETHEIA` |
@@ -316,7 +316,7 @@ bash scripts/prod-diagnostics.sh | tee ~/prod-audit-$(date +%F-%H%M).txt
 
 ```
 Пользователь
-  → https://avaterra.pro:443 (nginx + TLS, LE до 2026-09-13)
+  → https://avaterra-school.ru:443 (nginx + TLS, LE до 2026-09-13)
   → http://127.0.0.1:3000 (Next.js, systemd aletheia.service)
 
 Telegram Bot API (исходящий getUpdates + sendMessage)

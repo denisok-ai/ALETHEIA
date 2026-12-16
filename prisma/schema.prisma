@@ -556,12 +556,12 @@ model InboundMailbox {
   domainMailbox DomainMailbox?
 }
 
-/// Ящик на домене @avaterra.pro (Mailcow и связь с InboundMailbox для IMAP).
+/// Ящик на домене @avaterra-school.ru (Mailcow и связь с InboundMailbox для IMAP).
 model DomainMailbox {
   id               String          @id @default(cuid())
   email            String          @unique
   localPart        String
-  domain           String          @default("avaterra.pro")
+  domain           String          @default("avaterra-school.ru")
   label            String
   status           String          @default("active") // active | suspended
   passwordEnc      String

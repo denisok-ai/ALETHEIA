@@ -242,7 +242,7 @@ export async function logLeadDialog(chatId: number, role: 'client' | 'bot', text
         `${lead.name} (покупатель) написал(а) боту:`,
         text.slice(0, 800),
         '',
-        `CRM: https://avaterra.pro/portal/admin/crm/leads/${lead.id}`,
+        `CRM: https://avaterra-school.ru/portal/admin/crm/leads/${lead.id}`,
       ]);
     }
   } catch (e) {

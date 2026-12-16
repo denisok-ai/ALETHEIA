@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Уведомление в Telegram о НОВЫХ входящих письмах в ящиках avaterra.pro,
+Уведомление в Telegram о НОВЫХ входящих письмах в ящиках avaterra-school.ru,
 КРОМЕ служебных (DMARC-отчёты, mailer-daemon, postmaster, no-reply и наши
-собственные адреса @avaterra.pro).
+собственные адреса @avaterra-school.ru).
 
-Зачем: письма клиентов падают в admin@avaterra.pro (туда же алиас
+Зачем: письма клиентов падают в admin@avaterra-school.ru (туда же алиас
 notifications@), но ящик никто не проверяет — письмо студентки Е. (жалоба на
 демо-курс) висело непрочитанным. Этот сторож сообщает о живой почте сразу.
 
@@ -30,15 +30,15 @@ STATE_DIR = "/var/lib/aletheia-mail-notify"
 STATE_FILE = os.path.join(STATE_DIR, "state.json")
 DOVECOT = "mailcowdockerized-dovecot-mailcow-1"
 MAILBOXES = [
-    "admin@avaterra.pro",
-    "info@avaterra.pro",
-    "support@avaterra.pro",
-    "tatyana@avaterra.pro",
-    "yarik@avaterra.pro",
+    "admin@avaterra-school.ru",
+    "info@avaterra-school.ru",
+    "support@avaterra-school.ru",
+    "tatyana@avaterra-school.ru",
+    "yarik@avaterra-school.ru",
 ]
 # Служебные отправители — не тревожим.
 SERVICE_RE = re.compile(
-    r"(dmarc|mailer-daemon|postmaster|no-?reply|@avaterra\.pro)", re.IGNORECASE
+    r"(dmarc|mailer-daemon|postmaster|no-?reply|@avaterra(?:-school\.ru|\.pro))", re.IGNORECASE
 )
 
 

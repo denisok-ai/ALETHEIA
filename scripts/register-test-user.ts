@@ -28,7 +28,10 @@ function generatePassword(): string {
   const all = letters + digits;
   let p = letters[randomBytes(1)[0] % letters.length] + digits[randomBytes(1)[0] % digits.length];
   for (let i = 0; i < 10; i++) p += all[randomBytes(1)[0] % all.length];
-  return p.split('').sort(() => (randomBytes(1)[0] & 1 ? 1 : -1)).join('');
+  return p
+    .split('')
+    .sort(() => (randomBytes(1)[0] & 1 ? 1 : -1))
+    .join('');
 }
 
 async function main() {
@@ -50,9 +53,9 @@ async function main() {
   }
 
   const settings = await getSystemSettings();
-  const siteUrl = (settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const siteUrl = (settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const portalTitle = settings.portal_title || 'АВАТЕРРА';
-  const supportEmail = settings.resend_notify_email?.trim() || 'info@avaterra.pro';
+  const supportEmail = settings.resend_notify_email?.trim() || 'info@avaterra-school.ru';
   const loginUrl = `${siteUrl}/login`;
   const coursesUrl = `${siteUrl}/portal/student/courses`;
 
@@ -81,14 +84,30 @@ async function main() {
       });
     } else {
       await prisma.profile.create({
-        data: { id: `p-${userId}`, userId, role: 'user', status: 'active', email, displayName, emailVerifiedAt: new Date() },
+        data: {
+          id: `p-${userId}`,
+          userId,
+          role: 'user',
+          status: 'active',
+          email,
+          displayName,
+          emailVerifiedAt: new Date(),
+        },
       });
     }
   } else {
     const user = await prisma.user.create({ data: { email, passwordHash, displayName } });
     userId = user.id;
     await prisma.profile.create({
-      data: { id: `p-${userId}`, userId, role: 'user', status: 'active', email, displayName, emailVerifiedAt: new Date() },
+      data: {
+        id: `p-${userId}`,
+        userId,
+        role: 'user',
+        status: 'active',
+        email,
+        displayName,
+        emailVerifiedAt: new Date(),
+      },
     });
   }
 
@@ -98,7 +117,9 @@ async function main() {
     create: { userId, courseId: course.id, accessClosed: false },
     update: { accessClosed: false },
   });
-  await triggerNotification({ eventType: 'enrollment', userId, metadata: { objectname: course.title } }).catch(() => undefined);
+  await triggerNotification({ eventType: 'enrollment', userId, metadata: { objectname: course.title } }).catch(
+    () => undefined
+  );
 
   const subject = `${portalTitle}: доступ к курсу «${course.title}» открыт — инструкция`;
   const body = `<p>Здравствуйте, ${displayName}!</p>
@@ -148,19 +169,25 @@ async function main() {
     context: { module: 'crm', userId, critical: true },
   });
 
-  console.log(JSON.stringify({
-    userId,
-    userCreated: !existing,
-    email,
-    displayName,
-    courseId: course.id,
-    courseTitle: course.title,
-    enrollmentId: enrollment.id,
-    accessClosed: enrollment.accessClosed,
-    password,
-    emailSent: mail.ok,
-    emailError: mail.ok ? null : mail.error,
-  }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        userId,
+        userCreated: !existing,
+        email,
+        displayName,
+        courseId: course.id,
+        courseTitle: course.title,
+        enrollmentId: enrollment.id,
+        accessClosed: enrollment.accessClosed,
+        password,
+        emailSent: mail.ok,
+        emailError: mail.ok ? null : mail.error,
+      },
+      null,
+      2
+    )
+  );
 
   await prisma.$disconnect();
 }

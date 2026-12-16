@@ -9,7 +9,7 @@ const { findMany } = vi.hoisted(() => ({ findMany: vi.fn() }));
 
 vi.mock('@/lib/db', () => ({ prisma: { publication: { findMany } } }));
 vi.mock('@/lib/settings', () => ({
-  getSystemSettings: async () => ({ site_url: 'https://avaterra.pro' }),
+  getSystemSettings: async () => ({ site_url: 'https://avaterra-school.ru' }),
 }));
 
 import { generateMetadata } from '@/app/news/page';
@@ -23,16 +23,18 @@ describe('/news: индексация', () => {
     findMany.mockResolvedValue([]);
     const meta = await generateMetadata();
     expect(meta.robots).toEqual({ index: false, follow: true });
-    expect(meta.alternates?.canonical).toBe('https://avaterra.pro/news');
-    expect(meta.openGraph?.url).toBe('https://avaterra.pro/news');
+    expect(meta.alternates?.canonical).toBe('https://avaterra-school.ru/news');
+    expect(meta.openGraph?.url).toBe('https://avaterra-school.ru/news');
     expect(meta.openGraph?.images).toBeDefined();
   });
 
   it('есть хотя бы одна публикация — индексируется', async () => {
-    findMany.mockResolvedValue([{ id: 'p1', title: 'Анонс', teaser: null, type: 'announcement', publishAt: new Date() }]);
+    findMany.mockResolvedValue([
+      { id: 'p1', title: 'Анонс', teaser: null, type: 'announcement', publishAt: new Date() },
+    ]);
     const meta = await generateMetadata();
     expect(meta.robots).toEqual({ index: true, follow: true });
-    expect(meta.alternates?.canonical).toBe('https://avaterra.pro/news');
+    expect(meta.alternates?.canonical).toBe('https://avaterra-school.ru/news');
   });
 
   it('выбирает только активные публикации', async () => {

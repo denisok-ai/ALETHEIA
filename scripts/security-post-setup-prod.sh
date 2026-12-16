@@ -69,7 +69,7 @@ fi
 echo "=== Final checks ==="
 curl -sf --max-time 15 http://127.0.0.1:3000/api/health | head -c 200
 echo
-curl -sf --max-time 15 https://avaterra.pro/api/health | head -c 200
+curl -sf --max-time 15 https://avaterra-school.ru/api/health | head -c 200
 echo
 systemctl is-active aletheia aletheia-telegram-poll aletheia-jobs
 ls -la /etc/cron.d/aletheia-http-cron 2>/dev/null || true

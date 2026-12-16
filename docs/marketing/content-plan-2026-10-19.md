@@ -60,11 +60,11 @@
 
 Попробуйте сегодня один раз остановиться на минуту. Просто заметьте, где в теле есть напряжение, и назовите его одним словом. Этого достаточно, чтобы вернуть контакт с собой.
 
-Подробнее о понятии «автопилот» — в словарной статье школы: https://avaterra.pro/glossary/avtopilot?ref=tg-09
+Подробнее о понятии «автопилот» — в словарной статье школы: https://avaterra-school.ru/glossary/avtopilot?ref=tg-09
 
 Вопрос на сегодня: в каком месте дня вы чаще всего замечаете, что живёте по инерции?
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-09]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-09]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -99,7 +99,7 @@
 
 Если хотите познакомиться с работой школы глубже, начните с программы практикума: ссылка ниже. Там описано, из каких модулей состоит обучение и в каком темпе оно проходит.
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-10]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-10]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -143,7 +143,7 @@
 
 Если формат подходит, программа и условия — по ссылке ниже. Если сомневаетесь, сначала познакомьтесь с бесплатным вводным курсом «Первый тест».
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-11]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-11]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -183,7 +183,7 @@
 
 Какой вопрос вы бы добавили в этот список?
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-12]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-12]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -219,13 +219,13 @@
 — назвать эмоцию точнее: не «плохо», а «обида» или «страх»;
 — дать телу пару минут спокойного дыхания и посмотреть, что меняется.
 
-Школа Аватэрра работает с этим через телесный отклик и наблюдение, а не через разговоры о прошлом. Подробнее о понятии «телесная память» — в словарной статье: https://avaterra.pro/glossary/telesnaya-pamyat?ref=tg-13
+Школа Аватэрра работает с этим через телесный отклик и наблюдение, а не через разговоры о прошлом. Подробнее о понятии «телесная память» — в словарной статье: https://avaterra-school.ru/glossary/telesnaya-pamyat?ref=tg-13
 
 Это не медицинская рекомендация и не замена врачу или психотерапевту. При острой боли, травме, высокой температуре, сильной тревоге, панических состояниях или других острых симптомах обратитесь к специалисту.
 
 Что из вашего опыта до сих пор возвращается в теле?
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-13]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-13]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -264,7 +264,7 @@
 
 Напишите в комментариях, какое место в теле отзывается у вас первым.
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-14]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-14]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -298,7 +298,7 @@
 — самотест легко подыграть тому ответу, который хочется получить;
 — честность к себе важнее скорости.
 
-Подробно о принципах самотестирования и о том, почему подход стоит проверять на себе, а не принимать на веру, — в статье школы: https://avaterra.pro/blog/myshechnoe-testirovanie-na-sebe?ref=tg-15
+Подробно о принципах самотестирования и о том, почему подход стоит проверять на себе, а не принимать на веру, — в статье школы: https://avaterra-school.ru/blog/myshechnoe-testirovanie-na-sebe?ref=tg-15
 
 Точная последовательность шагов и отработка техник входят в практикум и в открытом канале не публикуются.
 
@@ -306,7 +306,7 @@
 
 Что вас останавливает: сомнение в подходе или желание проверить самому?
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-15]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-15]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -344,7 +344,7 @@
 
 Что вы заметили за эту неделю?
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=tg-16]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=tg-16]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -383,7 +383,7 @@
 
 Вопрос на сегодня: в какой ситуации ваше тело уже давно говорит вам правду?
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=mx-01]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=mx-01]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -420,7 +420,7 @@
 
 Ответы на частые вопросы о программах собраны в разделе «Описание» на сайте школы.
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=mx-02]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=mx-02]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -462,7 +462,7 @@
 
 Вопрос на неделю: какое решение вы откладываете, хотя внутри уже знаете ответ?
 
-[ссылка: https://avaterra.pro/course/navyki-myshechnogo-testirovaniya?ref=mx-03]
+[ссылка: https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya?ref=mx-03]
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -493,7 +493,7 @@
 
 Подробнее — в статье школы о том, что такое мышечное тестирование.
 
-https://avaterra.pro/blog/chto-takoe-myshechnoe-testirovanie?ref=vk-01
+https://avaterra-school.ru/blog/chto-takoe-myshechnoe-testirovanie?ref=vk-01
 #мышечноетестирование #кинезиология #аватэрра
 ```
 
@@ -524,7 +524,7 @@ https://avaterra.pro/blog/chto-takoe-myshechnoe-testirovanie?ref=vk-01
 
 Это не медицинская рекомендация. При острой боли или ухудшении самочувствия обратитесь к специалисту.
 
-https://avaterra.pro/glossary/telesnaya-pamyat?ref=vk-02
+https://avaterra-school.ru/glossary/telesnaya-pamyat?ref=vk-02
 #стресс #кинезиология #аватэрра
 ```
 
@@ -561,7 +561,7 @@ https://avaterra.pro/glossary/telesnaya-pamyat?ref=vk-02
 
 Подход школы Аватэрра строится на наблюдении и проверке, а не на вере. Если хотите разобраться глубже, начните со статьи о понятии и принципах по ссылке ниже.
 
-https://avaterra.pro/blog/sverka-balansa-pered-testom?ref=dz-01
+https://avaterra-school.ru/blog/sverka-balansa-pered-testom?ref=dz-01
 ```
 
 Проверка: Дзен: без хештегов; ссылка канонического блога с ?ref=dz-01 собирает buildPlainCaption.
@@ -597,7 +597,7 @@ https://avaterra.pro/blog/sverka-balansa-pered-testom?ref=dz-01
 
 Ответы на частые вопросы о программах собраны в разделе «Описание» на сайте.
 
-https://avaterra.pro/faq?ref=dz-02
+https://avaterra-school.ru/faq?ref=dz-02
 ```
 
 Проверка: Цена 5 000 ₽ только за практикум (pricing_policy). Цену «Пробуждения» не называем.

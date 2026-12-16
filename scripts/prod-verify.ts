@@ -2,14 +2,14 @@
  * Сводная проверка прода одной командой: доступность, SEO-разметка, защиты,
  * платежи, мониторинг. Заменяет ручной обход после деплоя.
  *
- * Запуск: npx tsx scripts/prod-verify.ts [https://avaterra.pro]
+ * Запуск: npx tsx scripts/prod-verify.ts [https://avaterra-school.ru]
  * Код возврата 1 — есть провалы (годится для cron/CI).
  */
 import { extractSitemapLocs, fetchSitemapText } from '../lib/seo/sitemap-read';
 
 export {}; // модуль, а не глобальный скрипт: иначе BASE/main конфликтуют между файлами
 
-const BASE = (process.argv[2] || 'https://avaterra.pro').replace(/\/$/, '');
+const BASE = (process.argv[2] || 'https://avaterra-school.ru').replace(/\/$/, '');
 
 /** ok=false — провал; warn=true — предупреждение (не красит итог, но видно в выводе). */
 type Check = { name: string; ok: boolean; warn?: boolean; detail: string };
@@ -56,7 +56,12 @@ async function main() {
   add('публичные страницы', bad.length === 0, bad.length ? bad.join(', ') : `${pages.length} страниц по 200`);
 
   // 3. SEO-инфраструктура
-  for (const [name, path] of [['sitemap', '/sitemap.xml'], ['robots', '/robots.txt'], ['llms.txt', '/llms.txt'], ['RSS', '/feed.xml']] as const) {
+  for (const [name, path] of [
+    ['sitemap', '/sitemap.xml'],
+    ['robots', '/robots.txt'],
+    ['llms.txt', '/llms.txt'],
+    ['RSS', '/feed.xml'],
+  ] as const) {
     add(`SEO: ${name}`, (await head(path)) === 200);
   }
 
@@ -132,7 +137,8 @@ async function main() {
     }
     const name = 'несуществующие страницы закрыты от индексации';
     if (indexable.length) add(name, false, indexable.join('; '));
-    else if (soft.length) warn(name, `мягкий 404 (200 + noindex) на ${soft.join(', ')} — настоящий 404 появится после деплоя фикса`);
+    else if (soft.length)
+      warn(name, `мягкий 404 (200 + noindex) на ${soft.join(', ')} — настоящий 404 появится после деплоя фикса`);
     else add(name, true, '404 или noindex');
   } catch (e) {
     add('несуществующие страницы закрыты от индексации', false, String(e));
@@ -143,7 +149,11 @@ async function main() {
     const html = await fetch(`${BASE}/`).then((r) => r.text());
     const need = ['hasOfferCatalog', 'hasCourseInstance', 'sameAs', 'application/ld+json'];
     const miss = need.filter((n) => !html.includes(n));
-    add('SEO: разметка главной', miss.length === 0, miss.length ? `нет: ${miss.join(', ')}` : 'Organization+Course+Offer');
+    add(
+      'SEO: разметка главной',
+      miss.length === 0,
+      miss.length ? `нет: ${miss.join(', ')}` : 'Organization+Course+Offer'
+    );
   } catch {
     add('SEO: разметка главной', false, 'страница не загрузилась');
   }
@@ -173,7 +183,10 @@ async function main() {
         headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': `10.88.${i}.${i}` },
         body: JSON.stringify({ message: '' }),
       });
-      if (r.status === 429) { blocked = true; break; }
+      if (r.status === 429) {
+        blocked = true;
+        break;
+      }
     }
     add('rate limit не обходится подделкой IP', blocked, blocked ? '429 после лимита' : 'ЛИМИТ ОБХОДИТСЯ');
   } catch {

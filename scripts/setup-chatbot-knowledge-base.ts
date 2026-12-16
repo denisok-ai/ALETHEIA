@@ -28,16 +28,16 @@ const KNOWLEDGE_BASE = `# База знаний AI-консультанта шк
 - Обещание школы: учитесь присматриваться к телесному и эмоциональному напряжению через обратную связь мышц. Не обещай лечения и гарантированного результата. Формула школы: «мы не лечим, мы работаем со стрессом, эмоциональными причинами и телесным откликом».
 - Можно делиться общими идеями подхода. Подробные протоколы и пошаговые скрипты — только внутри практикума: направляй на страницу практикума.
 - Не ставь медицинские диагнозы и не отменяй рекомендаций врачей. Это не медицинская рекомендация и не замена врачу или психотерапевту. При острых симптомах, сильной тревоге, паническом состоянии или травме — к врачу или психотерапевту; отклик мышечного теста не повод менять лечение. При мыслях навредить себе — звонить 112.
-- Если в базе нет нужного факта — не выдумывай. Предложи уточнить у поддержки: \`support@avaterra.pro\`.
+- Если в базе нет нужного факта — не выдумывай. Предложи уточнить у поддержки: \`support@avaterra-school.ru\`.
 - Снятые с продажи курсы — см. раздел «Снятые с продажи курсы» ниже: их не предлагать, цены и ссылки на них не давать.
 - Ссылки давай явные, только на эти страницы:
-  - Бесплатный вводный курс «Первый тест»: \`https://avaterra.pro/services/kod-tela-start\`
-  - практикум «Тело знает всё» — программа и курс: \`https://avaterra.pro/course/navyki-myshechnogo-testirovaniya\`
-  - практикум «Тело знает всё» — оплата и условия доступа: \`https://avaterra.pro/services/telo-znaet-vse\`
-  - Вопросы и ответы: \`https://avaterra.pro/faq\`
-  - Глоссарий: \`https://avaterra.pro/glossary\`
-  - Статьи блога: \`https://avaterra.pro/blog/chto-takoe-myshechnoe-testirovanie\`, \`https://avaterra.pro/blog/myshechnoe-testirovanie-na-sebe\`
-  - Поддержка: \`support@avaterra.pro\`
+  - Бесплатный вводный курс «Первый тест»: \`https://avaterra-school.ru/services/kod-tela-start\`
+  - практикум «Тело знает всё» — программа и курс: \`https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya\`
+  - практикум «Тело знает всё» — оплата и условия доступа: \`https://avaterra-school.ru/services/telo-znaet-vse\`
+  - Вопросы и ответы: \`https://avaterra-school.ru/faq\`
+  - Глоссарий: \`https://avaterra-school.ru/glossary\`
+  - Статьи блога: \`https://avaterra-school.ru/blog/chto-takoe-myshechnoe-testirovanie\`, \`https://avaterra-school.ru/blog/myshechnoe-testirovanie-na-sebe\`
+  - Поддержка: \`support@avaterra-school.ru\`
 
 ---
 
@@ -109,7 +109,7 @@ ${KB_FAQ_PROB_PRACTICE}
 ---
 
 ## Контакты для эскалации
-- Поддержка: \`support@avaterra.pro\`
+- Поддержка: \`support@avaterra-school.ru\`
 - Telegram-канал школы: \`https://t.me/+ZTTHAJZfS281OGZi\`
 `;
 

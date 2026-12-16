@@ -7,7 +7,7 @@
 # Аудит безопасности — 31.08.2026
 
 Независимая проверка всех модулей: статический разбор кода и живой прод
-(95.181.224.70 / avaterra.pro), изнутри (SSH) и снаружи (внешние пробы).
+(95.181.224.70 / avaterra-school.ru), изнутри (SSH) и снаружи (внешние пробы).
 
 ## Исправлено и выкачено на прод (commit `ba1a11b`)
 
@@ -37,13 +37,13 @@
 - **Оставлены открытыми:** 25 (приём почты), 587 (submission — приложение шлёт
   письма), 465 (SMTPS), 993 (IMAPS — синхронизация ящиков).
 
-**Проверка:** внешне 25 отдаёт баннер `220 mail.avaterra.pro`, 587/465/993
+**Проверка:** внешне 25 отдаёт баннер `220 mail.avaterra-school.ru`, 587/465/993
 проходят TLS-хендшейк; 143/110/995/4190 не отвечают, счётчики DROP растут
 (143: 18 пакетов, 4190: 11 и т.д.).
 
 **Связка почта ↔ админка проверена — НЕ пострадала.** Все 5 ящиков
 (`InboundMailbox`: admin/support/info/yarik/tatyana) настроены на IMAP
-`mail.avaterra.pro:993` (TLS) и SMTP `:587`; провижининг ящиков — mailcow API по
+`mail.avaterra-school.ru:993` (TLS) и SMTP `:587`; провижининг ящиков — mailcow API по
 HTTPS/443. Ни одного использования 143/110/995/4190. Живой прогон
 `inmail-sync` ПОСЛЕ фикса: `processed:5, failed:0, HTTP 200`. POP3 в коде не
 используется вовсе (синхронизация только через `ImapFlow`).
@@ -54,13 +54,13 @@ HTTPS/443. Ни одного использования 143/110/995/4190. Жив
 а приложение обходило проверку `MAIL_IMAP_TLS_REJECT_UNAUTHORIZED=false`.
 
 Причина: mailcow стоит за хостовым nginx (`SKIP_LETS_ENCRYPT=y`, HTTP/HTTPS на 127.0.0.1:8088/8448).
-На хосте уже был валидный Let's Encrypt для `mail.avaterra.pro` (certbot, авто-обновление),
+На хосте уже был валидный Let's Encrypt для `mail.avaterra-school.ru` (certbot, авто-обновление),
 но в SSL-ассеты mailcow он не копировался — почтовые протоколы (993/587/25) терминируют TLS
 внутри mailcow, а там лежал snakeoil.
 
 Сделано (бэкапы в `/root/backups/`):
 - Deploy-hook `/etc/letsencrypt/renewal-hooks/deploy/mailcow-cert.sh`: копирует LE-сертификат
-  `mail.avaterra.pro` в `mailcow/data/assets/ssl/{cert,key}.pem` и перезапускает dovecot/postfix.
+  `mail.avaterra-school.ru` в `mailcow/data/assets/ssl/{cert,key}.pem` и перезапускает dovecot/postfix.
   Реагирует только на свою линию (`RENEWED_LINEAGE`) — на будущих обновлениях сертификат
   сам доедет до почты. Прогнан вручную для первичной установки.
 - Приложение переведено на строгую проверку: `MAIL_IMAP_TLS_REJECT_UNAUTHORIZED=true` (IMAP+SMTP),

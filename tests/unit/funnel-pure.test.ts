@@ -62,7 +62,7 @@ describe('offer-link: подпись HMAC', () => {
   });
 
   it('трекинговая ссылка содержит lead, slug и подпись', () => {
-    const url = buildTrackedOfferUrl('https://avaterra.pro', 5, 'praktik');
+    const url = buildTrackedOfferUrl('https://avaterra-school.ru', 5, 'praktik');
     expect(url).toContain('/api/r/offer?');
     expect(url).toContain('l=5');
     expect(url).toContain('s=praktik');

@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const products = await getPublicProducts();
 
   const productLines = products.map((p) => {

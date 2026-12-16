@@ -64,7 +64,7 @@ const FAQ: { q: string; a: string }[] = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   return {
     ...buildPublicPageMetadata({
       // Бренд добавит шаблон layout — иначе двойной суффикс
@@ -81,7 +81,7 @@ const linkClass = 'font-medium text-plum underline-offset-2 hover:underline';
 export default async function OnlineKinesiologyPage() {
   const settings = await getSystemSettings();
   const acqRef = await currentAcqRef();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}${PATH}`;
 
   return (

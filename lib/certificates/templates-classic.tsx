@@ -9,17 +9,7 @@ export function HeritageBackgroundArt() {
   const H = 842;
   const diagonals = Array.from({ length: 20 }, (_, i) => {
     const x0 = -48 + i * 42;
-    return (
-      <Line
-        key={`d-${i}`}
-        x1={x0}
-        y1={0}
-        x2={x0 + 130}
-        y2={H}
-        stroke="#ebe6f8"
-        strokeWidth={0.35}
-      />
-    );
+    return <Line key={`d-${i}`} x1={x0} y1={0} x2={x0 + 130} y2={H} stroke="#ebe6f8" strokeWidth={0.35} />;
   });
   return (
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
@@ -41,34 +31,10 @@ export function HeritageBackgroundArt() {
           strokeDasharray="5 10"
           opacity={0.22}
         />
-        <Path
-          d="M 520 120 Q 480 80 440 120"
-          fill="none"
-          stroke="#a67c52"
-          strokeWidth={0.55}
-          opacity={0.35}
-        />
-        <Path
-          d="M 75 720 Q 115 760 155 720"
-          fill="none"
-          stroke="#a67c52"
-          strokeWidth={0.55}
-          opacity={0.32}
-        />
-        <Path
-          d="M 400 0 L 595 0 L 595 140"
-          fill="none"
-          stroke="#856b92"
-          strokeWidth={1.4}
-          opacity={0.35}
-        />
-        <Path
-          d="M 0 720 L 0 842 L 160 842"
-          fill="none"
-          stroke="#ce8fb0"
-          strokeWidth={1.2}
-          opacity={0.3}
-        />
+        <Path d="M 520 120 Q 480 80 440 120" fill="none" stroke="#a67c52" strokeWidth={0.55} opacity={0.35} />
+        <Path d="M 75 720 Q 115 760 155 720" fill="none" stroke="#a67c52" strokeWidth={0.55} opacity={0.32} />
+        <Path d="M 400 0 L 595 0 L 595 140" fill="none" stroke="#856b92" strokeWidth={1.4} opacity={0.35} />
+        <Path d="M 0 720 L 0 842 L 160 842" fill="none" stroke="#ce8fb0" strokeWidth={1.2} opacity={0.3} />
       </Svg>
     </View>
   );
@@ -83,7 +49,16 @@ export function PrestigeBackgroundArt() {
         <Line x1="0" y1="0" x2="595" y2="842" stroke="#e8e0f0" strokeWidth={0.3} />
         <Line x1="595" y1="0" x2="0" y2="842" stroke="#e8e0f0" strokeWidth={0.3} />
         <Circle cx="297.5" cy="410" r="260" fill="none" stroke="#856b92" strokeWidth={0.35} opacity={0.09} />
-        <Circle cx="297.5" cy="410" r="198" fill="none" stroke="#a67c52" strokeWidth={0.4} opacity={0.14} strokeDasharray="4 14" />
+        <Circle
+          cx="297.5"
+          cy="410"
+          r="198"
+          fill="none"
+          stroke="#a67c52"
+          strokeWidth={0.4}
+          opacity={0.14}
+          strokeDasharray="4 14"
+        />
       </Svg>
     </View>
   );
@@ -123,27 +98,9 @@ export function ElegantBackgroundArt() {
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
       <Svg width={595.28} height={841.89} viewBox="0 0 595 842">
         <Rect width="595" height="842" fill="#ffffff" />
-        <Path
-          d="M 0 200 Q 148 160 297 200 T 595 200"
-          fill="none"
-          stroke="#ce8fb0"
-          strokeWidth={0.45}
-          opacity={0.28}
-        />
-        <Path
-          d="M 0 480 Q 148 520 297 480 T 595 480"
-          fill="none"
-          stroke="#856b92"
-          strokeWidth={0.45}
-          opacity={0.22}
-        />
-        <Path
-          d="M 0 650 Q 200 610 297 650 T 595 650"
-          fill="none"
-          stroke="#b4b1d8"
-          strokeWidth={0.35}
-          opacity={0.2}
-        />
+        <Path d="M 0 200 Q 148 160 297 200 T 595 200" fill="none" stroke="#ce8fb0" strokeWidth={0.45} opacity={0.28} />
+        <Path d="M 0 480 Q 148 520 297 480 T 595 480" fill="none" stroke="#856b92" strokeWidth={0.45} opacity={0.22} />
+        <Path d="M 0 650 Q 200 610 297 650 T 595 650" fill="none" stroke="#b4b1d8" strokeWidth={0.35} opacity={0.2} />
       </Svg>
     </View>
   );
@@ -154,20 +111,9 @@ export function HeritageOrnamentBar() {
     <View style={styles.heritageFlourishWrap}>
       <Svg width={200} height={30} viewBox="0 0 200 30">
         <Line x1="0" y1="15" x2="72" y2="15" stroke="#a67c52" strokeWidth={0.9} />
-        <Path
-          d="M 100 8.5 L 105.5 15 L 100 21.5 L 94.5 15 Z"
-          fill="none"
-          stroke="#a67c52"
-          strokeWidth={1}
-        />
+        <Path d="M 100 8.5 L 105.5 15 L 100 21.5 L 94.5 15 Z" fill="none" stroke="#a67c52" strokeWidth={1} />
         <Line x1="128" y1="15" x2="200" y2="15" stroke="#a67c52" strokeWidth={0.9} />
-        <Path
-          d="M 68 15 Q 84 5 100 15 Q 116 5 132 15"
-          stroke="#856b92"
-          strokeWidth={0.75}
-          fill="none"
-          opacity={0.55}
-        />
+        <Path d="M 68 15 Q 84 5 100 15 Q 116 5 132 15" stroke="#856b92" strokeWidth={0.75} fill="none" opacity={0.55} />
       </Svg>
     </View>
   );
@@ -212,13 +158,7 @@ export function ElegantFlourishHeader() {
   return (
     <View style={{ alignItems: 'center', marginBottom: 12 }}>
       <Svg width={220} height={36} viewBox="0 0 220 36">
-        <Path
-          d="M 0 18 Q 55 6 110 18 T 220 18"
-          stroke="#ce8fb0"
-          strokeWidth={1}
-          fill="none"
-          opacity={0.65}
-        />
+        <Path d="M 0 18 Q 55 6 110 18 T 220 18" stroke="#ce8fb0" strokeWidth={1} fill="none" opacity={0.65} />
         <Path
           d="M 110 10 L 114 18 L 110 26 L 106 18 Z"
           fill="none"
@@ -298,11 +238,11 @@ export function CertificateHeritage({ data }: { data: CertificateData }) {
           <Text style={styles.heritageMeta}>Дата выдачи: {data.date}</Text>
         </View>
         <Text style={styles.heritageFinePrint}>
-          Документ подтверждает факт прохождения указанной программы. Подлинность можно проверить по номеру на
-          сайте школы.
+          Документ подтверждает факт прохождения указанной программы. Подлинность можно проверить по номеру на сайте
+          школы.
         </Text>
         {exp ? <Text style={styles.heritageExpiry}>Действителен до {exp}</Text> : null}
-        <Text style={styles.heritageSite}>avaterra.pro · школа мышечного тестирования</Text>
+        <Text style={styles.heritageSite}>avaterra-school.ru · школа мышечного тестирования</Text>
       </View>
     </Page>
   );
@@ -346,9 +286,7 @@ export function CertificatePrestige({ data }: { data: CertificateData }) {
           <Text style={styles.prestigeName}>{data.userName}</Text>
           <Text style={styles.prestigeCourseLine}>прошёл(ла) программу</Text>
           <Text style={styles.prestigeCourse}>{data.courseName}</Text>
-          <Text style={styles.prestigeQuote}>
-            «Тело отвечает честно — когда мы знаем, как задать вопрос.»
-          </Text>
+          <Text style={styles.prestigeQuote}>«Тело отвечает честно — когда мы знаем, как задать вопрос.»</Text>
           <View style={styles.prestigeBadgeRow}>
             <View style={styles.prestigeBadge}>
               <Text style={styles.prestigeBadgeText}>Практикум</Text>
@@ -369,7 +307,7 @@ export function CertificatePrestige({ data }: { data: CertificateData }) {
         </View>
       </View>
       <View style={styles.prestigeBottomBar}>
-        <Text style={styles.prestigeSite}>{taglineFor(data)} · avaterra.pro</Text>
+        <Text style={styles.prestigeSite}>{taglineFor(data)} · avaterra-school.ru</Text>
       </View>
     </Page>
   );
@@ -423,9 +361,7 @@ export function CertificateElegant({ data }: { data: CertificateData }) {
         </View>
         <Text style={styles.elegantTitle}>Сертификат</Text>
         <Text style={styles.elegantSubtitle}>{taglineFor(data)}</Text>
-        <Text style={styles.elegantQuote}>
-          «Образование — это не запоминание, а согласие тела с новым опытом.»
-        </Text>
+        <Text style={styles.elegantQuote}>«Образование — это не запоминание, а согласие тела с новым опытом.»</Text>
         <Text style={styles.elegantName}>{data.userName}</Text>
         <Text style={styles.elegantCourse}>успешно прошёл(ла) курс</Text>
         <Text style={styles.elegantCourseName}>{data.courseName}</Text>

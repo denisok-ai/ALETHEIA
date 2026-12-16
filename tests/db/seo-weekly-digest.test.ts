@@ -19,7 +19,7 @@ vi.mock('@/lib/telegram-admin-notify', () => ({
 const NOW = new Date('2026-10-14T06:15:00Z');
 
 const row = (over: Partial<SeoMetricRow>): SeoMetricRow => ({
-  host: 'avaterra.pro',
+  host: 'avaterra-school.ru',
   source: 'gsc',
   date: '2026-10-08',
   dimension: 'total',
@@ -195,14 +195,14 @@ describe('buildSeoWeeklyDigest: темы недели и страница из �
       row({
         date: '2026-10-08',
         dimension: 'query_page',
-        key: queryPageKey('на автопилоте это', 'https://avaterra.pro/glossary/avtopilot'),
+        key: queryPageKey('на автопилоте это', 'https://avaterra-school.ru/glossary/avtopilot'),
         measure: 'impressions',
         value: 10,
       }),
       row({
         date: '2026-10-09',
         dimension: 'query_page',
-        key: queryPageKey('на автопилоте это', 'https://avaterra.pro/glossary/avtopilot'),
+        key: queryPageKey('на автопилоте это', 'https://avaterra-school.ru/glossary/avtopilot'),
         measure: 'impressions',
         value: 5,
       }),

@@ -175,7 +175,7 @@ async function handlePartnerLeadForward(
 
   const { getBotSiteSettings } = await import('./settings-cache');
   const { siteUrl } = await getBotSiteSettings();
-  const base = siteUrl || 'https://avaterra.pro';
+  const base = siteUrl || 'https://avaterra-school.ru';
   const segmentWord = parsed.segment === 'hot' ? 'горячий' : parsed.segment === 'warm' ? 'тёплый' : 'холодный';
 
   await safeReply(

@@ -36,7 +36,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const t = getGlossaryTerm(params.term);
   if (!t) notFound();
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/glossary/${t.slug}`;
   // Бренд добавит шаблон layout — иначе двойной суффикс
   const title = t.seoTitle ?? `${t.term} — что это простыми словами`;
@@ -57,7 +57,7 @@ export default async function GlossaryTermPage(props: Props) {
   if (!t) notFound();
 
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
 
   // Ссылки только на реально опубликованные статьи — битых ссылок в глоссарии быть не должно.
   const published = new Map((await getPublishedBlogPosts()).map((p) => [p.slug, p.title]));

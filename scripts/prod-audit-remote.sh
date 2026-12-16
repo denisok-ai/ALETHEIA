@@ -194,7 +194,7 @@ phase6_hardening() {
   journalctl -u aletheia -n 20 --no-pager || true
   
   # Logo check
-  curl -sf -o /dev/null -w "logo.png HTTP %{http_code}\n" https://avaterra.pro/images/logo.png -k || true
+  curl -sf -o /dev/null -w "logo.png HTTP %{http_code}\n" https://avaterra-school.ru/images/logo.png -k || true
 }
 
 # Run phases based on argument or all

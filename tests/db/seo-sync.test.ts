@@ -22,7 +22,7 @@ const NOW = new Date('2026-10-15T10:00:00Z');
 const OK = { status: { state: 'ok' as const } };
 
 const row = (source: SeoMetricRow['source'], date: string): SeoMetricRow => ({
-  host: 'avaterra.pro',
+  host: 'avaterra-school.ru',
   source,
   date,
   dimension: 'total',
@@ -47,9 +47,33 @@ function connectorsOk() {
 async function seedHistory() {
   await prisma.seoMetric.createMany({
     data: [
-      { host: 'avaterra.pro', source: 'gsc', date: '2026-10-01', dimension: 'total', key: '', measure: 'clicks', value: 1 },
-      { host: 'avaterra.pro', source: 'metrika', date: '2026-10-01', dimension: 'total', key: '', measure: 'visits', value: 1 },
-      { host: 'avaterra.pro', source: 'webmaster', date: '2026-10-01', dimension: 'indexing', key: 'http_2xx', measure: 'pages', value: 1 },
+      {
+        host: 'avaterra-school.ru',
+        source: 'gsc',
+        date: '2026-10-01',
+        dimension: 'total',
+        key: '',
+        measure: 'clicks',
+        value: 1,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'metrika',
+        date: '2026-10-01',
+        dimension: 'total',
+        key: '',
+        measure: 'visits',
+        value: 1,
+      },
+      {
+        host: 'avaterra-school.ru',
+        source: 'webmaster',
+        date: '2026-10-01',
+        dimension: 'indexing',
+        key: 'http_2xx',
+        measure: 'pages',
+        value: 1,
+      },
     ],
   });
 }
@@ -103,7 +127,7 @@ describe('запись и журнал', () => {
 
     const runs = await prisma.seoSyncRun.findMany({ orderBy: { id: 'asc' } });
     expect(runs.map((r) => `${r.source}:${r.state}`)).toEqual(
-      expect.arrayContaining(['gsc:ok', 'metrika:ok', 'webmaster:ok']),
+      expect.arrayContaining(['gsc:ok', 'metrika:ok', 'webmaster:ok'])
     );
     expect(runs.find((r) => r.source === 'gsc')?.finishedAt).not.toBeNull();
   });
@@ -111,7 +135,10 @@ describe('запись и журнал', () => {
   it('ошибка одного источника не мешает остальным', async () => {
     await seedHistory();
     vi.mocked(fetchGscDaily).mockRejectedValue(new Error('взрыв'));
-    vi.mocked(fetchMetrikaDaily).mockResolvedValue({ status: { state: 'error', reason: 'Метрика: HTTP 500' }, rows: [] });
+    vi.mocked(fetchMetrikaDaily).mockResolvedValue({
+      status: { state: 'error', reason: 'Метрика: HTTP 500' },
+      rows: [],
+    });
 
     const report = await runSeoSync({ now: NOW });
 
@@ -124,7 +151,10 @@ describe('запись и журнал', () => {
 
   it('not_configured записывается как not_configured и без алерта', async () => {
     await seedHistory();
-    vi.mocked(fetchWebmasterDaily).mockResolvedValue({ status: { state: 'not_configured', reason: 'нет токена' }, rows: [] });
+    vi.mocked(fetchWebmasterDaily).mockResolvedValue({
+      status: { state: 'not_configured', reason: 'нет токена' },
+      rows: [],
+    });
     for (let i = 0; i < 3; i++) await runSeoSync({ now: NOW });
 
     expect(notifyAdminsTelegram).not.toHaveBeenCalled();
@@ -150,7 +180,10 @@ describe('алерт владельцу', () => {
     await seedHistory();
     // Предыстория: один успешный прогон GSC.
     await prisma.seoSyncRun.create({ data: { source: 'gsc', state: 'ok', rows: 5, finishedAt: new Date() } });
-    vi.mocked(fetchGscDaily).mockResolvedValue({ status: { state: 'error', reason: 'Search Console вернул HTTP 503' }, rows: [] });
+    vi.mocked(fetchGscDaily).mockResolvedValue({
+      status: { state: 'error', reason: 'Search Console вернул HTTP 503' },
+      rows: [],
+    });
 
     // Первая ошибка после ok — разовый сбой, молчим.
     await runSeoSync({ now: NOW });

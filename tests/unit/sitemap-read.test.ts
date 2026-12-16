@@ -1,10 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import {
-  expandSitemapXml,
-  extractSitemapLocs,
-  isSitemapIndex,
-  readSitemapUrls,
-} from '@/lib/seo/sitemap-read';
+import { expandSitemapXml, extractSitemapLocs, isSitemapIndex, readSitemapUrls } from '@/lib/seo/sitemap-read';
 
 const NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 const urlset = (locs: string[]) =>
@@ -12,7 +7,7 @@ const urlset = (locs: string[]) =>
 const indexXml = (locs: string[]) =>
   `<?xml version="1.0" encoding="UTF-8"?><sitemapindex ${NS}>${locs.map((l) => `<sitemap><loc>${l}</loc></sitemap>`).join('')}</sitemapindex>`;
 
-const BASE = 'https://avaterra.pro';
+const BASE = 'https://avaterra-school.ru';
 const ROOT = `${BASE}/sitemap.xml`;
 const PAGES = `${BASE}/sitemaps/pages.xml`;
 const BLOG = `${BASE}/sitemaps/blog.xml`;

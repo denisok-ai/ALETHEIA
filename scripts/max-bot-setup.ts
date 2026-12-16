@@ -1,7 +1,7 @@
 /**
  * Подключение школы к общему боту MAX «Эхотека: опросы и помощники» (@id9717194959_1_bot,
  * ООО «ЭХОТЕКА»). Подписку бота держит Oprosly и пересылает события школы по маршруту
- * `avaterra` на https://avaterra.pro/api/max/webhook (Oprosly/docs/bots/ОБЩИЙ_БОТ_MAX.md).
+ * `avaterra` на https://avaterra-school.ru/api/max/webhook (Oprosly/docs/bots/ОБЩИЙ_БОТ_MAX.md).
  *
  * Что делает (идемпотентно):
  *  1. токен общего бота из stdin (если передан) проверяется GET /me и сохраняется зашифрованным

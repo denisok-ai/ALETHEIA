@@ -1,6 +1,6 @@
 # AVATERRA — Phygital-школа мышечного тестирования
 
-Сайт школы «Аватэрра» ([avaterra.pro](https://avaterra.pro)): лендинг, блог и глоссарий, портал (студент, менеджер,
+Сайт школы «Аватэрра» ([avaterra-school.ru](https://avaterra-school.ru)): лендинг, блог и глоссарий, портал (студент, менеджер,
 админ), SCORM-плеер курсов, платежи PayKeeper, почта Mailcow, Telegram-бот.
 
 ## Стек

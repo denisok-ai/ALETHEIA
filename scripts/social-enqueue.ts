@@ -13,7 +13,7 @@
  *   [{ "file": "2026-10-14-test.mp4", "title": "Почему дрожат руки",
  *      "body": "Короткий текст поста.", "ref": "tg-01", "scheduledAt": "2026-10-14 10:00" }]
  * scheduledAt без смещения — московское время. "hashtags" необязательно.
- * "url" необязательно: ссылка подписи (https://avaterra.pro/…, без ?ref= — метка добавится сама).
+ * "url" необязательно: ссылка подписи (https://avaterra-school.ru/…, без ?ref= — метка добавится сама).
  * Без "url" ведёт на страницу практикума.
  * "postType" необязательно: тип поста из post_types avaterra.yaml (educational, pain, course…) —
  * по нему проверяются окно длины и CTA; предупреждения печатаются, очередь от них не блокируется.
@@ -61,7 +61,7 @@ async function checkVideoFile(ref: string, absPath: string, network: NetworkCode
     const result = checkVideo(meta, { network });
     console.log(
       `Ролик: ${(meta.sizeBytes / 1048576).toFixed(1)} МБ, ${meta.durationSec.toFixed(1)} с, ` +
-        `${meta.width}×${meta.height} (${result.profile}), видео ${meta.videoCodec ?? 'нет'}, звук ${meta.hasAudio ? 'есть' : 'нет'}`,
+        `${meta.width}×${meta.height} (${result.profile}), видео ${meta.videoCodec ?? 'нет'}, звук ${meta.hasAudio ? 'есть' : 'нет'}`
     );
     for (const p of result.problems) problems.push(`${ref}: ролик — ${p}`);
     for (const w of result.warnings) console.log(`Предупреждение ролика ${ref}: ${w}`);
@@ -73,7 +73,11 @@ async function checkVideoFile(ref: string, absPath: string, network: NetworkCode
 async function main(): Promise<number> {
   const args = process.argv.slice(2);
   const dry = args.includes('--dry');
-  const networkArg = args.find((a) => a.startsWith('--network='))?.slice('--network='.length).trim() ?? 'telegram';
+  const networkArg =
+    args
+      .find((a) => a.startsWith('--network='))
+      ?.slice('--network='.length)
+      .trim() ?? 'telegram';
   if (networkArg !== 'telegram' && networkArg !== 'max') {
     console.error(`--network: telegram или max (передано «${networkArg}»)`);
     return 2;
@@ -82,7 +86,9 @@ async function main(): Promise<number> {
   const chatArg = args.find((a) => a.startsWith('--chat-id='));
   const file = args.find((a) => !a.startsWith('--'));
   if (!file) {
-    console.error('Использование: npx tsx scripts/social-enqueue.ts <queue.json> [--dry] [--network=telegram|max] [--chat-id=…]');
+    console.error(
+      'Использование: npx tsx scripts/social-enqueue.ts <queue.json> [--dry] [--network=telegram|max] [--chat-id=…]'
+    );
     return 2;
   }
 
@@ -166,7 +172,9 @@ async function main(): Promise<number> {
   }
 
   if (existing && !existing.enabled) {
-    console.log(`\nВнимание: сеть ${NETWORK_CODE} выключена (enabled=false). Посты встанут в очередь, пока её не включат.`);
+    console.log(
+      `\nВнимание: сеть ${NETWORK_CODE} выключена (enabled=false). Посты встанут в очередь, пока её не включат.`
+    );
   }
 
   for (const w of warnings) console.log(`Предупреждение: ${w}`);
@@ -194,7 +202,12 @@ async function main(): Promise<number> {
           profileUrl: `https://t.me/${SCHOOL_CHANNEL.username}`,
           chatId,
         },
-        update: { title: 'Telegram-канал школы', mode: 'auto', profileUrl: `https://t.me/${SCHOOL_CHANNEL.username}`, chatId },
+        update: {
+          title: 'Telegram-канал школы',
+          mode: 'auto',
+          profileUrl: `https://t.me/${SCHOOL_CHANNEL.username}`,
+          chatId,
+        },
       });
     }
     for (const b of built) {

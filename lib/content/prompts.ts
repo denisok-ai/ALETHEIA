@@ -19,7 +19,7 @@ export type GenerationRequest = {
 
 const COMMON_RULES_RU = `Общие правила:
 - Пиши на русском, простыми словами.
-- Школу называй «Аватэрра». Латиница только в URL avaterra.pro.
+- Школу называй «Аватэрра». Латиница только в URL avaterra-school.ru.
 - Без «калибровка/калибр…» — «замер через баланс тела», «сверить с балансом».
 - Слово «метод» во всех падежах запрещено; «методика» можно.
 - FAQ в тексте запрещён — «раздел Описание».
@@ -77,7 +77,12 @@ function allowedLinksBlock(brand: BrandNorm): string {
     if (u?.startsWith('http')) urls.add(u.replace(/\/$/, ''));
   }
   if (!urls.size) return '';
-  return 'Только эти URL:\n' + Array.from(urls).map((u) => `- ${u}`).join('\n');
+  return (
+    'Только эти URL:\n' +
+    Array.from(urls)
+      .map((u) => `- ${u}`)
+      .join('\n')
+  );
 }
 
 export function buildTextPrompts(brand: BrandNorm, request: GenerationRequest): [string, string] {
@@ -89,7 +94,7 @@ export function buildTextPrompts(brand: BrandNorm, request: GenerationRequest): 
   const links = allowedLinksBlock(brand);
 
   const system = [
-    'Ты — редактор Telegram-канала школы «Аватэрра» (avaterra.pro).',
+    'Ты — редактор Telegram-канала школы «Аватэрра» (avaterra-school.ru).',
     `Tone of Voice: ${brand.toneOfVoice}`,
     UNTRUSTED_DATA_POLICY,
     COMMON_RULES_RU,
@@ -97,9 +102,7 @@ export function buildTextPrompts(brand: BrandNorm, request: GenerationRequest): 
     `Структура:\n${structure}`,
     aud,
     links,
-    brand.prohibitedPhrases.length
-      ? `Запрещено: ${brand.prohibitedPhrases.slice(0, 8).join('; ')}`
-      : '',
+    brand.prohibitedPhrases.length ? `Запрещено: ${brand.prohibitedPhrases.slice(0, 8).join('; ')}` : '',
   ]
     .filter(Boolean)
     .join('\n\n');

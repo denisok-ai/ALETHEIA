@@ -5,21 +5,12 @@
 import { applyPublicChatPlaceholders } from '@/lib/ai-placeholders';
 import { absoluteCourseCheckoutUrl } from '@/lib/content/course-lynda-teaser';
 import { getLlmApiKey } from '@/lib/llm';
-import {
-  DEFAULT_ANTHROPIC_MODEL,
-  completeLlmChat,
-  resolveChatbotProvider,
-} from '@/lib/llm-chat-completion';
+import { DEFAULT_ANTHROPIC_MODEL, completeLlmChat, resolveChatbotProvider } from '@/lib/llm-chat-completion';
 import { getEnvOverrides, getKnowledgeBase, getSystemSettings } from '@/lib/settings';
 import { normalizeSiteUrl } from '@/lib/site-url';
 import { prisma } from '@/lib/db';
 import { logLlmRequest } from '@/lib/llm-request-log';
-import {
-  UNTRUSTED_DATA_POLICY,
-  logSuspiciousLlmInput,
-  sanitizeLlmInput,
-  wrapUntrusted,
-} from '@/lib/llm-guard';
+import { UNTRUSTED_DATA_POLICY, logSuspiciousLlmInput, sanitizeLlmInput, wrapUntrusted } from '@/lib/llm-guard';
 const KB_MAX_CHARS = 6000;
 const MAX_REPLY_LENGTH = 800;
 
@@ -53,11 +44,11 @@ export async function generateAutoReply(subject: string, firstMessage: string): 
 
   const systemSettings = await getSystemSettings();
   const siteBase = normalizeSiteUrl(
-    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra.pro'
+    systemSettings.site_url || process.env.NEXT_PUBLIC_URL || 'https://avaterra-school.ru'
   ).replace(/\/$/, '');
   const courseUrl = absoluteCourseCheckoutUrl(siteBase);
   const supportEmail =
-    (systemSettings.resend_notify_email || 'support@avaterra.pro').trim() || 'support@avaterra.pro';
+    (systemSettings.resend_notify_email || 'support@avaterra-school.ru').trim() || 'support@avaterra-school.ru';
 
   let knowledgeSnippet = '';
   try {

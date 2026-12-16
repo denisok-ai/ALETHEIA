@@ -54,5 +54,5 @@ npm run deploy:remote
 ssh -i "${DEPLOY_SSH_KEY:-$HOME/.ssh/avaterra_deploy_nopass}" -o StrictHostKeyChecking=no \
   "${DEPLOY_USER:-root}@${DEPLOY_HOST:-95.181.224.70}" \
   'cd /opt/ALETHEIA && npx tsx scripts/setup-telegram-webhook.ts' || echo "webhook setup warning"
-curl -sI https://avaterra.pro/api/health | head -5
+curl -sI https://avaterra-school.ru/api/health | head -5
 echo "=== done ==="

@@ -16,20 +16,17 @@ import {
 } from '../lib/email-templates';
 
 function assertIncludes(haystack: string, needle: string) {
-  assert.ok(
-    haystack.includes(needle),
-    `Expected text to include "${needle}", got:\n${haystack.slice(0, 500)}`
-  );
+  assert.ok(haystack.includes(needle), `Expected text to include "${needle}", got:\n${haystack.slice(0, 500)}`);
 }
 
 const verification = buildEmailVerificationEmail({
   displayName: 'Анна <script>',
-  verifyUrl: 'https://avaterra.pro/verify-email?token=abc',
+  verifyUrl: 'https://avaterra-school.ru/verify-email?token=abc',
   systemTitle: 'AVATERRA',
 });
 assert.equal(verification.subject, 'Подтвердите email — AVATERRA');
 assertIncludes(verification.html, 'Анна &lt;script&gt;');
-assertIncludes(verification.html, 'https://avaterra.pro/verify-email?token=abc');
+assertIncludes(verification.html, 'https://avaterra-school.ru/verify-email?token=abc');
 assertIncludes(verification.html, '<!DOCTYPE html>');
 
 const ticketCreated = buildTicketCreatedEmail({
@@ -47,18 +44,18 @@ const managerNotification = buildTicketManagerNotificationEmail({
   subject: 'Не приходит доступ',
   message: 'Здравствуйте <b>команда</b>',
   ticketId: 'ticket-2',
-  ticketUrl: 'https://avaterra.pro/portal/manager/tickets',
+  ticketUrl: 'https://avaterra-school.ru/portal/manager/tickets',
   orderNumber: 'ORD-1',
 });
 assertIncludes(managerNotification.html, 'Здравствуйте &lt;b&gt;команда&lt;/b&gt;');
 assertIncludes(managerNotification.html, 'ORD-1');
-assertIncludes(managerNotification.html, 'https://avaterra.pro/portal/manager/tickets');
+assertIncludes(managerNotification.html, 'https://avaterra-school.ru/portal/manager/tickets');
 
 const autoReply = buildTicketAutoReplyEmail({
   displayName: 'Анна',
   subject: 'Сертификат',
   autoReply: 'Мы проверим данные.\nОтветим в тикете.',
-  ticketUrl: 'https://avaterra.pro/portal/student/support/ticket-3',
+  ticketUrl: 'https://avaterra-school.ru/portal/student/support/ticket-3',
   systemTitle: 'AVATERRA',
 });
 assert.equal(autoReply.subject, 'Ответ по обращению — AVATERRA');
@@ -66,21 +63,21 @@ assertIncludes(autoReply.html, 'Мы проверим данные.<br/>Отве
 
 const passwordReset = buildPasswordResetEmail({
   displayName: 'Анна',
-  setPasswordUrl: 'https://avaterra.pro/set-password?token=abc',
+  setPasswordUrl: 'https://avaterra-school.ru/set-password?token=abc',
   systemTitle: 'AVATERRA',
 });
 assert.equal(passwordReset.subject, 'Сброс пароля — AVATERRA');
-assertIncludes(passwordReset.html, 'https://avaterra.pro/set-password?token=abc');
+assertIncludes(passwordReset.html, 'https://avaterra-school.ru/set-password?token=abc');
 assertIncludes(passwordReset.html, 'Если вы не запрашивали сброс пароля');
 
 const setPassword = buildSetPasswordEmail({
   displayName: 'Лид <b>',
-  setPasswordUrl: 'https://avaterra.pro/set-password?token=lead',
+  setPasswordUrl: 'https://avaterra-school.ru/set-password?token=lead',
   systemTitle: 'AVATERRA',
 });
 assert.equal(setPassword.subject, 'Доступ в личный кабинет — AVATERRA');
 assertIncludes(setPassword.html, 'Лид &lt;b&gt;');
-assertIncludes(setPassword.html, 'https://avaterra.pro/set-password?token=lead');
+assertIncludes(setPassword.html, 'https://avaterra-school.ru/set-password?token=lead');
 
 const contactNotify = buildContactNotificationEmail({
   name: 'Иван <script>',
@@ -113,13 +110,13 @@ const mailingRendered = renderMailingTemplate('Привет %systemtitle%', '<p>
   FirstName: 'Иван',
   LastName: 'Петров',
   date: '01.01.2026',
-  unsubscribe: 'https://avaterra.pro/unsubscribe',
+  unsubscribe: 'https://avaterra-school.ru/unsubscribe',
   systemtitle: 'AVATERRA',
-  portalUrl: 'https://avaterra.pro',
-  loginUrl: 'https://avaterra.pro/login',
+  portalUrl: 'https://avaterra-school.ru',
+  loginUrl: 'https://avaterra-school.ru/login',
 });
 assert.equal(mailingRendered.subject, 'Привет AVATERRA');
-assertIncludes(mailingRendered.body, 'https://avaterra.pro/login');
+assertIncludes(mailingRendered.body, 'https://avaterra-school.ru/login');
 
 for (const eventType of [
   'system',

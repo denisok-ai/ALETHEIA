@@ -1,6 +1,6 @@
 # Медиаресурсы и изображения
 
-Источник референса: [прототип AVATERRA](https://avaterra.pro).
+Источник референса: [прототип AVATERRA](https://avaterra-school.ru).
 
 ---
 

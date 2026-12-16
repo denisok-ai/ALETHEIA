@@ -21,7 +21,7 @@ const DESCRIPTION =
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   return buildPublicPageMetadata({
     title: SEO_TITLE,
     description: DESCRIPTION,
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ServicesIndexPage() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const products = await getPublicProducts();
 
   const itemListJsonLd = {
@@ -56,10 +56,7 @@ export default async function ServicesIndexPage() {
           { name: 'Тарифы и услуги', url: `${base}/services` },
         ]}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(itemListJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(itemListJsonLd) }} />
       <div className="bg-[var(--bg)] text-[var(--text)]">
         <div className="mx-auto max-w-6xl px-5 pb-24 pt-20 md:px-8">
           <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Тарифы и услуги' }]} />
@@ -95,9 +92,7 @@ export default async function ServicesIndexPage() {
                     </div>
                   ) : null}
                   <div className="flex flex-1 flex-col p-7">
-                    <h2 className="font-heading text-xl font-semibold group-hover:text-plum">
-                      {p.name}
-                    </h2>
+                    <h2 className="font-heading text-xl font-semibold group-hover:text-plum">{p.name}</h2>
                     <p className="mt-2 flex-1 text-sm text-[var(--text-muted)]">{p.cardDescription}</p>
                     <p className="mt-5 text-2xl font-bold text-plum">
                       {p.price <= 0 ? 'Бесплатно' : `${p.price.toLocaleString('ru-RU')} ₽`}
@@ -114,12 +109,9 @@ export default async function ServicesIndexPage() {
           <div className="mt-16 rounded-2xl border border-[var(--border)] bg-[var(--lavender-light)] p-7">
             <h2 className="font-heading text-xl font-semibold">О курсе</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)]">
-              Все тарифы дают доступ к мышечному тестированию — подходу, который учит
-              присматриваться к телесному и эмоциональному напряжению через обратную связь мышц. Подробная программа — на{' '}
-              <Link
-                href="/course/navyki-myshechnogo-testirovaniya"
-                className="text-plum underline underline-offset-4"
-              >
+              Все тарифы дают доступ к мышечному тестированию — подходу, который учит присматриваться к телесному и
+              эмоциональному напряжению через обратную связь мышц. Подробная программа — на{' '}
+              <Link href="/course/navyki-myshechnogo-testirovaniya" className="text-plum underline underline-offset-4">
                 странице курса
               </Link>
               , ответы на частые вопросы — в{' '}

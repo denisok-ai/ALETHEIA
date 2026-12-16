@@ -55,9 +55,9 @@ systemctl reload nginx
 echo "nginx reloaded OK"
 
 echo "=== Smoke: anonymous SCORM should be denied ==="
-code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://avaterra.pro/uploads/scorm/" || echo "000")
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://avaterra-school.ru/uploads/scorm/" || echo "000")
 echo "GET /uploads/scorm/ without session: HTTP $code (expect 401/403/404)"
 
-curl -sf --max-time 10 https://avaterra.pro/api/health
+curl -sf --max-time 10 https://avaterra-school.ru/api/health
 echo
 echo "Backup: $BACKUP"

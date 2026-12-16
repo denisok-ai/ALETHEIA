@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const settings = new Map<string, string>();
 const findFirst = vi.fn();
 const send = vi.fn();
-const config = { paused: true, contentChannelId: '-100123', siteUrl: 'https://avaterra.pro' };
+const config = { paused: true, contentChannelId: '-100123', siteUrl: 'https://avaterra-school.ru' };
 
 vi.mock('@/lib/db', () => ({
   prisma: {
@@ -55,7 +55,7 @@ describe('blog-announce: пауза и явное включение', () => {
     expect(send).toHaveBeenCalledTimes(1);
     const [chat, text, opts] = send.mock.calls[0]!;
     expect(chat).toBe('-100123');
-    expect(text).toContain('https://avaterra.pro/blog/chto-takoe-test');
+    expect(text).toContain('https://avaterra-school.ru/blog/chto-takoe-test');
     expect(opts).toEqual({ botToken: 'smm-token' });
   });
 

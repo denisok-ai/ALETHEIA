@@ -26,16 +26,16 @@ MYSQL=$(docker ps --format '{{.Names}}' | awk '/mysql-mailcow/ {print; exit}')
 POSTFIX=$(docker ps --format '{{.Names}}' | awk '/postfix-mailcow/ {print; exit}')
 
 docker exec -i "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" <<'SQL'
-DELETE FROM sender_acl WHERE logged_in_as='admin@avaterra.pro';
+DELETE FROM sender_acl WHERE logged_in_as='admin@avaterra-school.ru';
 INSERT INTO sender_acl (logged_in_as, send_as, external) VALUES
-  ('admin@avaterra.pro', 'admin@avaterra.pro', 0),
-  ('admin@avaterra.pro', 'notifications@avaterra.pro', 0),
-  ('admin@avaterra.pro', '@avaterra.pro', 0);
-SELECT logged_in_as, send_as FROM sender_acl WHERE logged_in_as='admin@avaterra.pro';
+  ('admin@avaterra-school.ru', 'admin@avaterra-school.ru', 0),
+  ('admin@avaterra-school.ru', 'notifications@avaterra-school.ru', 0),
+  ('admin@avaterra-school.ru', '@avaterra-school.ru', 0);
+SELECT logged_in_as, send_as FROM sender_acl WHERE logged_in_as='admin@avaterra-school.ru';
 SQL
 
-docker exec "$POSTFIX" postmap -q admin@avaterra.pro mysql:/opt/postfix/conf/sql/mysql_virtual_sender_acl.cf || true
-docker exec "$POSTFIX" postmap -q notifications@avaterra.pro mysql:/opt/postfix/conf/sql/mysql_virtual_sender_acl.cf || true
+docker exec "$POSTFIX" postmap -q admin@avaterra-school.ru mysql:/opt/postfix/conf/sql/mysql_virtual_sender_acl.cf || true
+docker exec "$POSTFIX" postmap -q notifications@avaterra-school.ru mysql:/opt/postfix/conf/sql/mysql_virtual_sender_acl.cf || true
 docker restart "$POSTFIX" >/dev/null
 echo "sender_acl fixed and postfix restarted"
 REMOTE

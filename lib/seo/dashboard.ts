@@ -33,7 +33,7 @@ export function ctrOf(clicks: number, impressions: number): number | null {
   return impressions > 0 ? clicks / impressions : null;
 }
 
-/** URL страницы без протокола и хоста: https://avaterra.pro/kurs/ → /kurs/. */
+/** URL страницы без протокола и хоста: https://avaterra-school.ru/kurs/ → /kurs/. */
 export function relativeUrl(key: string): string {
   const path = key.replace(/^https?:\/\/[^/]+/, '');
   return path === '' ? '/' : path;
@@ -139,7 +139,7 @@ export function buildPageRows(pageRows: SeoMetricRow[], limit: number): PageRow[
 export function buildOpportunityRows(
   queryRows: SeoMetricRow[],
   limit: number,
-  queryPageRows: SeoMetricRow[] = [],
+  queryPageRows: SeoMetricRow[] = []
 ): Opportunity[] {
   return opportunities(queryRows, { minImpressions: 5, pairs: queryPagePairs(queryPageRows) }).slice(0, limit);
 }
@@ -154,12 +154,12 @@ export function buildCtrOutlierRows(
   pageRows: SeoMetricRow[],
   w: DashboardWindows,
   minImpressions: number,
-  limit: number,
+  limit: number
 ): CtrOutlierRow[] {
   const week = inRange(pageRows, w.gscWeek);
   const prev = inRange(pageRows, w.gscPrevWeek);
   const protectedKeys = new Set(
-    [...week, ...prev].filter((r) => r.measure === 'clicks' && r.value > 0).map((r) => r.key),
+    [...week, ...prev].filter((r) => r.measure === 'clicks' && r.value > 0).map((r) => r.key)
   );
   return ctrOutliers(week, { dimension: 'page', minImpressions, protectedKeys })
     .slice(0, limit)

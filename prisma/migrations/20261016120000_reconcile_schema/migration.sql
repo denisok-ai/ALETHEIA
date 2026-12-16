@@ -18,7 +18,7 @@ CREATE TABLE "new_DomainMailbox" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "email" TEXT NOT NULL,
     "localPart" TEXT NOT NULL,
-    "domain" TEXT NOT NULL DEFAULT 'avaterra.pro',
+    "domain" TEXT NOT NULL DEFAULT 'avaterra-school.ru',
     "label" TEXT NOT NULL,
     "status" TEXT NOT NULL DEFAULT 'active',
     "passwordEnc" TEXT NOT NULL,

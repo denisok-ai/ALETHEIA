@@ -16,7 +16,7 @@ import { GSC_SITE_URL, gscCall, submitSitemap } from '../lib/seo/gsc';
 import { getGoogleAccessToken, resetGoogleTokenCache } from '../lib/seo/google-oauth';
 import type { SeoConnectorStatus } from '../lib/seo/metric-types';
 
-const ROOT_SITEMAP = 'https://avaterra.pro/sitemap.xml';
+const ROOT_SITEMAP = 'https://avaterra-school.ru/sitemap.xml';
 const INSPECT_API = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect';
 const CONCURRENCY = 5;
 const LANG = 'ru';
@@ -82,10 +82,7 @@ async function listSites(): Promise<{ error?: string; sites: SiteEntry[] }> {
 /* ---------- 2. Sitemaps в GSC ---------- */
 
 async function listSitemapsRaw(): Promise<{ error?: string; sitemaps: unknown[] }> {
-  const r = await gscCall<{ sitemap?: unknown[] }>(
-    'GET',
-    `/sites/${encodeURIComponent(GSC_SITE_URL)}/sitemaps`
-  );
+  const r = await gscCall<{ sitemap?: unknown[] }>('GET', `/sites/${encodeURIComponent(GSC_SITE_URL)}/sitemaps`);
   if (!r.ok) return { error: reasonOf(r.status), sitemaps: [] };
   return { sitemaps: r.data?.sitemap ?? [] };
 }
@@ -215,7 +212,8 @@ async function inspectUrl(url: string): Promise<InspectionRow> {
     if (wait > 0) await sleep(wait);
 
     const auth = await getGoogleAccessToken();
-    if (!auth.token) return empty(`токен: ${auth.status.state}${'reason' in auth.status ? ` — ${auth.status.reason}` : ''}`);
+    if (!auth.token)
+      return empty(`токен: ${auth.status.state}${'reason' in auth.status ? ` — ${auth.status.reason}` : ''}`);
 
     let res: Response;
     try {
@@ -300,11 +298,13 @@ function count<T>(items: T[], key: (x: T) => string | undefined): Array<[string,
 function mdTable(headers: string[], rows: Array<Array<string | number>>): string {
   if (rows.length === 0) return '_нет данных_\n';
   const esc = (v: string | number) => String(v).replace(/\|/g, '\\|').replace(/\n/g, ' ');
-  return [
-    `| ${headers.join(' | ')} |`,
-    `| ${headers.map(() => '---').join(' | ')} |`,
-    ...rows.map((r) => `| ${r.map(esc).join(' | ')} |`),
-  ].join('\n') + '\n';
+  return (
+    [
+      `| ${headers.join(' | ')} |`,
+      `| ${headers.map(() => '---').join(' | ')} |`,
+      ...rows.map((r) => `| ${r.map(esc).join(' | ')} |`),
+    ].join('\n') + '\n'
+  );
 }
 
 function buildSummary(d: {
@@ -332,11 +332,21 @@ function buildSummary(d: {
   // 1. Ресурсы
   out.push('## 1. Ресурсы и права', '');
   if (d.sites.error) out.push(`Ошибка списка ресурсов: ${d.sites.error}`, '');
-  out.push(mdTable(['siteUrl', 'permissionLevel'], d.sites.sites.map((s) => [s.siteUrl ?? '', s.permissionLevel ?? ''])));
+  out.push(
+    mdTable(
+      ['siteUrl', 'permissionLevel'],
+      d.sites.sites.map((s) => [s.siteUrl ?? '', s.permissionLevel ?? ''])
+    )
+  );
   const urls = d.sites.sites.map((s) => s.siteUrl ?? '');
-  const hasDomain = urls.includes('sc-domain:avaterra.pro');
-  const prefixVariants = ['https://avaterra.pro/', 'https://www.avaterra.pro/', 'http://avaterra.pro/', 'http://www.avaterra.pro/'];
-  out.push(`- Доменный ресурс \`sc-domain:avaterra.pro\`: ${hasDomain ? 'есть' : 'НЕТ'}`);
+  const hasDomain = urls.includes('sc-domain:avaterra-school.ru');
+  const prefixVariants = [
+    'https://avaterra-school.ru/',
+    'https://www.avaterra-school.ru/',
+    'http://avaterra-school.ru/',
+    'http://www.avaterra-school.ru/',
+  ];
+  out.push(`- Доменный ресурс \`sc-domain:avaterra-school.ru\`: ${hasDomain ? 'есть' : 'НЕТ'}`);
   for (const v of prefixVariants) out.push(`- Префикс \`${v}\`: ${urls.includes(v) ? 'есть' : 'нет'}`);
   out.push('');
 
@@ -345,7 +355,15 @@ function buildSummary(d: {
   if (d.sitemaps.error) out.push(`Ошибка: ${d.sitemaps.error}`, '');
   out.push(
     mdTable(
-      ['path', 'lastSubmitted', 'lastDownloaded', 'isPending', 'errors', 'warnings', 'contents (type: submitted/indexed)'],
+      [
+        'path',
+        'lastSubmitted',
+        'lastDownloaded',
+        'isPending',
+        'errors',
+        'warnings',
+        'contents (type: submitted/indexed)',
+      ],
       d.sitemaps.sitemaps.map((s: any) => [
         s.path ?? '',
         s.lastSubmitted ?? '',
@@ -359,8 +377,13 @@ function buildSummary(d: {
   );
 
   // 3. Живой sitemap
-  out.push('## 3. Живой sitemap avaterra.pro', '');
-  out.push(mdTable(['url', 'тип', 'записей', 'ошибка'], d.sitemapNodes.map((n) => [n.url, n.kind, n.count, n.error ?? ''])));
+  out.push('## 3. Живой sitemap avaterra-school.ru', '');
+  out.push(
+    mdTable(
+      ['url', 'тип', 'записей', 'ошибка'],
+      d.sitemapNodes.map((n) => [n.url, n.kind, n.count, n.error ?? ''])
+    )
+  );
   out.push(`Уникальных URL в sitemap: **${d.sitemapUrls.length}**.`, '');
 
   // 4. Покрытие
@@ -368,37 +391,86 @@ function buildSummary(d: {
   const okIns = ins.filter((i) => !i.error);
   out.push('## 4. Покрытие (URL Inspection)', '');
   out.push(`Проверено URL: ${ins.length}, с ошибкой запроса: ${ins.length - okIns.length}.`, '');
-  out.push(mdTable(['coverageState', 'URL'], count(okIns, (i) => i.coverageState).map(([k, v]) => [k, v])));
-  out.push(mdTable(['verdict', 'URL'], count(okIns, (i) => i.verdict).map(([k, v]) => [k, v])));
+  out.push(
+    mdTable(
+      ['coverageState', 'URL'],
+      count(okIns, (i) => i.coverageState).map(([k, v]) => [k, v])
+    )
+  );
+  out.push(
+    mdTable(
+      ['verdict', 'URL'],
+      count(okIns, (i) => i.verdict).map(([k, v]) => [k, v])
+    )
+  );
 
   // 5. Проблемы
   out.push('## 5. Проблемные URL', '');
   const notPass = okIns.filter((i) => i.verdict !== 'PASS');
   out.push(`### 5.1 Не проиндексированы (verdict ≠ PASS): ${notPass.length}`, '');
-  out.push(mdTable(['URL', 'coverageState', 'indexingState', 'pageFetchState'], notPass.map((i) => [i.url, i.coverageState ?? '', i.indexingState ?? '', i.pageFetchState ?? ''])));
+  out.push(
+    mdTable(
+      ['URL', 'coverageState', 'indexingState', 'pageFetchState'],
+      notPass.map((i) => [i.url, i.coverageState ?? '', i.indexingState ?? '', i.pageFetchState ?? ''])
+    )
+  );
 
   const canonDiff = okIns.filter((i) => i.googleCanonical && i.userCanonical && i.googleCanonical !== i.userCanonical);
   out.push(`### 5.2 googleCanonical ≠ userCanonical: ${canonDiff.length}`, '');
-  out.push(mdTable(['URL', 'userCanonical', 'googleCanonical'], canonDiff.map((i) => [i.url, i.userCanonical ?? '', i.googleCanonical ?? ''])));
+  out.push(
+    mdTable(
+      ['URL', 'userCanonical', 'googleCanonical'],
+      canonDiff.map((i) => [i.url, i.userCanonical ?? '', i.googleCanonical ?? ''])
+    )
+  );
 
-  const robots = okIns.filter((i) => (i.robotsTxtState && i.robotsTxtState !== 'ALLOWED') || (i.indexingState && i.indexingState !== 'INDEXING_ALLOWED'));
+  const robots = okIns.filter(
+    (i) =>
+      (i.robotsTxtState && i.robotsTxtState !== 'ALLOWED') ||
+      (i.indexingState && i.indexingState !== 'INDEXING_ALLOWED')
+  );
   out.push(`### 5.3 robots.txt / noindex: ${robots.length}`, '');
-  out.push(mdTable(['URL', 'robotsTxtState', 'indexingState'], robots.map((i) => [i.url, i.robotsTxtState ?? '', i.indexingState ?? ''])));
+  out.push(
+    mdTable(
+      ['URL', 'robotsTxtState', 'indexingState'],
+      robots.map((i) => [i.url, i.robotsTxtState ?? '', i.indexingState ?? ''])
+    )
+  );
 
   const fetchErr = okIns.filter((i) => i.pageFetchState && i.pageFetchState !== 'SUCCESSFUL');
   out.push(`### 5.4 Ошибки загрузки (pageFetchState ≠ SUCCESSFUL): ${fetchErr.length}`, '');
-  out.push(mdTable(['URL', 'pageFetchState', 'crawledAs'], fetchErr.map((i) => [i.url, i.pageFetchState ?? '', i.crawledAs ?? ''])));
+  out.push(
+    mdTable(
+      ['URL', 'pageFetchState', 'crawledAs'],
+      fetchErr.map((i) => [i.url, i.pageFetchState ?? '', i.crawledAs ?? ''])
+    )
+  );
 
   const richErr = okIns.filter((i) => i.richResults.issues.some((x) => x.startsWith('ERROR')));
   out.push(`### 5.5 Rich results с ошибками (severity ERROR): ${richErr.length}`, '');
-  out.push(mdTable(['URL', 'ошибки'], richErr.map((i) => [i.url, i.richResults.issues.filter((x) => x.startsWith('ERROR')).join('; ')])));
+  out.push(
+    mdTable(
+      ['URL', 'ошибки'],
+      richErr.map((i) => [i.url, i.richResults.issues.filter((x) => x.startsWith('ERROR')).join('; ')])
+    )
+  );
 
   const mobErr = okIns.filter((i) => i.mobileUsability.verdict && i.mobileUsability.verdict !== 'PASS');
   out.push(`### 5.6 Мобильная удобность не PASS: ${mobErr.length}`, '');
-  out.push(mdTable(['URL', 'verdict', 'проблемы'], mobErr.map((i) => [i.url, i.mobileUsability.verdict ?? '', i.mobileUsability.issues.join('; ')])));
+  out.push(
+    mdTable(
+      ['URL', 'verdict', 'проблемы'],
+      mobErr.map((i) => [i.url, i.mobileUsability.verdict ?? '', i.mobileUsability.issues.join('; ')])
+    )
+  );
 
   out.push(`### 5.7 Ошибки запроса инспекции: ${ins.length - okIns.length}`, '');
-  out.push(mdTable(['URL', 'ошибка'], ins.filter((i) => i.error).map((i) => [i.url, i.error ?? ''])));
+  out.push(
+    mdTable(
+      ['URL', 'ошибка'],
+      ins.filter((i) => i.error).map((i) => [i.url, i.error ?? ''])
+    )
+  );
 
   // 6. Search Analytics
   const sa = d.sa;
@@ -419,7 +491,12 @@ function buildSummary(d: {
   ];
 
   out.push('### 6.1 По устройствам', '');
-  out.push(mdTable(['device', 'клики', 'показы', 'CTR', 'позиция'], sa.devices.map((r) => fmtRow(r, r.keys?.[0] ?? ''))));
+  out.push(
+    mdTable(
+      ['device', 'клики', 'показы', 'CTR', 'позиция'],
+      sa.devices.map((r) => fmtRow(r, r.keys?.[0] ?? ''))
+    )
+  );
   out.push('### 6.2 По странам (топ-20 по показам)', '');
   out.push(
     mdTable(
@@ -428,7 +505,12 @@ function buildSummary(d: {
     )
   );
   out.push('### 6.3 Топ-50 запросов (по кликам, затем по показам)', '');
-  out.push(mdTable(['запрос', 'клики', 'показы', 'CTR', 'позиция'], sa.queries.map((r) => fmtRow(r, r.keys?.[0] ?? ''))));
+  out.push(
+    mdTable(
+      ['запрос', 'клики', 'показы', 'CTR', 'позиция'],
+      sa.queries.map((r) => fmtRow(r, r.keys?.[0] ?? ''))
+    )
+  );
 
   const sitemapSet = new Set(d.sitemapUrls);
   const pageRows = sa.pages.map((r) => ({ url: r.keys?.[0] ?? '', r }));
@@ -437,21 +519,25 @@ function buildSummary(d: {
   out.push(
     mdTable(
       ['URL', 'клики', 'показы', 'позиция'],
-      notInSitemap.slice(0, 100).map((p) => [p.url, p.r.clicks ?? 0, p.r.impressions ?? 0, (p.r.position ?? 0).toFixed(1)])
+      notInSitemap
+        .slice(0, 100)
+        .map((p) => [p.url, p.r.clicks ?? 0, p.r.impressions ?? 0, (p.r.position ?? 0).toFixed(1)])
     )
   );
   out.push('### 6.5 Лучшие страницы по показам (топ-30)', '');
   out.push(
     mdTable(
       ['URL', 'клики', 'показы', 'CTR', 'позиция', 'в sitemap'],
-      pageRows.slice(0, 30).map((p) => [
-        p.url,
-        p.r.clicks ?? 0,
-        p.r.impressions ?? 0,
-        `${((p.r.ctr ?? 0) * 100).toFixed(2)}%`,
-        (p.r.position ?? 0).toFixed(1),
-        sitemapSet.has(p.url) ? 'да' : 'нет',
-      ])
+      pageRows
+        .slice(0, 30)
+        .map((p) => [
+          p.url,
+          p.r.clicks ?? 0,
+          p.r.impressions ?? 0,
+          `${((p.r.ctr ?? 0) * 100).toFixed(2)}%`,
+          (p.r.position ?? 0).toFixed(1),
+          sitemapSet.has(p.url) ? 'да' : 'нет',
+        ])
     )
   );
 
@@ -517,7 +603,8 @@ async function main(): Promise<void> {
   let resubmit: { status: string; reason?: string } | undefined;
   if (RESUBMIT) {
     const r = await submitSitemap(ROOT_SITEMAP);
-    resubmit = r.status.state === 'ok' ? { status: 'принято (204)' } : { status: r.status.state, reason: reasonOf(r.status) };
+    resubmit =
+      r.status.state === 'ok' ? { status: 'принято (204)' } : { status: r.status.state, reason: reasonOf(r.status) };
     console.log(`resubmit sitemap: ${resubmit.status}${resubmit.reason ? ` — ${resubmit.reason}` : ''}`);
   }
 

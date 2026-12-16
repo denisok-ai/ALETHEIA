@@ -124,7 +124,7 @@ export async function handleCertificates(ctx: BotContext): Promise<void> {
 
 export async function handleSupportInfo(ctx: BotContext): Promise<void> {
   const { siteUrl: cachedUrl } = await getBotSiteSettings();
-  const siteUrl = cachedUrl || 'https://avaterra.pro';
+  const siteUrl = cachedUrl || 'https://avaterra-school.ru';
   const botUsername = await getTelegramBotUsername();
   const text = [
     '<b>🆘 Поддержка</b>',
@@ -254,7 +254,7 @@ export async function handleAbout(ctx: BotContext): Promise<void> {
 
 export async function handlePortalLink(ctx: BotContext): Promise<void> {
   const { siteUrl: cachedUrl } = await getBotSiteSettings();
-  const siteUrl = cachedUrl || 'https://avaterra.pro';
+  const siteUrl = cachedUrl || 'https://avaterra-school.ru';
   await botReply(
     ctx,
     `🌐 <a href="${siteUrl}">Открыть портал AVATERRA</a>\n\n<a href="${siteUrl}/portal/student/courses">Мои курсы</a> · <a href="${siteUrl}/portal/student/support">Поддержка</a>`,

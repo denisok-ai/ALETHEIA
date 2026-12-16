@@ -17,7 +17,7 @@ import { normalizeSiteUrl } from '@/lib/site-url';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const canonical = `${base}/about`;
   return {
     ...buildPublicPageMetadata({
@@ -34,7 +34,7 @@ const ABOUT_CONTENT_REVISED = contentRevisedDate('/about');
 
 export default async function AboutPage() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const pageUrl = `${base}/about`;
   const personId = `${pageUrl}#person`;
   const imageAbs = `${base}${ABOUT_MASTER.imageSrc}`;

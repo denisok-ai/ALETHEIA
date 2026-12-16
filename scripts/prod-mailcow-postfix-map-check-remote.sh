@@ -31,12 +31,12 @@ echo "=== mysql_virtual_sender_acl.cf ==="
 docker exec "$POSTFIX" sh -lc 'sed -n "1,160p" /opt/postfix/conf/sql/mysql_virtual_sender_acl.cf'
 echo
 echo "=== postmap queries ==="
-docker exec "$POSTFIX" sh -lc 'for f in /opt/postfix/conf/sql/*sender* /opt/postfix/conf/sql/*acl*; do [ -f "$f" ] || continue; echo "-- $f"; postmap -q admin@avaterra.pro mysql:$f 2>&1 || true; done'
+docker exec "$POSTFIX" sh -lc 'for f in /opt/postfix/conf/sql/*sender* /opt/postfix/conf/sql/*acl*; do [ -f "$f" ] || continue; echo "-- $f"; postmap -q admin@avaterra-school.ru mysql:$f 2>&1 || true; done'
 echo
 echo "=== direct likely queries ==="
-docker exec "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SELECT username,active,domain,kind,authsource,password<>'' AS has_password FROM mailbox WHERE username='admin@avaterra.pro';" 2>&1 || true
+docker exec "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SELECT username,active,domain,kind,authsource,password<>'' AS has_password FROM mailbox WHERE username='admin@avaterra-school.ru';" 2>&1 || true
 echo "--- alias ---"
-docker exec "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SHOW COLUMNS FROM alias; SELECT address,goto,active,sender_allowed FROM alias WHERE address IN ('admin@avaterra.pro','notifications@avaterra.pro');" 2>&1 || true
+docker exec "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SHOW COLUMNS FROM alias; SELECT address,goto,active,sender_allowed FROM alias WHERE address IN ('admin@avaterra-school.ru','notifications@avaterra-school.ru');" 2>&1 || true
 echo "--- sender_acl ---"
-docker exec "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SHOW COLUMNS FROM sender_acl; SELECT * FROM sender_acl WHERE logged_in_as='admin@avaterra.pro';" 2>&1 || true
+docker exec "$MYSQL" mysql -u"$DBUSER" -p"$DBPASS" "$DBNAME" -e "SHOW COLUMNS FROM sender_acl; SELECT * FROM sender_acl WHERE logged_in_as='admin@avaterra-school.ru';" 2>&1 || true
 REMOTE

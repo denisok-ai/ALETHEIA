@@ -7,7 +7,7 @@ import { scanPublishBlockers } from '@/lib/content/quality-gates';
 import { titleProblems } from '@/lib/social/captions';
 import { VIDEO_CLIPS, buildVideoObject, clipPosterSrc, clipSrc, getClipsForPlacement } from '@/lib/content/videos';
 
-const BASE = 'https://avaterra.pro';
+const BASE = 'https://avaterra-school.ru';
 const ISO_WITH_MSK = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+03:00$/;
 const PRICE_OR_PROMISE = /₽|руб|цен[аеуы]|стоимост|лечит|вылеч|гарант|диагноз/i;
 
@@ -79,7 +79,7 @@ describe('JSON-LD VideoObject', () => {
       expect(ld.duration).toMatch(/^PT\d+S$/);
       expect(ld.duration).toBe(`PT${c.durationSec}S`);
       expect(ld.contentUrl).toBe(`${BASE}${clipSrc(c)}`);
-      expect(ld.contentUrl).toMatch(/^https:\/\/avaterra\.pro\/uploads\/clips\/[\w.-]+\.mp4$/);
+      expect(ld.contentUrl).toMatch(/^https:\/\/avaterra-school\.ru\/uploads\/clips\/[\w.-]+\.mp4$/);
       expect(ld.thumbnailUrl).toHaveLength(2);
       expect(ld.thumbnailUrl[0]).toBe(`${BASE}${clipPosterSrc(c, 'jpg')}`);
       expect(ld.thumbnailUrl[1]).toBe(`${BASE}${clipPosterSrc(c, 'webp')}`);

@@ -40,10 +40,10 @@ export function OutboundMailSettingsBlock({
   onMailTransportReadyChange?: (ready: boolean) => void;
 }) {
   const defaultPreset = (): OutboundMailPreset => ({
-    smtpHost: 'mail.avaterra.pro',
+    smtpHost: 'mail.avaterra-school.ru',
     smtpPort: '587',
-    senderExample: 'notifications@avaterra.pro',
-    notifyExample: 'admin@avaterra.pro',
+    senderExample: 'notifications@avaterra-school.ru',
+    notifyExample: 'admin@avaterra-school.ru',
   });
   const [mailPreset, setMailPreset] = useState<OutboundMailPreset>(defaultPreset);
 
@@ -66,7 +66,13 @@ export function OutboundMailSettingsBlock({
     if (!keys) return false;
     const transport = (envVars.email_transport || keys.email_transport || '').trim().toLowerCase();
     const effectiveTransport =
-      transport === '' || transport === 'auto' ? 'auto' : transport === 'resend' ? 'resend' : transport === 'smtp' ? 'smtp' : 'auto';
+      transport === '' || transport === 'auto'
+        ? 'auto'
+        : transport === 'resend'
+          ? 'resend'
+          : transport === 'smtp'
+            ? 'smtp'
+            : 'auto';
     const hasResendKey = keys.resend_api_key || envVars.resend_api_key.trim().length > 0;
     const smtpPwdOk = keys.smtp_password || envVars.smtp_password.trim().length > 0;
     const host = (envVars.smtp_host || keys.smtp_host || '').trim();
@@ -210,7 +216,10 @@ export function OutboundMailSettingsBlock({
     return (
       <div className="portal-card p-6">
         <div className="flex items-center gap-3 py-6">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--portal-accent)] border-t-transparent" aria-hidden />
+          <div
+            className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--portal-accent)] border-t-transparent"
+            aria-hidden
+          />
           <p className="text-sm text-[var(--portal-text-muted)]">Загрузка настроек почты…</p>
         </div>
       </div>
@@ -222,8 +231,8 @@ export function OutboundMailSettingsBlock({
       Транспорт, ключи и SMTP сохраняются в БД (приоритет над .env). Для <strong>встроенного почтового сервера</strong>{' '}
       (Mailcow, обычно хост вида <code className="rounded bg-[#F1EFEA] px-1">{mailPreset.smtpHost}</code>, порт{' '}
       {mailPreset.smtpPort}, STARTTLS) выберите «Только SMTP», если не хотите использовать Resend. В режиме «Авто» при
-      наличии <strong>действующего</strong> ключа Resend письма уйдут через Resend. Отправитель и тестовые письма — ниже;
-      для SMTP адрес отправителя должен быть тем же ящиком, что логин SMTP (см. docs/Env-Config.md).
+      наличии <strong>действующего</strong> ключа Resend письма уйдут через Resend. Отправитель и тестовые письма —
+      ниже; для SMTP адрес отправителя должен быть тем же ящиком, что логин SMTP (см. docs/Env-Config.md).
     </>
   );
 
@@ -236,7 +245,9 @@ export function OutboundMailSettingsBlock({
           <Label htmlFor="email_transport_select_outbound">Транспорт исходящей почты</Label>
           <select
             id="email_transport_select_outbound"
-            value={(envVars.email_transport || '').trim() === '' ? 'auto' : envVars.email_transport.trim().toLowerCase()}
+            value={
+              (envVars.email_transport || '').trim() === '' ? 'auto' : envVars.email_transport.trim().toLowerCase()
+            }
             onChange={(e) => {
               const v = e.target.value;
               setEnvVars((p) => ({ ...p, email_transport: v === 'auto' ? '' : v }));
@@ -349,13 +360,13 @@ export function OutboundMailSettingsBlock({
             />
             <div className="mt-2 space-y-1 rounded-lg border border-[#E8E4DE] bg-[#FAF9F7] px-3 py-2 text-xs text-[var(--portal-text-muted)] leading-relaxed">
               <p>
-                <strong>Почему поле пустое после сохранения:</strong> секрет хранится только на сервере в зашифрованном виде
-                и в браузер не передаётся. Если ниже указано «пароль уже сохранён», отправка использует сохранённое значение
-                — вводите текст только когда нужно <strong>заменить</strong> пароль.
+                <strong>Почему поле пустое после сохранения:</strong> секрет хранится только на сервере в зашифрованном
+                виде и в браузер не передаётся. Если ниже указано «пароль уже сохранён», отправка использует сохранённое
+                значение — вводите текст только когда нужно <strong>заменить</strong> пароль.
               </p>
               <p>
-                <strong>Встроенный SMTP (Mailcow):</strong> используйте пароль того же ящика, что и в поле «пользователь»
-                (как при входе в веб-почту или ящиках домена в этом портале).
+                <strong>Встроенный SMTP (Mailcow):</strong> используйте пароль того же ящика, что и в поле
+                «пользователь» (как при входе в веб-почту или ящиках домена в этом портале).
               </p>
               <p>
                 <strong>Внешний провайдер (Mail.ru и др.):</strong> обычно нужен{' '}
@@ -371,7 +382,8 @@ export function OutboundMailSettingsBlock({
               </p>
               {keys?.smtp_password === true ? (
                 <p className="font-medium text-green-800">
-                  ✓ Пароль приложения сохранён в базе — для теста нажмите «Отправить тестовое письмо» (поле можно не заполнять).
+                  ✓ Пароль приложения сохранён в базе — для теста нажмите «Отправить тестовое письмо» (поле можно не
+                  заполнять).
                 </p>
               ) : (
                 <p className="text-amber-900">

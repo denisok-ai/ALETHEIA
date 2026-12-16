@@ -3,10 +3,10 @@
  *
  * Формат — массив объектов:
  *   [{ "file": "2026-10-14-test.mp4", "title": "…", "body": "…", "ref": "tg-01",
- *      "scheduledAt": "2026-10-14 10:00", "url": "https://avaterra.pro/glossary/…" }]
+ *      "scheduledAt": "2026-10-14 10:00", "url": "https://avaterra-school.ru/glossary/…" }]
  * Без "file" запись — текстовый пост (SocialItem.kind 'news', без медиа): тогда "body" обязателен,
  * это и есть текст поста.
- * "url" необязателен: куда ведёт ссылка в подписи (абсолютный https-адрес на avaterra.pro, без метки ?ref=
+ * "url" необязателен: куда ведёт ссылка в подписи (абсолютный https-адрес на avaterra-school.ru, без метки ?ref=
  * — метку добавит сборка подписи). Без "url" ссылка ведёт на страницу практикума.
  * "postType" необязателен: тип поста из post_types avaterra.yaml (educational, pain, course…). По нему
  * проверяются окно длины и CTA (lib/social/post-checks.ts). Без него эти проверки пропускаются.
@@ -24,7 +24,7 @@ export type QueueEntry = {
   scheduledAt: Date;
   /** Необязательная строка хештегов; по умолчанию — из telegram-caption. */
   hashtags?: string;
-  /** Необязательная ссылка для подписи (https://avaterra.pro/…, без метки); по умолчанию — практикум. */
+  /** Необязательная ссылка для подписи (https://avaterra-school.ru/…, без метки); по умолчанию — практикум. */
   url?: string;
   /** Необязательный тип поста из post_types avaterra.yaml. */
   postType?: string;
@@ -36,10 +36,10 @@ export type QueueParseResult = {
 };
 
 /** Домен, на котором разрешены ссылки поста очереди. Иные домены — ошибка разбора. */
-export const QUEUE_URL_HOST = 'avaterra.pro';
+export const QUEUE_URL_HOST = 'avaterra-school.ru';
 
 /**
- * Проверка ссылки поста: абсолютный https-адрес на avaterra.pro без учётных данных.
+ * Проверка ссылки поста: абсолютный https-адрес на avaterra-school.ru без учётных данных.
  * Возвращает исходную строку (без изменений) или причину отказа.
  */
 export function checkQueueUrl(raw: string): { ok: true; url: string } | { ok: false; reason: string } {
@@ -47,7 +47,7 @@ export function checkQueueUrl(raw: string): { ok: true; url: string } | { ok: fa
   try {
     parsed = new URL(raw);
   } catch {
-    return { ok: false, reason: 'не абсолютный адрес (нужен https://avaterra.pro/…)' };
+    return { ok: false, reason: 'не абсолютный адрес (нужен https://avaterra-school.ru/…)' };
   }
   if (parsed.protocol !== 'https:') return { ok: false, reason: 'нужен https:// (http не принимаем)' };
   if (parsed.hostname.toLowerCase() !== QUEUE_URL_HOST) {
@@ -81,7 +81,7 @@ const REF_EXAMPLE: Readonly<Record<string, string>> = { telegram: 'Telegram ви
 /** Проверка структуры и путей. Подписи и БД проверяет вызывающий код. */
 export function parseQueueInput(
   raw: unknown,
-  opts: { mediaDir: string; networkCode?: 'telegram' | 'max'; postTypes?: readonly string[] },
+  opts: { mediaDir: string; networkCode?: 'telegram' | 'max'; postTypes?: readonly string[] }
 ): QueueParseResult {
   const networkCode = opts.networkCode ?? 'telegram';
   const errors: string[] = [];

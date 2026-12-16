@@ -37,14 +37,16 @@ function escapeHtml(t: string): string {
 }
 
 /** Отправить дожим и отметить `offerNudgedAt`. Одноразово, уважает отписку/оплату. */
-export async function sendOfferNudge(
-  lead: { id: number; telegramChatId: number | bigint | null; audience: string | null }
-): Promise<boolean> {
+export async function sendOfferNudge(lead: {
+  id: number;
+  telegramChatId: number | bigint | null;
+  audience: string | null;
+}): Promise<boolean> {
   if (!lead.telegramChatId) return false;
   const chatId = Number(lead.telegramChatId);
   try {
     const { siteUrl } = await getBotSiteSettings();
-    const base = (siteUrl || 'https://avaterra.pro').replace(/\/$/, '');
+    const base = (siteUrl || 'https://avaterra-school.ru').replace(/\/$/, '');
     const t = testimonialFor(lead.audience);
 
     const text = [

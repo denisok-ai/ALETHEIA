@@ -48,7 +48,7 @@ async function build({ slug, title }) {
     ${titleTspans(title, 90, 240, 76)}
   </text>
   <text x="90" y="560" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#856b92">Школа мышечного тестирования</text>
-  <text x="90" y="596" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold" fill="#ce8fb0">avaterra.pro</text>
+  <text x="90" y="596" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold" fill="#ce8fb0">avaterra-school.ru</text>
 </svg>`;
   await sharp(Buffer.from(svg)).png().toFile(`public/images/og/blog-${slug}.png`);
   console.log(`OK: public/images/og/blog-${slug}.png`);

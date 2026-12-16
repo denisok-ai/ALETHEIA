@@ -26,7 +26,7 @@ async function main() {
   const updateId = Math.floor(Date.now() / 1000);
 
   await timed('webhook_ack', async () => {
-    const res = await fetch('https://avaterra.pro/api/portal/telegram/webhook', {
+    const res = await fetch('https://avaterra-school.ru/api/portal/telegram/webhook', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

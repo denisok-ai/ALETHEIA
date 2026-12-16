@@ -11,7 +11,7 @@ import {
   type SitemapSource,
 } from '@/lib/seo/sitemap-entries';
 
-const BASE = 'https://avaterra.pro';
+const BASE = 'https://avaterra-school.ru';
 
 function fixture(over: Partial<SitemapSource> = {}): SitemapSource {
   return {

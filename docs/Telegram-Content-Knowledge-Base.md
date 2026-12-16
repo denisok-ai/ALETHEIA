@@ -43,7 +43,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 
 Основная цель сайта и контента — продавать курсы школы, объяснять подход, повышать доверие к автору и переводить читателя в заявку, оплату, консультацию или изучение программы.
 
-Домен проекта: `https://avaterra.pro`
+Домен проекта: `https://avaterra-school.ru`
 
 Ключевые направления:
 
@@ -113,7 +113,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 
 ## 5. Курс «Тело знает всё» / «Навыки мышечного тестирования»
 
-Страница курса: `https://avaterra.pro/course/navyki-myshechnogo-testirovaniya`
+Страница курса: `https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya`
 
 Короткое описание:
 
@@ -175,7 +175,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 
 ## 6. Курс «Пробуждение»
 
-Страница курса: `https://avaterra.pro/course/probuzhdenie`
+Страница курса: `https://avaterra-school.ru/course/probuzhdenie`
 
 Короткое описание:
 
@@ -375,7 +375,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 >
 > Вопрос на сегодня: в какой ситуации ваше тело уже давно говорит вам правду?
 >
-> Подробнее о курсе: `https://avaterra.pro/course/navyki-myshechnogo-testirovaniya`
+> Подробнее о курсе: `https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya`
 
 ### Шаблон 2. Пост через боль аудитории
 
@@ -395,7 +395,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 >
 > В курсе «Тело знает всё» мы учимся замечать такие заряды и проверять через тело, с какой темой они связаны.
 >
-> Если хочется понять свой организм глубже, посмотрите программу курса: `https://avaterra.pro/course/navyki-myshechnogo-testirovaniya`
+> Если хочется понять свой организм глубже, посмотрите программу курса: `https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya`
 
 ### Шаблон 3. FAQ-пост
 
@@ -417,7 +417,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 >
 > Это не медицинская диагностика и не замена врачу. Это инструмент самонаблюдения и работы со стрессом.
 >
-> Подробнее: `https://avaterra.pro/faq`
+> Подробнее: `https://avaterra-school.ru/faq`
 
 ### Шаблон 4. Пост о курсе
 
@@ -439,7 +439,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 >
 > Это не про «быстро починить себя». Это про навык, который постепенно становится способом внимательнее слышать тело.
 >
-> Программа курса: `https://avaterra.pro/course/navyki-myshechnogo-testirovaniya`
+> Программа курса: `https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya`
 
 ### Шаблон 5. Пост о Татьяне
 
@@ -458,7 +458,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 >
 > Для ученика это важно потому, что курс передаёт не теорию ради теории, а практический навык, собранный из многолетней работы с людьми.
 >
-> Познакомиться со школой: `https://avaterra.pro`
+> Познакомиться со школой: `https://avaterra-school.ru`
 
 ### Шаблон 6. Пост о «Пробуждении»
 
@@ -478,7 +478,7 @@ AVATERRA — phygital-школа прикладного мышечного те�
 >
 > Это не курс по мышечному тестированию. Это сопровождение в практиках осознанности: короткие ежедневные действия, работа в чате и живые эфиры.
 >
-> Страница курса: `https://avaterra.pro/course/probuzhdenie`
+> Страница курса: `https://avaterra-school.ru/course/probuzhdenie`
 
 ---
 
@@ -529,26 +529,26 @@ AVATERRA — phygital-школа прикладного мышечного те�
 
 CTA на курс «Тело знает всё»:
 
-- Программа курса: `https://avaterra.pro/course/navyki-myshechnogo-testirovaniya`
+- Программа курса: `https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya`
 - Если хотите освоить мышечное тестирование как навык, начните со страницы курса.
 - На курсе мы разбираем подход пошагово: от сверки баланса до работы с эмоциями и зарядом.
 
 CTA на курс «Пробуждение»:
 
-- Страница курса: `https://avaterra.pro/course/probuzhdenie`
+- Страница курса: `https://avaterra-school.ru/course/probuzhdenie`
 - Если сейчас важнее вернуться к себе и выйти из автопилота, посмотрите программу «Пробуждение».
 
 CTA на FAQ:
 
-- Частые вопросы собраны здесь: `https://avaterra.pro/faq`
+- Частые вопросы собраны здесь: `https://avaterra-school.ru/faq`
 
 CTA на каталог:
 
-- Каталог программ: `https://avaterra.pro/store`
+- Каталог программ: `https://avaterra-school.ru/store`
 
 CTA на поддержку:
 
-- По организационным вопросам можно написать: `support@avaterra.pro`
+- По организационным вопросам можно написать: `support@avaterra-school.ru`
 
 ---
 
@@ -614,9 +614,9 @@ CTA на поддержку:
 
 ## 15. Быстрые ссылки
 
-- Главная: `https://avaterra.pro`
-- Курс «Тело знает всё» / «Навыки мышечного тестирования»: `https://avaterra.pro/course/navyki-myshechnogo-testirovaniya`
-- Курс «Пробуждение»: `https://avaterra.pro/course/probuzhdenie`
-- FAQ: `https://avaterra.pro/faq`
-- Каталог: `https://avaterra.pro/store`
-- Поддержка: `support@avaterra.pro`
+- Главная: `https://avaterra-school.ru`
+- Курс «Тело знает всё» / «Навыки мышечного тестирования»: `https://avaterra-school.ru/course/navyki-myshechnogo-testirovaniya`
+- Курс «Пробуждение»: `https://avaterra-school.ru/course/probuzhdenie`
+- FAQ: `https://avaterra-school.ru/faq`
+- Каталог: `https://avaterra-school.ru/store`
+- Поддержка: `support@avaterra-school.ru`

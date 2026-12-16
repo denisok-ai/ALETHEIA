@@ -19,7 +19,7 @@ function escapeXml(s: string): string {
  */
 export async function GET() {
   const settings = await getSystemSettings();
-  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const channelLink = `${base}/blog`;
 
   type FeedItem = { title: string; link: string; date: Date; description: string };

@@ -32,7 +32,10 @@ function generatePassword(): string {
   for (let i = 0; i < 10; i++) {
     p += all[randomBytes(1)[0] % all.length];
   }
-  return p.split('').sort(() => (randomBytes(1)[0] & 1 ? 1 : -1)).join('');
+  return p
+    .split('')
+    .sort(() => (randomBytes(1)[0] & 1 ? 1 : -1))
+    .join('');
 }
 
 function normalizeEmail(email: string): string {
@@ -77,10 +80,7 @@ async function main() {
       console.error(`Курс с «${courseSearch}» в названии не найден`);
       process.exit(1);
     }
-    course =
-      matches.find((c) => c.price === amount) ??
-      matches.find((c) => c.status === 'published') ??
-      matches[0];
+    course = matches.find((c) => c.price === amount) ?? matches.find((c) => c.status === 'published') ?? matches[0];
     if (matches.length > 1) {
       console.log('Найдено несколько курсов, выбран:', course.title, `(${course.id})`);
       console.log('Все совпадения:', matches.map((c) => `${c.id}: ${c.title} (${c.price ?? '—'} ₽)`).join('; '));
@@ -107,25 +107,29 @@ async function main() {
   }
 
   const settings = await getSystemSettings();
-  const siteUrl = (settings.site_url || 'https://avaterra.pro').replace(/\/$/, '');
+  const siteUrl = (settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
   const portalTitle = settings.portal_title || 'AVATERRA';
-  const supportEmail = settings.resend_notify_email?.trim() || 'info@avaterra.pro';
+  const supportEmail = settings.resend_notify_email?.trim() || 'info@avaterra-school.ru';
   const loginUrl = `${siteUrl}/login`;
   const portalUrl = `${siteUrl}/portal`;
   const coursesUrl = `${siteUrl}/portal/courses`;
 
   if (dryRun) {
-    console.log(JSON.stringify({
-      dryRun: true,
-      email,
-      displayName,
-      course,
-      service,
-      tariffId,
-      existingUser: existingUser
-        ? { id: existingUser.id, enrolled: existingUser.enrollments.length > 0 }
-        : null,
-    }, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          dryRun: true,
+          email,
+          displayName,
+          course,
+          service,
+          tariffId,
+          existingUser: existingUser ? { id: existingUser.id, enrolled: existingUser.enrollments.length > 0 } : null,
+        },
+        null,
+        2
+      )
+    );
     await prisma.$disconnect();
     return;
   }

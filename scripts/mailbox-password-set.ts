@@ -3,12 +3,12 @@
  *
  * Варианты:
  *   A) Полная логика как в админке — Mailcow API + БД (режим mailcow):
- *        MAILBOX_NEW_PASSWORD='...' npx tsx scripts/mailbox-password-set.ts --email admin@avaterra.pro
+ *        MAILBOX_NEW_PASSWORD='...' npx tsx scripts/mailbox-password-set.ts --email admin@avaterra-school.ru
  *   B) Только БД — если пароль на Dovecot/Mailcow уже выставлен вручную:
- *        MAILBOX_NEW_PASSWORD='...' npx tsx scripts/mailbox-password-set.ts --email admin@avaterra.pro --db-only
+ *        MAILBOX_NEW_PASSWORD='...' npx tsx scripts/mailbox-password-set.ts --email admin@avaterra-school.ru --db-only
  *
  * На VPS из каталога приложения (где есть .env с DATABASE_URL и NEXTAUTH_SECRET):
- *   cd /opt/ALETHEIA && MAILBOX_NEW_PASSWORD='...' npx tsx scripts/mailbox-password-set.ts --email admin@avaterra.pro --db-only
+ *   cd /opt/ALETHEIA && MAILBOX_NEW_PASSWORD='...' npx tsx scripts/mailbox-password-set.ts --email admin@avaterra-school.ru --db-only
  *
  * Пароль берётся из переменной MAILBOX_NEW_PASSWORD (рекомендуется), либо из аргумента --password (осторожно: попадает в history shell).
  */

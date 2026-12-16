@@ -52,7 +52,7 @@ m = EmailMessage()
 m["From"] = f"AVATERRA сторож <{env['MAIL_SMTP_USER']}>"
 m["To"] = os.environ["TO"]; m["Subject"] = os.environ["SUBJ"]
 m.set_content(os.environ["BODY"])
-with smtplib.SMTP(env.get("MAIL_SMTP_HOST", "mail.avaterra.pro"), int(env.get("MAIL_SMTP_PORT", "587")), timeout=30) as s:
+with smtplib.SMTP(env.get("MAIL_SMTP_HOST", "mail.avaterra-school.ru"), int(env.get("MAIL_SMTP_PORT", "587")), timeout=30) as s:
     s.starttls(context=ssl.create_default_context())
     s.login(env["MAIL_SMTP_USER"], env["MAIL_SMTP_PASSWORD"])
     s.send_message(m)
@@ -60,7 +60,7 @@ EOF
 }
 
 details() {
-  echo "Сервер: AVATERRA 95.181.224.70 (avaterra.pro)"
+  echo "Сервер: AVATERRA 95.181.224.70 (avaterra-school.ru)"
   echo "Неудачных проверок подряд: $fails (раз в 2 минуты)"
   echo "Текущий адрес VPN: $HOST → $(current_ip)"
   for ip in $CANDIDATES; do
