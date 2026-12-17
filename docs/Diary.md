@@ -2,6 +2,26 @@
 
 Подробный дневник наблюдений: технические решения, проблемы и их решения. Обеспечивает преемственность для разных разработчиков.
 
+## 2026-12-17 — почтовые ящики переехали на avaterra-school.ru
+
+- **Что было.** После 16.12 avaterra-school.ru был alias-доменом avaterra.pro: ящики жили на старом домене, вход — старыми
+  адресами. Владелец попросил перенести сервер и ящики целиком.
+- **Как сделано (mailcow API + doveadm, без простоя приёма дольше минуты).** Бэкап `/root/backups/mail-domain-20261217-1507`
+  (дамп БД mailcow, tar vmail, ключи DKIM из redis). alias-домен снят → avaterra-school.ru добавлен как обычный домен с теми
+  же лимитами; ключ DKIM сохранился (селектор dkim, DNS не трогали). Пять ящиков (admin, info, support, tatyana, yarik)
+  созданы заново, хэши паролей скопированы SQL-ом из старых — **пароли прежние**. Почта перенесена
+  `doveadm import -s` (письма зашифрованы глобальным ключом mail_crypt — импорт его понимает); 140 писем, счётчики совпали,
+  UIDNEXT INBOX совпал со старым — поэтому InboundMailbox.lastUid не сбрасывали. Алиасы notifications@ и dmarc@ → admin@,
+  sender_acl admin@ на @avaterra-school.ru и @avaterra.pro. Затем старые ящики, алиасы и домен avaterra.pro удалены,
+  avaterra.pro добавлен alias-доменом к avaterra-school.ru — письма на старые адреса (в т.ч. логины пользователей портала
+  @avaterra.pro) приходят в новые ящики.
+- **Приложение.** .env MAIL_DOMAIN, MAIL_SMTP_USER → avaterra-school.ru; SystemSetting smtp_user; InboundMailbox.username и
+  DomainMailbox.email/domain → новые адреса. Бэкап `/root/backups/mail-domain-app-20261217-1509`. Проверено: отправка
+  (sasl_username=admin@avaterra-school.ru), приём на старый адрес через alias-домен, inmail-sync всех 5 ящиков ok,
+  самопроверка OK, prod-verify «Всё в порядке».
+- **Почтовые программы** (телефон, Thunderbird и т.п.) надо перенастроить: сервер mail.avaterra-school.ru (IMAP 993, SMTP 587),
+  логин — полный новый адрес, пароль прежний. Старые настройки и так не работали с 13.12 (mail.avaterra.pro снаружи не резолвится).
+
 ## 2026-12-16 — переезд на avaterra-school.ru
 
 - **Причина.** avaterra.pro истёк 13.12.2026, nic.ru просил за продление ~15 000 ₽ (домен .pro в auto-renew period у RU-CENTER).
