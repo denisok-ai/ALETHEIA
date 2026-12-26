@@ -111,6 +111,7 @@
 | `telegram-webhook-health.sh`    | Мониторинг Telegram на VPS: прокси для исходящих (бот — long-polling, webhook не используется). |
 | `tg-tunnel-watchdog.sh`         | Сторож туннеля Telegram на проде AVATERRA (tg-tunnel-watchdog.timer, раз в 2 минуты, от root).  |
 | `uptime-watchdog.sh`            | Независимый сторож доступности сайта.                                                           |
+| `external-uptime-check.sh` | Внешний сторож сайта: работает на сервере Oprosly, тревога в Telegram владельцу. |
 
 ## Почта и Mailcow (9)
 
