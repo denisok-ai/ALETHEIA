@@ -137,6 +137,12 @@ async function main() {
     details: sitemapIssues,
   });
 
+  // Без карты сайта проверять нечего: дальше все строки дали бы «OK» на нуле страниц (так было 14 и 21.12).
+  if (!urls.length) {
+    console.error(`Сайт не проверен: ${sitemapIssues.join('; ')}. Отчёт не создан.`);
+    process.exit(2);
+  }
+
   const lm = lastmodStats(entries, new Date());
   const lmDates = Object.entries(lm.byDate).sort((a, b) => b[1] - a[1]);
   const lmDetails: string[] = [];
