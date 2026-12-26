@@ -4,7 +4,9 @@ import { getAnalyticsConfig } from '@/lib/site-analytics';
 /**
  * Google Analytics 4 + Microsoft Clarity — «иностранные» счётчики.
  *
- * Подключены по решению владельца от 12.08.2026 (риск по 152-ФЗ принят явно).
+ * ОТКЛЮЧЕНЫ 26.12.2026 решением владельца (152-ФЗ, трансграничная передача): ID убраны из сборки
+ * (.github/workflows/deploy.yml) и из .env сервера, домены — из CSP (lib/csp.ts). Возвращать только
+ * после уведомления Роскомнадзора и правки /privacy.
  * Грузятся только в production и только если заданы ID:
  *   NEXT_PUBLIC_GA_MEASUREMENT_ID  (формат G-XXXXXXXXXX)
  *   NEXT_PUBLIC_CLARITY_PROJECT_ID (короткий буквенно-цифровой)
@@ -27,11 +29,7 @@ export function SiteAnalytics() {
     <>
       {ga ? (
         <>
-          <Script
-            id="ga-src"
-            src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}
-            strategy="afterInteractive"
-          />
+          <Script id="ga-src" src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
           <Script id="ga-init" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga}');`}
           </Script>

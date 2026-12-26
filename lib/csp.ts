@@ -13,20 +13,15 @@
  *
  * Домены аналитики в script-src ОБЯЗАТЕЛЬНЫ: CSP от 10.07.2026 молча
  * заблокировала загрузку скрипта Яндекс.Метрики (счётчик 108390990 показывал
- * нули весь июль). mc.yandex.com — зеркало tag.js; GA (googletagmanager.com) и
- * Clarity (clarity.ms) — включены 12.08.2026. Без этих доменов CSP молча режет
- * счётчики. worker-src blob: — вебвизор Метрики пишет сессии через blob-worker.
+ * нули весь июль). mc.yandex.com — зеркало tag.js. Google Analytics и Clarity
+ * отключены 26.12.2026 (152-ФЗ, решение владельца) — их доменов здесь нет намеренно. worker-src blob: — вебвизор Метрики пишет сессии через blob-worker.
  */
 
-const ANALYTICS_SCRIPT_SRC =
-  'https://mc.yandex.ru https://mc.yandex.com https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms https://scripts.clarity.ms';
+const ANALYTICS_SCRIPT_SRC = 'https://mc.yandex.ru https://mc.yandex.com';
 
 /** Маршруты, где контент легитимно вызывает eval() (SCORM-плеер и пакеты курсов). */
 export function pathNeedsUnsafeEval(pathname: string): boolean {
-  return (
-    /^\/portal\/student\/courses\/[^/]+\/play(?:\/|$)/.test(pathname) ||
-    pathname.startsWith('/uploads/scorm/')
-  );
+  return /^\/portal\/student\/courses\/[^/]+\/play(?:\/|$)/.test(pathname) || pathname.startsWith('/uploads/scorm/');
 }
 
 /** Боевая (enforcing) политика. unsafe-eval — только в dev или на SCORM-маршрутах. */

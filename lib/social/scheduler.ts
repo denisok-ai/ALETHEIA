@@ -30,6 +30,7 @@ import * as telegram from './connectors/telegram';
 import { DEFAULT_SOCIAL_MEDIA_DIR, resolveSocialMediaPath } from './media-path';
 import { mskDayBounds } from './moscow-day';
 import { trackedUrl } from './refs';
+import { telegramAdBlock } from './telegram-ad-guard';
 import { SCHOOL_COURSE_URL } from './telegram-caption';
 
 export const PAUSE_ALL_RULE = 'paused_all';
@@ -76,10 +77,7 @@ export function emptyReport(): TickReport {
   return { published: [], failed: [], held: [], stopped: [], recovered: [] };
 }
 
-type Claim =
-  | { kind: 'claimed'; post: SocialPost & { item: SocialItem } }
-  | { kind: 'day_taken' }
-  | { kind: 'lost' };
+type Claim = { kind: 'claimed'; post: SocialPost & { item: SocialItem } } | { kind: 'day_taken' } | { kind: 'lost' };
 
 function errorText(e: unknown): string {
   return (e instanceof Error ? e.message : String(e)).slice(0, 500);
@@ -139,7 +137,8 @@ async function recoverStalePosts(now: Date, report: TickReport): Promise<void> {
       data: {
         status: 'failed',
         publishedAt: null,
-        error: 'Публикация прервана (пост завис в статусе publishing). Возможно, он уже в канале: проверьте канал, повтор — вручную.',
+        error:
+          'Публикация прервана (пост завис в статусе publishing). Возможно, он уже в канале: проверьте канал, повтор — вручную.',
         updatedAt: now,
       },
     });
@@ -167,7 +166,7 @@ function readyPostLink(post: SocialPost & { item: SocialItem }): string {
 export function readyPostLines(
   net: { code: string; title: string },
   post: SocialPost & { item: SocialItem },
-  mediaDir: string,
+  mediaDir: string
 ): string[] {
   const lines = [
     `Площадка: ${net.title} (${net.code})`,
@@ -192,7 +191,7 @@ async function sendReadyPost(
   post: SocialPost & { item: SocialItem },
   now: Date,
   mediaDir: string,
-  report: TickReport,
+  report: TickReport
 ): Promise<void> {
   try {
     const res = await notifyAdminsTelegram('social_ready_post', readyPostLines(net, post, mediaDir));
@@ -200,7 +199,7 @@ async function sendReadyPost(
       throw new Error(
         res.skipped
           ? 'готовый пост не отправлен: не заданы chat ID админов'
-          : 'готовый пост не отправлен: Telegram не доставил сообщение администраторам',
+          : 'готовый пост не отправлен: Telegram не доставил сообщение администраторам'
       );
     }
     await prisma.socialPost.update({
@@ -227,7 +226,7 @@ async function publishClaimed(
   post: SocialPost & { item: SocialItem },
   now: Date,
   mediaDir: string,
-  report: TickReport,
+  report: TickReport
 ): Promise<void> {
   if (net.mode === 'ready_post') {
     await sendReadyPost(net, post, now, mediaDir, report);
@@ -267,7 +266,7 @@ async function handlePublishError(
   post: SocialPost & { item: SocialItem },
   e: unknown,
   now: Date,
-  report: TickReport,
+  report: TickReport
 ): Promise<void> {
   // Лимит площадки: это не ошибка поста. Попытку не засчитываем, пост ждёт следующего прохода.
   if (e instanceof SocialPublishError && e.kind === 'flood') {
@@ -328,7 +327,7 @@ async function tickNetwork(
   net: { id: number; code: string; title: string; chatId: string | null; mode: string },
   now: Date,
   mediaDir: string,
-  report: TickReport,
+  report: TickReport
 ): Promise<void> {
   // chat id нужен только для публикации через API; готовому посту владельцу он не нужен.
   if (net.mode === 'auto' && !net.chatId) {
@@ -343,9 +342,21 @@ async function tickNetwork(
       item: { status: 'ready' },
     },
     orderBy: [{ scheduledAt: 'asc' }, { id: 'asc' }],
-    select: { id: true },
+    select: { id: true, caption: true },
   });
   if (!due) return;
+
+  const adBlock = net.code === 'telegram' ? telegramAdBlock(due.caption, now) : null;
+  if (adBlock) {
+    // В черновик, а не «ждёт»: иначе пост навсегда закрыл бы очередь остальным.
+    await prisma.socialPost.updateMany({
+      where: { id: due.id, status: 'scheduled' },
+      data: { status: 'draft', error: adBlock, updatedAt: now },
+    });
+    report.held.push(`${net.code}: пост ${due.id} снят в черновики — ${adBlock}`);
+    await alertOwner([`Пост ${due.id} не опубликован и возвращён в черновики: ${adBlock}.`]);
+    return;
+  }
 
   const claim = await claimPost(net.code, due.id, now);
   if (claim.kind === 'day_taken') {

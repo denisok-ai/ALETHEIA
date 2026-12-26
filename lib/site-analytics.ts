@@ -1,6 +1,6 @@
 /**
- * Идентификаторы аналитики. GA4 и Clarity подключает components/SiteAnalytics.tsx (в layout, только в production
- * и только при заданном ID). Яндекс.Метрика — безусловно через components/YandexMetrika.tsx (решение владельца от 24.07.2026).
+ * Идентификаторы аналитики. GA4 и Clarity отключены 26.12.2026 (152-ФЗ, решение владельца): ID в сборку не передаются,
+ * домены убраны из CSP. Код components/SiteAnalytics.tsx без ID ничего не грузит. Яндекс.Метрика — безусловно через components/YandexMetrika.tsx (решение владельца от 24.07.2026).
  */
 export function getAnalyticsConfig() {
   const enabled = process.env.NODE_ENV === 'production';

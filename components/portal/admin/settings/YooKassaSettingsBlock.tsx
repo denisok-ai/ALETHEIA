@@ -207,7 +207,7 @@ export function YooKassaSettingsBlock() {
             <option value="yookassa">ЮKassa</option>
           </select>
           <p className="mt-1 text-xs text-[var(--portal-text-muted)]">
-            При выбранной ЮKassa мониторинг PayKeeper не выполняет проверку доступности PayKeeper.
+            Мониторинг проверяет выбранную кассу и сообщает владельцу о сбоях.
           </p>
         </div>
 

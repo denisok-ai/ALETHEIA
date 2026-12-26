@@ -2,7 +2,10 @@
  * Cron: проактивный мониторинг доступности PayKeeper (инцидент 16.07.2026 —
  * PayKeeper не отвечал ~7 минут, клиенты не могли оплатить, узнали от клиентов).
  *
- * Пробник: принудительное обновление токена (GET /info/settings/token/ с basic auth) —
+ * С 26.12.2026 следит за тем провайдером, через который идёт оплата: для ЮKassa — GET /me
+ * (доступность, ключ, статус магазина). Имя маршрута прежнее: его знают cron и сторож.
+ *
+ * Пробник PayKeeper: принудительное обновление токена (GET /info/settings/token/ с basic auth) —
  * проверяет DNS, TLS, доступность и авторизацию одним лёгким запросом.
  * Алерты в Telegram админам: при падении, при восстановлении (с длительностью),
  * повторное напоминание не чаще раза в час. Состояние — в SystemSetting.
@@ -16,13 +19,16 @@ import { markCronOk } from '@/lib/cron-heartbeat';
 import { getPaymentsMode, getPaymentsProvider } from '@/lib/payments/checkout-request';
 import { getPayKeeperConfigFromSettings } from '@/lib/paykeeper';
 import { refreshPayKeeperToken } from '@/lib/paykeeper/http';
+import { getYooKassaConfigFromSettings } from '@/lib/yookassa/config';
+import { probeYooKassa } from '@/lib/yookassa/health';
 import { notifyAdminsTelegramAsync } from '@/lib/telegram-admin-notify';
 import { writePaykeeperIntegrationLog } from '@/lib/paykeeper-integration-log';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-const STATE_KEY = 'paykeeper_health_state';
+/** Отдельное состояние на провайдера: смена кассы не должна давать ложное «восстановилась». */
+const STATE_KEYS = { yookassa: 'yookassa_health_state', paykeeper: 'paykeeper_health_state' } as const;
 /** Повторное «всё ещё лежит» — не чаще раза в час */
 const REMIND_MS = 60 * 60 * 1000;
 
@@ -35,8 +41,8 @@ type HealthState = {
   lastError?: string;
 };
 
-async function readState(): Promise<HealthState | null> {
-  const row = await prisma.systemSetting.findUnique({ where: { key: STATE_KEY } });
+async function readState(stateKey: string): Promise<HealthState | null> {
+  const row = await prisma.systemSetting.findUnique({ where: { key: stateKey } });
   if (!row?.value) return null;
   try {
     return JSON.parse(row.value) as HealthState;
@@ -45,11 +51,11 @@ async function readState(): Promise<HealthState | null> {
   }
 }
 
-async function writeState(state: HealthState): Promise<void> {
+async function writeState(stateKey: string, state: HealthState): Promise<void> {
   await prisma.systemSetting.upsert({
-    where: { key: STATE_KEY },
+    where: { key: stateKey },
     update: { value: JSON.stringify(state) },
-    create: { key: STATE_KEY, value: JSON.stringify(state), category: 'payments' },
+    create: { key: stateKey, value: JSON.stringify(state), category: 'payments' },
   });
 }
 
@@ -71,64 +77,62 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: true, skipped: 'payments_mode=request' });
   }
 
-  // Провайдер ЮKassa: PayKeeper не используется, его недоступность не авария приёма оплаты.
-  if ((await getPaymentsProvider()) === 'yookassa') {
-    await markCronOk('paykeeper-health');
-    return NextResponse.json({ ok: true, skipped: 'payments_provider=yookassa' });
-  }
+  const isYooKassa = (await getPaymentsProvider()) === 'yookassa';
+  const label = isYooKassa ? 'ЮKassa' : 'PayKeeper';
+  const stateKey = isYooKassa ? STATE_KEYS.yookassa : STATE_KEYS.paykeeper;
 
-  const cfg = await getPayKeeperConfigFromSettings();
-  if (!cfg?.server) {
+  const yooCfg = isYooKassa ? await getYooKassaConfigFromSettings() : null;
+  const payCfg = isYooKassa ? null : await getPayKeeperConfigFromSettings();
+  const probe = yooCfg ? () => probeYooKassa(yooCfg) : payCfg?.server ? () => refreshPayKeeperToken(payCfg) : null;
+  if (!probe) {
     // «Не настроен» — это тоже отказ мониторинга, а не нейтральное состояние.
     // Раньше здесь молча возвращался 503: если админ очистил или сломал
     // настройки PayKeeper, пробник переставал работать, в логе cron копились
     // ошибки, но Telegram-алерта не было — то есть мониторинг платежей
     // выключался ровно тем же способом, от которого он должен защищать.
-    const msg = 'Мониторинг PayKeeper не работает: настройки не заданы или повреждены.';
+    const msg = `Мониторинг ${label} не работает: настройки не заданы или повреждены.`;
     console.error(`[paykeeper-health] ${msg}`);
     // Частота — через тот же механизм состояния, что и остальные алерты этого
     // маршрута: иначе при незаданных настройках админам шло бы по сообщению
     // каждые 5 минут, и такие тревоги быстро перестают читать.
-    const prev = await readState();
+    const prev = await readState(stateKey);
     const nowIso = new Date().toISOString();
     const shouldAlert =
-      prev?.status !== 'fail' ||
-      !prev.lastAlertAt ||
-      Date.now() - new Date(prev.lastAlertAt).getTime() >= REMIND_MS;
+      prev?.status !== 'fail' || !prev.lastAlertAt || Date.now() - new Date(prev.lastAlertAt).getTime() >= REMIND_MS;
     if (shouldAlert) {
       notifyAdminsTelegramAsync('paykeeper_webhook_error', [
         msg,
-        'Проверьте Портал → Настройки → PayKeeper. Пока настроек нет, сбои приёма оплаты не отслеживаются.',
+        `Проверьте Портал → Настройки → ${label}. Пока настроек нет, сбои приёма оплаты не отслеживаются.`,
       ]);
     }
-    await writeState({
+    await writeState(stateKey, {
       status: 'fail',
       since: prev?.status === 'fail' ? prev.since : nowIso,
       lastAlertAt: shouldAlert ? nowIso : prev?.lastAlertAt,
       lastError: 'not_configured',
     });
-    return NextResponse.json({ ok: false, error: 'PayKeeper не настроен' }, { status: 503 });
+    return NextResponse.json({ ok: false, error: `${label}: нет настроек` }, { status: 503 });
   }
 
   const t0 = Date.now();
   let ok = false;
   let errMsg = '';
   try {
-    await refreshPayKeeperToken(cfg);
+    await probe();
     ok = true;
   } catch (e) {
     errMsg = e instanceof Error ? e.message : String(e);
   }
   const latencyMs = Date.now() - t0;
 
-  const prev = await readState();
+  const prev = await readState(stateKey);
   const nowIso = new Date().toISOString();
 
   if (ok) {
     if (prev?.status === 'fail') {
       // Восстановление
       notifyAdminsTelegramAsync('paykeeper_webhook_error', [
-        '✅ PayKeeper снова доступен',
+        `✅ ${label}: приём оплаты снова работает`,
         `Простой: ${humanDuration(prev.since)}`,
         `Ответ за ${latencyMs} мс`,
       ]);
@@ -136,11 +140,11 @@ export async function GET(request: NextRequest) {
         direction: 'outbound',
         event: 'health.recovered',
         status: 'success',
-        message: `PayKeeper восстановился после ${humanDuration(prev.since)}`,
+        message: `${label}: восстановление после ${humanDuration(prev.since)}`,
       });
     }
     if (prev?.status !== 'ok') {
-      await writeState({ status: 'ok', since: nowIso });
+      await writeState(stateKey, { status: 'ok', since: nowIso });
     }
     await markCronOk('paykeeper-health');
     return NextResponse.json({ ok: true, latencyMs });
@@ -154,13 +158,13 @@ export async function GET(request: NextRequest) {
   if (shouldAlert) {
     notifyAdminsTelegramAsync('paykeeper_webhook_error', [
       isNewOutage
-        ? '🔴 PayKeeper недоступен — клиенты не смогут оплатить'
-        : `🔴 PayKeeper всё ещё недоступен (${humanDuration(prev!.since)})`,
+        ? `🔴 ${label} не отвечает — клиенты не смогут оплатить`
+        : `🔴 ${label} всё ещё не отвечает (${humanDuration(prev!.since)})`,
       `Ошибка: ${errMsg.slice(0, 200)}`,
-      'Проверка: страница оплаты и статус PayKeeper',
+      `Проверка: страница оплаты и кабинет ${label}`,
     ]);
   }
-  await writeState({
+  await writeState(stateKey, {
     status: 'fail',
     since: isNewOutage ? nowIso : prev!.since,
     lastAlertAt: shouldAlert ? nowIso : prev?.lastAlertAt,

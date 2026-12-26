@@ -8,7 +8,13 @@ import { trackGa4Lead } from '@/lib/analytics-events';
 
 interface CheckoutData {
   status: string;
-  product: { name: string; description: string | null; priceRub: number; installmentEnabled: boolean; maxInstallments: number };
+  product: {
+    name: string;
+    description: string | null;
+    priceRub: number;
+    installmentEnabled: boolean;
+    maxInstallments: number;
+  };
   clientEmail: string | null;
   clientName: string | null;
 }
@@ -88,9 +94,7 @@ export default function PayCheckoutPage() {
         >
           <div className="text-5xl mb-4">⏰</div>
           <h1 className="text-xl font-semibold text-[#2D1B4E] mb-2">Срок действия ссылки истёк</h1>
-          <p className="text-gray-600 mb-6">
-            Пожалуйста, запросите новую ссылку у менеджера.
-          </p>
+          <p className="text-gray-600 mb-6">Пожалуйста, запросите новую ссылку у менеджера.</p>
           <button
             onClick={() => router.push('/')}
             className="px-6 py-3 bg-[#2D1B4E] text-white rounded-lg hover:bg-[#1a1030] transition-colors"
@@ -112,9 +116,7 @@ export default function PayCheckoutPage() {
         >
           <div className="text-5xl mb-4">✅</div>
           <h1 className="text-xl font-semibold text-[#2D1B4E] mb-2">Оплачено</h1>
-          <p className="text-gray-600 mb-6">
-            Оплата по услуге «{data.product.name}» успешно получена.
-          </p>
+          <p className="text-gray-600 mb-6">Оплата по услуге «{data.product.name}» успешно получена.</p>
           <button
             onClick={() => router.push('/')}
             className="px-6 py-3 bg-[#2D1B4E] text-white rounded-lg hover:bg-[#1a1030] transition-colors"
@@ -172,18 +174,12 @@ export default function PayCheckoutPage() {
         <div className="flex justify-center mb-6">
           <Image src="/images/LOGO.png" alt="АВАТЕРРА" width={120} height={40} />
         </div>
-        <h1 className="text-xl font-semibold text-[#2D1B4E] mb-2 text-center">
-          {data.product.name}
-        </h1>
+        <h1 className="text-xl font-semibold text-[#2D1B4E] mb-2 text-center">{data.product.name}</h1>
         {data.product.description && (
-          <p className="text-gray-600 mb-4 text-center text-sm">
-            {data.product.description}
-          </p>
+          <p className="text-gray-600 mb-4 text-center text-sm">{data.product.description}</p>
         )}
         <div className="bg-[#F6F4F9] rounded-xl p-4 mb-6 text-center">
-          <span className="text-3xl font-bold text-[#2D1B4E]">
-            {data.product.priceRub.toLocaleString('ru-RU')} ₽
-          </span>
+          <span className="text-3xl font-bold text-[#2D1B4E]">{data.product.priceRub.toLocaleString('ru-RU')} ₽</span>
         </div>
         <div className="space-y-4 mb-6">
           <div>
@@ -234,14 +230,13 @@ export default function PayCheckoutPage() {
             </div>
             {installmentParts > 0 && (
               <p className="text-xs text-gray-500 mt-2">
-                Первый платёж: {Math.ceil(data.product.priceRub / installmentParts)} ₽, затем {installmentParts - 1} ежемесячных списания
+                Первый платёж: {Math.ceil(data.product.priceRub / installmentParts)} ₽, затем {installmentParts - 1}{' '}
+                ежемесячных списания
               </p>
             )}
           </div>
         )}
-        {error && (
-          <p className="text-red-500 text-sm mb-4 text-center">{error}</p>
-        )}
+        {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
         <button
           onClick={handlePay}
           disabled={paying}
@@ -249,9 +244,7 @@ export default function PayCheckoutPage() {
         >
           {paying ? 'Перенаправление…' : 'Оплатить'}
         </button>
-        <p className="text-xs text-gray-400 text-center mt-4">
-          Безопасная оплата через PayKeeper
-        </p>
+        <p className="text-xs text-gray-400 text-center mt-4">Безопасная оплата через ЮKassa</p>
       </motion.div>
     </div>
   );

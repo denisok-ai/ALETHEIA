@@ -17,6 +17,7 @@ import { prisma } from '@/lib/db';
 import { sendTelegramMessageWithResult } from '@/lib/telegram';
 import { getChannelBotToken } from '@/lib/telegram-channel-bot';
 import { notifyAdminsTelegramAsync } from '@/lib/telegram-admin-notify';
+import { telegramAdBlock } from '@/lib/social/telegram-ad-guard';
 import { getContentConfig } from './config';
 
 const ANNOUNCED_KEY = 'blog_announced_slugs';
@@ -47,7 +48,7 @@ function escapeHtml(s: string): string {
 
 export type BlogAnnounceResult = {
   ok: boolean;
-  skipped?: 'disabled' | 'paused' | 'no_channel' | 'nothing_to_announce';
+  skipped?: 'disabled' | 'paused' | 'no_channel' | 'nothing_to_announce' | 'telegram_ad';
   slug?: string;
   dryRun?: boolean;
   error?: string;
@@ -85,6 +86,12 @@ export async function announceNextBlogPost(opts?: { dryRun?: boolean }): Promise
     '',
     `Читать на сайте: ${url}`,
   ].join('\n');
+
+  if (telegramAdBlock(text, new Date())) {
+    // Отмечаем как обработанную: иначе она навсегда остановит очередь анонсов.
+    if (!opts?.dryRun) await writeAnnounced([...announced, post.slug]);
+    return { ok: true, skipped: 'telegram_ad', slug: post.slug };
+  }
 
   if (opts?.dryRun) return { ok: true, slug: post.slug, dryRun: true };
 

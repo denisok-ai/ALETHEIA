@@ -109,6 +109,25 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
+describe('запрет рекламы в Telegram с 01.01.2027', () => {
+  const NEW_YEAR = at('2027-01-05T08:00:00Z');
+
+  it('продающий пост уходит в черновики, канал его не получает, очередь идёт дальше', async () => {
+    await network();
+    const promo = await post({ caption: 'Практикум за 5 000 ₽', scheduledAt: at('2027-01-05T05:00:00Z') });
+    const useful = await post({ caption: 'Как заметить напряжение', scheduledAt: at('2027-01-05T06:00:00Z') });
+    okPublish(601);
+
+    expect((await tick(NEW_YEAR)).published).toEqual([]);
+    const row = await prisma.socialPost.findUniqueOrThrow({ where: { id: promo.id } });
+    expect(row.status).toBe('draft');
+    expect(row.error).toContain('01.01.2027');
+    expect(notifyMock).toHaveBeenCalledTimes(1);
+
+    expect((await tick(NEW_YEAR)).published).toEqual([useful.id]);
+  });
+});
+
 describe('выбор поста', () => {
   it('берёт самый ранний due-пост; будущие и из неготовых материалов не трогает', async () => {
     await network();

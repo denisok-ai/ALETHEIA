@@ -1,0 +1,45 @@
+# Внешняя проверка доступности сайта (26.12.2026).
+#
+# Сторож на самом сервере молчит, если останавливают весь VPS: простой 21–22.12.2026 длился ~12,5 ч без сигнала.
+# Здесь проверка идёт с серверов GitHub. Сайт не ответил три раза подряд — запуск падает, и GitHub присылает
+# письмо владельцу репозитория. Секреты не нужны.
+#
+# Ограничения: GitHub запускает расписание с задержкой (обычно до 15–30 минут) и отключает его после 60 дней
+# без активности в репозитории.
+name: Uptime
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Сайт отвечает
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /tmp/page.html -w '%{http_code}' --max-time 25 https://avaterra-school.ru/ || true)
+            if [ "$code" = "200" ] && grep -q 'АВАТЕРРА' /tmp/page.html; then
+              echo "Главная: 200, попытка $attempt"
+              exit 0
+            fi
+            echo "Попытка $attempt: код ${code:-нет ответа}"
+            [ "$attempt" -lt 3 ] && sleep 40
+          done
+          echo "::error::avaterra-school.ru недоступен. Проверьте оплату и статус VPS в кабинете IHC."
+          exit 1
+      - name: Сертификат действует ещё 14 дней
+        run: |
+          echo | openssl s_client -connect avaterra-school.ru:443 -servername avaterra-school.ru 2>/dev/null \
+            | openssl x509 -noout -checkend 1209600 \
+            || { echo "::error::Сертификат avaterra-school.ru истекает меньше чем через 14 дней."; exit 1; }
