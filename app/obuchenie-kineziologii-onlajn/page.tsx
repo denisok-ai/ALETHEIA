@@ -60,7 +60,7 @@ const COMPARISON: { label: string; school: string; medical: string }[] = [
   },
   {
     label: 'Что даёт',
-    school: 'Навык для себя, без сертификата и права лечить',
+    school: 'Навык для себя, без сертификата',
     medical: 'Профессиональные знания для работы с пациентами',
   },
 ];
