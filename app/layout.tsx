@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { Toaster } from 'sonner';
 import './globals.css';
 import { Header } from '@/components/sections/Header';
@@ -147,16 +146,16 @@ export default async function RootLayout({
         <CookieConsentBanner />
         <ChunkLoadRecovery />
         <SessionProvider>
-          <Suspense fallback={<div className="min-h-[100dvh]" aria-hidden />}>
-            <Header />
-            <RootMain>{children}</RootMain>
-            <ChatBotLazy acqRef={acqRef} />
-            <FooterOnPublicOnly
-              contactPhone={settings.contact_phone || undefined}
-              acqRef={acqRef}
-              maxBotHref={maxBotHref}
-            />
-          </Suspense>
+          {/* Без общего <Suspense>: он отдавал весь сайт в <div hidden> до выполнения JS (найдено 31.12.2026).
+              Кому нужна граница (useSearchParams) — ставит её у себя. */}
+          <Header />
+          <RootMain>{children}</RootMain>
+          <ChatBotLazy acqRef={acqRef} />
+          <FooterOnPublicOnly
+            contactPhone={settings.contact_phone || undefined}
+            acqRef={acqRef}
+            maxBotHref={maxBotHref}
+          />
           <Toaster richColors position="top-center" />
         </SessionProvider>
       </body>

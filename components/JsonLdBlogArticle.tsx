@@ -2,6 +2,7 @@
  * Schema.org BlogPosting для статей блога (SEO).
  */
 import { BRAND_LOGO_URL } from '@/lib/brand';
+import { EDITORIAL_BYLINE } from '@/lib/content/blog-bylines';
 import { jsonLdString } from '@/lib/json-ld';
 
 export function JsonLdBlogArticle({
@@ -12,6 +13,7 @@ export function JsonLdBlogArticle({
   dateModified,
   imageUrl,
   authorName = 'Татьяна Стрельцова',
+  editorial = false,
 }: {
   headline: string;
   description: string;
@@ -22,6 +24,8 @@ export function JsonLdBlogArticle({
   /** Абсолютный URL изображения для превью */
   imageUrl?: string;
   authorName?: string;
+  /** Статья подписана редакцией школы (lib/content/blog-bylines.ts), а не Татьяной. */
+  editorial?: boolean;
 }) {
   const origin = (() => {
     try {
@@ -40,15 +44,17 @@ export function JsonLdBlogArticle({
     url: pageUrl,
     datePublished,
     dateModified: dateModified ?? datePublished,
-    author: {
-      '@type': 'Person',
-      // Тот же @id, что у Person на /about (personId) — все статьи ссылаются
-      // на одну сущность автора, и Google склеивает E-E-A-T-сигналы.
-      ...(origin ? { '@id': `${origin}/about#person` } : {}),
-      name: authorName,
-      // Сущностная связка E-E-A-T: у автора есть собственная страница на сайте.
-      ...(origin ? { url: `${origin}/blog/tatyana-streltsova` } : {}),
-    },
+    author: editorial
+      ? { '@type': 'Organization', name: EDITORIAL_BYLINE, ...(origin ? { url: `${origin}/about` } : {}) }
+      : {
+          '@type': 'Person',
+          // Тот же @id, что у Person на /about (personId) — все статьи ссылаются
+          // на одну сущность автора, и Google склеивает E-E-A-T-сигналы.
+          ...(origin ? { '@id': `${origin}/about#person` } : {}),
+          name: authorName,
+          // Сущностная связка E-E-A-T: у автора есть собственная страница на сайте.
+          ...(origin ? { url: `${origin}/blog/tatyana-streltsova` } : {}),
+        },
     publisher: {
       '@type': 'Organization',
       name: 'АВАТЕРРА',
@@ -68,7 +74,5 @@ export function JsonLdBlogArticle({
     data.image = [imageUrl];
   }
 
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(data) }} />;
 }

@@ -1,3 +1,4 @@
+import { EDITORIAL_BYLINE, isEditorialArticle } from '@/lib/content/blog-bylines';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -73,6 +74,7 @@ export default async function BlogArticlePage(props: Props) {
   if (!post) notFound();
   const acqRef = await currentAcqRef();
   const body = post.body;
+  const editorial = isEditorialArticle(slug);
 
   const settings = await getSystemSettings();
   const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
@@ -118,6 +120,7 @@ export default async function BlogArticlePage(props: Props) {
         datePublished={dates.published}
         dateModified={dates.modified}
         imageUrl={imageUrlAbs}
+        editorial={editorial}
       />
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <nav className="mb-6 text-sm text-[var(--text-muted)]">
@@ -149,7 +152,7 @@ export default async function BlogArticlePage(props: Props) {
             ) : null}
             {' · '}Автор:{' '}
             <Link href="/about" rel="author" className="text-plum underline-offset-2 hover:underline">
-              Татьяна Стрельцова
+              {editorial ? EDITORIAL_BYLINE : 'Татьяна Стрельцова'}
             </Link>
           </p>
           {/* Иллюстрация статьи. Показываем coverImage, а не ogImage: последняя —

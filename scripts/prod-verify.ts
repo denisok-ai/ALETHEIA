@@ -6,6 +6,7 @@
  * Код возврата 1 — есть провалы (годится для cron/CI).
  */
 import { extractSitemapLocs, fetchSitemapText } from '../lib/seo/sitemap-read';
+import { visibleWithoutJsShare } from '../lib/seo/weekly-check';
 
 export {}; // модуль, а не глобальный скрипт: иначе BASE/main конфликтуют между файлами
 
@@ -154,6 +155,9 @@ async function main() {
       miss.length === 0,
       miss.length ? `нет: ${miss.join(', ')}` : 'Organization+Course+Offer'
     );
+    // Текст обязан быть виден без JS: общий <Suspense> в layout прятал весь сайт с апреля по декабрь 2026.
+    const visible = visibleWithoutJsShare(html);
+    add('SEO: текст виден без JavaScript', visible >= 0.8, `${Math.round(visible * 100)}% слов главной`);
   } catch {
     add('SEO: разметка главной', false, 'страница не загрузилась');
   }

@@ -1,3 +1,4 @@
+import { TOPIC_HUBS } from '@/lib/content/topic-hubs';
 import { describe, it, expect } from 'vitest';
 import { GLOSSARY_TERMS } from '@/lib/content/glossary';
 import { KB_REVISED } from '@/lib/content/kb-revisions';
@@ -162,8 +163,11 @@ describe('карта сайта: XML', () => {
       expect(xml).toContain(`<loc>${BASE}/sitemaps/${id}.xml</loc>`);
     }
     const blogBlock = blocks.find((b) => b.includes('/sitemaps/blog.xml'))!;
-    // Хабы тем датированы 27.10 (поле revised): они свежее статей, поэтому раздел блога — с этой даты.
-    expect(blogBlock).toContain('<lastmod>2026-10-27T00:00:00.000Z</lastmod>');
+    // Хабы тем (поле revised) свежее статей из примера, поэтому раздел блога — с даты самого свежего хаба.
+    const freshest = TOPIC_HUBS.map((h) => h.revised)
+      .sort()
+      .at(-1);
+    expect(blogBlock).toContain(`<lastmod>${freshest}T00:00:00.000Z</lastmod>`);
   });
 
   it('дочерняя карта: <urlset> с тем же числом <url>, что и в разделе', () => {

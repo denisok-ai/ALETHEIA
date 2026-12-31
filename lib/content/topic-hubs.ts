@@ -46,6 +46,7 @@ export const TOPIC_HUBS: readonly TopicHub[] = [
 Системно технику разбирают в практикуме [«Тело знает всё»](/course/navyki-myshechnogo-testirovaniya): он идёт в вашем темпе и учит работать с откликом тела. Тем, кто ищет термины, пригодится [общий словарь](/glossary): там понятия школы разложены по темам. Ниже — статьи по теме, новые появляются по мере публикации.`,
     postSlugs: [
       'chto-takoe-myshechnoe-testirovanie',
+      'myshechnyy-test-v-psihologii',
       'prikladnaya-kineziologiya-prostymi-slovami',
       'kto-takoy-kineziolog',
       'pervye-shagi-myshechnogo-testirovaniya',
@@ -56,9 +57,8 @@ export const TOPIC_HUBS: readonly TopicHub[] = [
       'myshechnoe-testirovanie-komu-podhodit-i-kogda-nuzhen-vrach',
       'myshechnoe-testirovanie-dlya-psihologov',
       'myshechnoe-testirovanie-obuchenie',
-      'telo-znaet-otvet',
     ],
-    revised: '2026-10-27',
+    revised: '2026-12-31',
   },
   {
     slug: 'emotsii-i-telo',

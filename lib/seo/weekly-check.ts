@@ -337,6 +337,18 @@ export interface PageAnalysis {
   issues: string[];
 }
 
+/**
+ * Доля слов страницы, видимых без JavaScript. React отдаёт содержимое <Suspense> в конце документа
+ * внутри <div hidden id="S:n"> и показывает его скриптом; робот без JS видит только то, что выше.
+ */
+export function visibleWithoutJsShare(html: string): number {
+  const body = html.slice(Math.max(0, html.search(/<body[\s>]/i)));
+  const hiddenAt = body.search(/<div hidden(?:="")? id="S:/);
+  if (hiddenAt < 0) return 1;
+  const total = countWords(htmlToText(body));
+  return total ? countWords(htmlToText(body.slice(0, hiddenAt))) / total : 1;
+}
+
 export function analyzePageHtml(html: string, url: string): PageAnalysis {
   const issues: string[] = [];
   const title = extractTitle(html);
@@ -358,6 +370,10 @@ export function analyzePageHtml(html: string, url: string): PageAnalysis {
   }
   if (!mainHtml) issues.push('нет <main>');
   else if (words < 50) issues.push(`в <main> ${words} слов (<50: контент не в HTML)`);
+
+  const visible = visibleWithoutJsShare(html);
+  if (visible < 0.8)
+    issues.push(`без JavaScript видно ${Math.round(visible * 100)}% текста (остальное в <div hidden>)`);
 
   return {
     title,

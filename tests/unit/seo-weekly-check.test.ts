@@ -135,6 +135,11 @@ describe('стриминг Next.js', () => {
     <div hidden id="S:1"><p>${words(160)}</p></div><script>$RC("B:1","S:1")</script></body>`;
     const r = analyzePageHtml(html, 'https://a.ru/x');
     expect(r.words).toBe(160);
+    expect(r.issues.join('|')).toMatch(/без JavaScript видно/);
+  });
+  it('текст в <main>, в скрытом блоке мелочь — замечания нет', () => {
+    const html = `<body><main><p>${words(160)}</p></main><div hidden id="S:1"><a>ссылка</a></div></body>`;
+    expect(analyzePageHtml(html, 'https://a.ru/x').issues.join('|')).not.toMatch(/без JavaScript/);
   });
 });
 
