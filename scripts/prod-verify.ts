@@ -155,7 +155,7 @@ async function main() {
       miss.length === 0,
       miss.length ? `нет: ${miss.join(', ')}` : 'Organization+Course+Offer'
     );
-    // Текст обязан быть виден без JS: общий <Suspense> в layout прятал весь сайт с апреля по декабрь 2026.
+    // Текст обязан быть виден без JS: общий <Suspense> в layout прятал весь сайт (найдено 31.12.2026).
     const visible = visibleWithoutJsShare(html);
     add('SEO: текст виден без JavaScript', visible >= 0.8, `${Math.round(visible * 100)}% слов главной`);
   } catch {
