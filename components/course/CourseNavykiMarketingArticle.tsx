@@ -16,13 +16,8 @@ type Props = {
 
 export function CourseNavykiMarketingArticle({ courseIntro, courseModules, blogHighlights }: Props) {
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
-      <Breadcrumbs
-        items={[
-          { label: 'Главная', href: '/' },
-          { label: courseIntro.title },
-        ]}
-      />
+    <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
+      <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: courseIntro.title }]} />
 
       <article>
         <h1 className="font-heading text-3xl font-semibold text-[var(--text)] sm:text-4xl">
@@ -79,6 +74,6 @@ export function CourseNavykiMarketingArticle({ courseIntro, courseModules, blogH
           наличии диагнозов консультируйтесь с врачом.
         </p>
       </article>
-    </main>
+    </div>
   );
 }

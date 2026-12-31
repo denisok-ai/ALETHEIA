@@ -71,7 +71,7 @@ export default async function AboutPage() {
           { name: 'О мастере', url: pageUrl },
         ]}
       />
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-20 font-body md:pt-24">
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-20 font-body md:pt-24">
         <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'О мастере' }]} />
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
           <div className="relative mx-auto w-full max-w-sm lg:mx-0">
@@ -158,7 +158,7 @@ export default async function AboutPage() {
             </li>
           </ul>
         </section>
-      </main>
+      </div>
     </>
   );
 }

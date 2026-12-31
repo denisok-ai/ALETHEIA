@@ -1,3 +1,4 @@
+import { hubForPost } from '@/lib/content/topic-hubs';
 import { EDITORIAL_BYLINE, isEditorialArticle } from '@/lib/content/blog-bylines';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -75,6 +76,7 @@ export default async function BlogArticlePage(props: Props) {
   const acqRef = await currentAcqRef();
   const body = post.body;
   const editorial = isEditorialArticle(slug);
+  const hub = hubForPost(slug);
 
   const settings = await getSystemSettings();
   const base = normalizeSiteUrl(settings.site_url || 'https://avaterra-school.ru').replace(/\/$/, '');
@@ -110,6 +112,7 @@ export default async function BlogArticlePage(props: Props) {
         items={[
           { name: 'Главная', url: `${base}/` },
           { name: 'Блог', url: `${base}/blog` },
+          ...(hub ? [{ name: hub.label, url: `${base}/temy/${hub.slug}` }] : []),
           { name: post.title, url: pageUrl },
         ]}
       />
@@ -122,7 +125,7 @@ export default async function BlogArticlePage(props: Props) {
         imageUrl={imageUrlAbs}
         editorial={editorial}
       />
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <nav className="mb-6 text-sm text-[var(--text-muted)]">
           <Link href="/" className="hover:text-plum">
             Главная
@@ -136,7 +139,13 @@ export default async function BlogArticlePage(props: Props) {
           <span className="mx-2" aria-hidden>
             /
           </span>
-          <span className="text-[var(--text)] line-clamp-1">Статья</span>
+          {hub ? (
+            <Link href={`/temy/${hub.slug}`} className="hover:text-plum">
+              {hub.label}
+            </Link>
+          ) : (
+            <span className="text-[var(--text)] line-clamp-1">Статья</span>
+          )}
         </nav>
 
         <article className="max-w-[var(--prose-max-width)]">
@@ -278,7 +287,7 @@ export default async function BlogArticlePage(props: Props) {
         <div className="mt-10">
           <CourseCheckoutCTA />
         </div>
-      </main>
+      </div>
     </>
   );
 }

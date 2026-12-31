@@ -7,7 +7,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 import { GLOSSARY_TERMS } from '@/lib/content/glossary';
-import { findTopicHub, hubPosts, TOPIC_HUBS } from '@/lib/content/topic-hubs';
+import { findTopicHub, hubForPost, hubPosts, TOPIC_HUBS } from '@/lib/content/topic-hubs';
 import { scanPublishBlockers } from '@/lib/content/quality-gates';
 
 /** Частица «не» отдельным словом. \b в JS не работает с кириллицей — границы через \p{L}. */
@@ -139,5 +139,12 @@ describe('хабы блога: список статей', () => {
 
   it('hubPosts: нет опубликованных статей — пустой список, без ошибок', () => {
     expect(hubPosts(TOPIC_HUBS[0], [])).toEqual([]);
+  });
+});
+
+describe('тема статьи для хлебных крошек', () => {
+  it('находит первый хаб со статьёй, а у статьи вне хабов темы нет', () => {
+    expect(hubForPost('kto-takoy-kineziolog')?.slug).toBe('myshechnoe-testirovanie');
+    expect(hubForPost('tatyana-streltsova')).toBeUndefined();
   });
 });

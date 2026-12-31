@@ -69,7 +69,7 @@ export default async function BlogIndexPage(props: Props) {
           { name: 'Блог', url: `${base}/blog` },
         ]}
       />
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <nav className="mb-6 text-sm text-[var(--text-muted)]">
           <Link href="/" className="hover:text-plum">
             Главная
@@ -176,7 +176,7 @@ export default async function BlogIndexPage(props: Props) {
         <div className="mt-10">
           <CourseCheckoutCTA />
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -368,6 +368,7 @@ export function analyzePageHtml(html: string, url: string): PageAnalysis {
   else if (description.length < 50 || description.length > 170) {
     issues.push(`description ${description.length} симв. (нужно 50–170)`);
   }
+  if ((html.match(/<main[\s>]/gi) ?? []).length > 1) issues.push('несколько <main> на странице');
   if (!mainHtml) issues.push('нет <main>');
   else if (words < 50) issues.push(`в <main> ${words} слов (<50: контент не в HTML)`);
 

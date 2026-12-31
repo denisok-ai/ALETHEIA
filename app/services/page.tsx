@@ -114,6 +114,10 @@ export default async function ServicesIndexPage() {
               <Link href="/course/navyki-myshechnogo-testirovaniya" className="text-plum underline underline-offset-4">
                 странице курса
               </Link>
+              , как проходят занятия — на странице{' '}
+              <Link href="/obuchenie-kineziologii-onlajn" className="text-plum underline underline-offset-4">
+                обучения кинезиологии онлайн
+              </Link>
               , ответы на частые вопросы — в{' '}
               <Link href="/faq" className="text-plum underline underline-offset-4">
                 разделе FAQ

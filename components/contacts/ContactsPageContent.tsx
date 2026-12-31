@@ -19,7 +19,7 @@ type Props = {
 
 export function ContactsPageContent({ phone, phoneHref, address, acqRef = null, maxBotHref = null }: Props) {
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
+    <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
       <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Контакты' }]} />
       <h1 className="font-heading text-3xl font-semibold text-[var(--text)] sm:text-4xl">Контакты</h1>
       <p className="mt-4 text-[var(--text-muted)] leading-relaxed">
@@ -97,6 +97,6 @@ export function ContactsPageContent({ phone, phoneHref, address, acqRef = null, 
           Частые вопросы
         </Link>
       </p>
-    </main>
+    </div>
   );
 }

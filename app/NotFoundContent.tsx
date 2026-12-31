@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils';
 
 export default function NotFoundContent() {
   return (
-    <main className="mx-auto flex min-h-[min(70dvh,600px)] max-w-lg flex-col items-center justify-center px-4 pb-20 pt-24 text-center font-body">
+    <div className="mx-auto flex min-h-[min(70dvh,600px)] max-w-lg flex-col items-center justify-center px-4 pb-20 pt-24 text-center font-body">
       <FileQuestion className="h-16 w-16 text-plum/80" aria-hidden />
       <h1 className="mt-6 font-heading text-2xl font-semibold text-[var(--text)] sm:text-3xl">Страница не найдена</h1>
       <p className="mt-3 text-[var(--text-muted)] leading-relaxed">
@@ -45,6 +45,6 @@ export default function NotFoundContent() {
           Блог
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

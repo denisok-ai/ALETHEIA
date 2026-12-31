@@ -76,7 +76,7 @@ export default async function TopicHubPage(props: Props) {
         ]}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <nav aria-label="Хлебные крошки" className="mb-6 text-sm text-[var(--text-muted)]">
           <Link href="/" className="hover:text-plum">
             Главная
@@ -135,7 +135,7 @@ export default async function TopicHubPage(props: Props) {
             </ul>
           </section>
         ) : null}
-      </main>
+      </div>
     </>
   );
 }

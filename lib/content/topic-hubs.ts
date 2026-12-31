@@ -43,7 +43,7 @@ export const TOPIC_HUBS: readonly TopicHub[] = [
 
 Это не медицинская рекомендация и не замена врачу или психотерапевту. Школа не лечит и не ставит диагнозов. Научных доказательств точности мышечного теста нет, поэтому любой результат — повод присмотреться к себе, а не окончательный вывод. Решения о здоровье, лечении и отношениях принимайте вместе со специалистами.
 
-Системно технику разбирают в практикуме [«Тело знает всё»](/course/navyki-myshechnogo-testirovaniya): он идёт в вашем темпе и учит работать с откликом тела. Тем, кто ищет термины, пригодится [общий словарь](/glossary): там понятия школы разложены по темам. Ниже — статьи по теме, новые появляются по мере публикации.`,
+Системно технику разбирают в практикуме [«Тело знает всё»](/course/navyki-myshechnogo-testirovaniya): он идёт в вашем темпе и учит работать с откликом тела. Как проходят занятия дистанционно — на странице [обучения кинезиологии онлайн](/obuchenie-kineziologii-onlajn). Тем, кто ищет термины, пригодится [общий словарь](/glossary): там понятия школы разложены по темам. Ниже — статьи по теме, новые появляются по мере публикации.`,
     postSlugs: [
       'chto-takoe-myshechnoe-testirovanie',
       'myshechnyy-test-v-psihologii',
@@ -126,6 +126,11 @@ export const TOPIC_HUBS: readonly TopicHub[] = [
 /** Хаб по slug адреса или undefined, если такого хаба нет. */
 export function findTopicHub(slug: string): TopicHub | undefined {
   return TOPIC_HUBS.find((h) => h.slug === slug);
+}
+
+/** Тема статьи — первый хаб, где она стоит в списке; для хлебных крошек «Блог → Тема». */
+export function hubForPost(postSlug: string): TopicHub | undefined {
+  return TOPIC_HUBS.find((h) => h.postSlugs.includes(postSlug));
 }
 
 /**

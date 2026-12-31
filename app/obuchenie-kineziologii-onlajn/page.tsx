@@ -123,7 +123,7 @@ export default async function OnlineKinesiologyPage() {
         ]}
       />
       <JsonLdFaqPage items={FAQ} />
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 font-body md:pt-24">
         <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Кинезиология онлайн' }]} />
         <h1 className="font-heading text-3xl font-semibold text-[var(--text)] sm:text-4xl">
           Кинезиология онлайн: освоить мышечное тестирование дистанционно
@@ -252,7 +252,7 @@ export default async function OnlineKinesiologyPage() {
             — ответ придёт сразу. Личная работа с мастером — по листу ожидания на странице практикума.
           </p>
         </section>
-      </main>
+      </div>
     </>
   );
 }

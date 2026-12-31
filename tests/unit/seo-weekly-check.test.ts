@@ -121,6 +121,10 @@ describe('analyzePageHtml', () => {
     expect(r.issues.join('|')).toMatch(/дважды/);
     expect(r.issues.join('|')).toMatch(/слов/);
   });
+  it('вложенный <main> — замечание', () => {
+    const r = analyzePageHtml(page({ main: `<main>${words(60)}</main>` }), 'https://a.ru/x');
+    expect(r.issues.join()).toMatch(/несколько <main>/);
+  });
   it('description вне 50–170', () => {
     expect(analyzePageHtml(page({ desc: 'коротко' }), 'https://a.ru/x').issues.join()).toMatch(/description 7/);
   });
